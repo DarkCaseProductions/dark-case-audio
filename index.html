@@ -313,6 +313,11 @@ footer a{color:#c9cdd3}
       
     </div>
   </div>
+  <div class="dca-share-box" style="max-width:900px;margin:12px auto 16px">
+    <label for="dragon-family-share-url">Share The Dragon Family premiere</label>
+    <input id="dragon-family-share-url" class="dca-share-url" type="text" value="https://darkcaseaudio.com/#dragon-family-premiere" readonly aria-label="Direct link to The Dragon Family premiere">
+    <button id="dragon-family-share-copy" class="dca-share-copy" type="button">Copy link</button>
+  </div>
 </section>
 
 <section class="app-download container" aria-label="Download the Dark Case Audio app">
@@ -941,6 +946,25 @@ audio.addEventListener("timeupdate",function(){if(isFinite(audio.duration)&&audi
 })();
 </script>
 
+
+<script>
+(function(){
+  var field=document.getElementById("dragon-family-share-url");
+  var button=document.getElementById("dragon-family-share-copy");
+  if(!field||!button)return;
+  button.addEventListener("click",function(){
+    field.focus();field.select();field.setSelectionRange(0,field.value.length);
+    function copied(){button.textContent="Copied!";setTimeout(function(){button.textContent="Copy link";},1800);}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(field.value).then(copied).catch(function(){button.textContent="Select link above";field.select();});
+    }else{
+      var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+      button.textContent=ok?"Copied!":"Select link above";
+      if(ok)setTimeout(function(){button.textContent="Copy link";},1800);
+    }
+  });
+})();
+</script>
 
 
 </body>
