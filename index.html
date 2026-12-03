@@ -621,6 +621,7 @@ Your browser does not support the audio player.
       var found=null;
       if(key==="the detective vol.2") found=document.getElementById("audio-the-detective-vol-2");
       else if(key==="the detective vol.1") found=document.getElementById("audio-the-detective-vol-1");
+      else if(key==="the paranormal investigator’s workshop — volume one") found=document.getElementById("audio-paranormal-investigators-workshop-volume-one");
       if(!found) found=Array.from(document.querySelectorAll("#paranormal-audiobooks article.card,#crime-audiobooks article.card")).find(function(card){
         var h=card.querySelector("h3");return h&&h.textContent.replace(/\s+/g," ").trim().toLowerCase()===key;
       });
