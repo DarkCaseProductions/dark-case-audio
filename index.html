@@ -363,40 +363,47 @@ footer a{color:#c9cdd3}
 </div></nav>
 
 <style>
-#dark-on-demand{position:relative;isolation:isolate;overflow:hidden;padding:28px 18px 24px;background:radial-gradient(ellipse at 12% 55%,rgba(0,111,145,.25),transparent 42%),radial-gradient(ellipse at 88% 55%,rgba(125,0,0,.22),transparent 42%),linear-gradient(110deg,#03090d,#08090d 52%,#100607);border:1px solid #20252c;border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.42)}
-#dark-on-demand:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:repeating-linear-gradient(115deg,transparent 0 5px,rgba(255,255,255,.035) 6px,transparent 7px 13px)}
-#dark-on-demand .sectionhead{text-align:center;margin:0 auto 26px;max-width:1100px}
-#dark-on-demand .sectionhead h2{font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.11em;font-size:clamp(2rem,5vw,3.6rem);font-weight:900;color:#f4f2ed;text-shadow:0 3px 15px #000;margin:0 0 7px}
-#dark-on-demand .sectionhead h2 span,#dark-on-demand .sectionhead p{color:#d7dce2}
-#dark-on-demand .sectionhead p{font-size:1rem;letter-spacing:.12em;text-transform:uppercase}
-#dark-on-demand .dca-ondemand-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
-#dark-on-demand .dca-ondemand-panel{position:relative;min-width:0;padding:18px 20px 20px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,rgba(5,34,43,.96),rgba(4,13,18,.98));border:1px solid rgba(26,190,224,.65);box-shadow:0 0 18px rgba(0,174,220,.22),inset 0 0 28px rgba(0,135,175,.1)}
-#dark-on-demand .dca-ondemand-panel.crime{background:linear-gradient(145deg,rgba(48,9,10,.96),rgba(13,7,9,.98));border-color:rgba(194,29,36,.8);box-shadow:0 0 18px rgba(205,0,15,.2),inset 0 0 28px rgba(155,0,0,.1)}
-#dark-on-demand .dca-ondemand-panel>h3{font-family:Georgia,serif;font-size:clamp(1.55rem,3vw,2.45rem)!important;text-transform:uppercase;letter-spacing:.08em;text-align:center;color:#f4f5f7;margin:0 0 18px!important;padding:4px 0 13px;border-bottom:1px solid rgba(93,196,217,.35);text-shadow:0 2px 10px #000}
-#dark-on-demand .crime>h3{border-color:rgba(219,61,61,.45)}
-#dark-on-demand .dca-ondemand-title{display:grid!important;grid-template-columns:minmax(125px, min(42%,210px)) minmax(0,1fr)!important;gap:18px!important;align-items:center!important;padding:10px 0}
-#dark-on-demand .dca-ondemand-title+ .dca-ondemand-title{margin-top:14px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.13)!important}
-#dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{width:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:13px;border:1px solid rgba(255,255,255,.2);box-shadow:0 5px 18px rgba(0,0,0,.55)}
-#dark-on-demand .dca-ondemand-title h4{font-family:Arial,sans-serif!important;font-size:clamp(1.05rem,1.7vw,1.5rem)!important;line-height:1.2;color:#fff;margin:8px 0!important}
-#dark-on-demand .dca-ondemand-title p{line-height:1.4}
-#dark-on-demand .dca-ondemand-title .meta{color:#d2d6dc;font-size:.93rem}
-#dark-on-demand .dca-ondemand-title .badge{display:inline-block;background:#252a32;color:#f4f4f4;border:1px solid #444b55;border-radius:999px;padding:4px 10px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
-#dark-on-demand .dca-ondemand-play,#dark-on-demand .dca-ondemand-guest .button{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:290px;min-height:45px;background:linear-gradient(#e3212a,#9b0008)!important;border:1px solid #f02b34!important;border-radius:9px;color:#fff!important;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.45);text-align:center}
+/* Dark On Demand — cinematic two-world layout based on the approved artwork */
+#dark-on-demand{position:relative;isolation:isolate;overflow:hidden;padding:0 14px 18px;background:linear-gradient(180deg,#03070a 0%,#05080c 42%,#08090d 100%);border:1px solid #26313b;border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.55)}
+#dark-on-demand:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 42%,rgba(0,132,170,.18),transparent 43%),radial-gradient(ellipse at 88% 45%,rgba(150,0,10,.19),transparent 45%),repeating-linear-gradient(125deg,transparent 0 9px,rgba(255,255,255,.018) 10px,transparent 11px 22px)}
+#dark-on-demand .sectionhead{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-width:none;margin:0 -14px 22px;padding:22px 18px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 8% 50%,rgba(0,132,170,.2),transparent 38%),radial-gradient(ellipse at 92% 50%,rgba(145,0,8,.2),transparent 38%),linear-gradient(90deg,#020609,#09090c 50%,#090506)}
+#dark-on-demand .sectionhead:before{content:"DARK CASE AUDIO";display:block;color:#e9edf1;font:600 clamp(.62rem,1.1vw,.9rem)/1.2 Arial,sans-serif;letter-spacing:.55em;margin:0 0 5px;text-shadow:0 2px 8px #000}
+#dark-on-demand .sectionhead h2{display:block;font-family:Georgia,'Times New Roman',serif;text-transform:uppercase;letter-spacing:.035em;font-size:clamp(2rem,5.5vw,4.7rem);font-weight:900;line-height:1.02;color:#f2f0ed;text-shadow:0 3px 16px #000;margin:0}
+#dark-on-demand .sectionhead h2:after{content:"";display:inline-block;width:.82em;height:.82em;margin-left:.2em;vertical-align:-.04em;border:3px solid #f4f4f4;border-radius:50%;background:conic-gradient(from 90deg,transparent 0 25%,#f4f4f4 26% 100%);clip-path:circle(50%)}
+#dark-on-demand .sectionhead h2 span{color:#c91920}
+#dark-on-demand .sectionhead p{margin:5px 0 0;color:#e0e2e5;font-size:clamp(.68rem,1.25vw,1.02rem);letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+#dark-on-demand .dca-ondemand-columns{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+#dark-on-demand .dca-ondemand-panel{position:relative;min-width:0;padding:0 18px 14px;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,rgba(0,145,180,.2),transparent 48%),linear-gradient(145deg,#06232c 0%,#041319 55%,#030b10 100%);border:1px solid rgba(26,190,224,.78);box-shadow:0 0 22px rgba(0,174,220,.23),inset 0 0 35px rgba(0,135,175,.12)}
+#dark-on-demand .dca-ondemand-panel.crime{background:radial-gradient(ellipse at 85% 10%,rgba(160,0,8,.22),transparent 48%),linear-gradient(145deg,#26090b 0%,#12080a 58%,#090609 100%);border-color:rgba(220,35,42,.82);box-shadow:0 0 22px rgba(205,0,15,.22),inset 0 0 35px rgba(155,0,0,.12)}
+#dark-on-demand .dca-ondemand-panel>h3{position:relative;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.55rem,3.2vw,2.65rem)!important;text-transform:uppercase;letter-spacing:.055em;text-align:center;color:#f5f6f8;margin:0 -18px 8px!important;padding:12px 8px 11px;border-bottom:1px solid rgba(93,196,217,.42);background:linear-gradient(90deg,rgba(0,12,18,.12),rgba(0,0,0,.42),rgba(0,12,18,.12));text-shadow:0 2px 12px #000}
+#dark-on-demand .dca-ondemand-panel.crime>h3{border-color:rgba(219,61,61,.5);background:linear-gradient(90deg,rgba(24,0,0,.15),rgba(0,0,0,.46),rgba(24,0,0,.15))}
+#dark-on-demand .dca-ondemand-title{display:grid!important;grid-template-columns:minmax(145px,44%) minmax(0,1fr)!important;gap:18px!important;align-items:center!important;padding:10px 0}
+#dark-on-demand .dca-ondemand-title+.dca-ondemand-title{margin-top:5px!important;padding-top:13px!important;border-top:1px solid rgba(255,255,255,.15)!important}
+#dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{display:block;width:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:13px;border:1px solid rgba(255,255,255,.24);box-shadow:0 6px 22px rgba(0,0,0,.65)}
+#dark-on-demand .dca-ondemand-title h4{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(1.05rem,1.8vw,1.65rem)!important;line-height:1.16;color:#fff;margin:8px 0!important}
+#dark-on-demand .dca-ondemand-title p{line-height:1.35;margin:7px 0}
+#dark-on-demand .dca-ondemand-title .meta{color:#e0e3e8;font-size:clamp(.78rem,1.05vw,.98rem)}
+#dark-on-demand .dca-ondemand-title .badge{display:inline-block;background:rgba(35,40,48,.92);color:#f4f4f4;border:1px solid #555d68;border-radius:999px;padding:4px 10px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
+#dark-on-demand .dca-ondemand-play,#dark-on-demand .dca-ondemand-guest .button{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:310px;min-height:46px;background:linear-gradient(180deg,#f1262e 0%,#b40009 72%,#790006 100%)!important;border:1px solid #ff424a!important;border-radius:9px;color:#fff!important;font-weight:900;font-size:.98rem;box-shadow:0 5px 18px rgba(0,0,0,.55),0 0 13px rgba(220,0,15,.16);text-align:center;text-transform:uppercase}
 #dark-on-demand .dca-ondemand-play:hover,#dark-on-demand .dca-ondemand-guest .button:hover{filter:brightness(1.13)}
-#dark-on-demand .dca-ondemand-status{font-size:.8rem!important;color:#c0c8d0!important}
+#dark-on-demand .dca-ondemand-status{font-size:.78rem!important;color:#c8d0d8!important;line-height:1.3}
 #dark-on-demand #dca-ondemand-player-wrap{background:linear-gradient(110deg,#071820,#10090b)!important;border:1px solid #53606a!important;box-shadow:0 8px 25px rgba(0,0,0,.4)}
 @media(max-width:760px){
+ #dark-on-demand{padding:0 10px 12px}
+ #dark-on-demand .sectionhead{margin-left:-10px;margin-right:-10px;padding:18px 10px 15px}
  #dark-on-demand .dca-ondemand-columns{grid-template-columns:1fr!important}
- #dark-on-demand .dca-ondemand-title{grid-template-columns:minmax(105px,36%) minmax(0,1fr)!important;gap:13px!important}
- #dark-on-demand{padding:20px 12px}
+ #dark-on-demand .dca-ondemand-title{grid-template-columns:minmax(130px,38%) minmax(0,1fr)!important;gap:14px!important}
 }
-@media(max-width:420px){
+@media(max-width:430px){
+ #dark-on-demand .sectionhead h2{font-size:1.8rem;letter-spacing:0}
+ #dark-on-demand .sectionhead:before{letter-spacing:.35em}
  #dark-on-demand .dca-ondemand-title{grid-template-columns:1fr!important}
- #dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{max-width:230px;margin:0 auto!important}
+ #dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{max-width:250px;margin:0 auto!important}
+ #dark-on-demand .dca-ondemand-title>div:last-child{text-align:left}
 }
 </style>
 <section id="dark-on-demand" class="section">
-  <div class="sectionhead"><h2>Dark On Demand ▶</h2><p>Stream full audiobooks with a free Dark Case Audio membership</p></div>
+  <div class="sectionhead"><h2>DARK ON <span>DEMAND</span></h2><p>Stream full audiobooks with a free Dark Case Audio membership</p></div>
   <div class="dca-ondemand-columns">
     <div class="dca-ondemand-panel paranormal">
       <h3>👻 Paranormal</h3>
@@ -407,8 +414,8 @@ footer a{color:#c9cdd3}
           <h4>Consumed by Fire — The Human Combustion Mystery</h4>
           <p class="meta">Dark Case Audio · 12-part audio series</p>
           <p class="meta">◷ Running time: 3 hours, 13 minutes, 42 seconds</p>
-          <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
-          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
+          <p style="color:#d7dce2;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
+          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#f0f1f3">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">▶ Play audiobook · Free membership</a></div>
           <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Consumed by Fire — The Human Combustion Mystery" style="cursor:pointer">▶ Play audiobook</button><p class="dca-ondemand-status" role="status" style="margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
       </article>
@@ -422,8 +429,8 @@ footer a{color:#c9cdd3}
           <h4>Russell Brand: The Fall From Fame</h4>
           <p class="meta">Dark Case Audio · Full audiobook</p>
           <p class="meta">◷ Running time: 1 hour, 51 minutes, 45 seconds</p>
-          <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
-          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
+          <p style="color:#d7dce2;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
+          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#f0f1f3">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">▶ Play audiobook · Free membership</a></div>
           <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Russell Brand: The Fall From Fame" style="cursor:pointer">▶ Play audiobook</button><p class="dca-ondemand-status" role="status" style="margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
       </article>
@@ -438,8 +445,8 @@ footer a{color:#c9cdd3}
           <h4>The Forensic Files</h4>
           <p class="meta">BTK · Elizabeth Short · Jack Unterweger · John Wayne Gacy · Jeffrey Dahmer</p>
           <p class="meta">◷ Running time: 1 hour, 58 minutes, 42 seconds</p>
-          <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
-          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
+          <p style="color:#d7dce2;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
+          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#f0f1f3">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">▶ Play audiobook · Free membership</a></div>
           <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="The Forensic Files - BTK - Elizabeth Short -  Jack Unterweger - John Wayne Gacy - Jeffrey Dahmer" style="cursor:pointer">▶ Play audiobook</button><p class="dca-ondemand-status" role="status" style="margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
       </article>
