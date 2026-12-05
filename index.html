@@ -374,31 +374,36 @@ footer a{color:#c9cdd3}
   <div class="dca-ondemand-columns" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch">
     <div class="feature" style="margin:0;height:100%">
       <h3 style="font-family:Georgia,serif;font-size:1.45rem;margin:0 0 16px">👻 Paranormal</h3>
-      <p style="color:#c3c8d1;margin:0">Paranormal titles will appear here as they become available to stream.</p>
+      <article class="dca-ondemand-title" style="display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:16px;align-items:center">
+        <img src="Consumed%20by%20Fire_%20Dark%20Case%20Audio.jpg" alt="Consumed by Fire — The Human Combustion Mystery cover" style="width:100%;margin:0">
+        <div>
+          <span class="badge">Available to stream</span>
+          <h4 style="font-family:Georgia,serif;font-size:1.2rem;margin:10px 0 5px">Consumed by Fire — The Human Combustion Mystery</h4>
+          <p class="meta" style="margin:0 0 10px">Dark Case Audio · 12-part audio series</p>
+          <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
+          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
+          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Consumed by Fire — The Human Combustion Mystery" style="cursor:pointer">▶ Play full audiobook</button><p class="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
+        </div>
+      </article>
     </div>
     <div class="feature" style="margin:0;height:100%">
       <h3 style="font-family:Georgia,serif;font-size:1.45rem;margin:0 0 16px">🔎 True Crime</h3>
-      <div class="dca-ondemand-layout" style="display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:18px;align-items:center">
+      <article class="dca-ondemand-title" style="display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:16px;align-items:center">
         <img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Russell%20Brand_%20The%20Fall%20From%20Fame.jpg" alt="Russell Brand: The Fall From Fame audiobook cover" style="width:100%;margin:0">
         <div>
           <span class="badge">Available to stream</span>
-          <h4 style="font-family:Georgia,serif;font-size:1.25rem;margin:10px 0 5px">Russell Brand: The Fall From Fame</h4>
+          <h4 style="font-family:Georgia,serif;font-size:1.2rem;margin:10px 0 5px">Russell Brand: The Fall From Fame</h4>
           <p class="meta" style="margin:0 0 10px">Dark Case Audio · Full audiobook</p>
           <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
-          <div id="dca-ondemand-guest">
-            <p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p>
-            <a class="button" href="membership.html">Free membership · Sign in or register</a>
-          </div>
-          <div id="dca-ondemand-member" hidden>
-            <button type="button" class="button" id="dca-ondemand-play" style="cursor:pointer">▶ Play full audiobook</button>
-            <p id="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p>
-          </div>
+          <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
+          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Russell Brand: The Fall From Fame" style="cursor:pointer">▶ Play full audiobook</button><p class="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
-      </div>
-      <div id="dca-ondemand-player-wrap" hidden style="margin-top:20px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px">
-        <audio id="dca-ondemand-player" controls preload="none" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
-      </div>
+      </article>
     </div>
+  </div>
+  <div id="dca-ondemand-player-wrap" hidden style="margin-top:20px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px">
+    <p id="dca-ondemand-now-playing" style="margin:0 0 8px;color:#c3c8d1">Now playing</p>
+    <audio id="dca-ondemand-player" controls preload="none" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
   </div>
 </section>
 
@@ -567,47 +572,51 @@ Your browser does not support the audio player.
     var client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
     // Dark On Demand is available to any signed-in free member; it does not require Dark Case Plus.
-    var onDemandGuest=document.getElementById("dca-ondemand-guest");
-    var onDemandMember=document.getElementById("dca-ondemand-member");
-    var onDemandPlay=document.getElementById("dca-ondemand-play");
-    var onDemandStatus=document.getElementById("dca-ondemand-status");
+    var onDemandGuests=document.querySelectorAll("#dark-on-demand .dca-ondemand-guest");
+    var onDemandMembers=document.querySelectorAll("#dark-on-demand .dca-ondemand-member");
+    var onDemandButtons=document.querySelectorAll("#dark-on-demand .dca-ondemand-play");
     var onDemandWrap=document.getElementById("dca-ondemand-player-wrap");
     var onDemandPlayer=document.getElementById("dca-ondemand-player");
+    var onDemandNowPlaying=document.getElementById("dca-ondemand-now-playing");
     function updateOnDemandAccess(session){
       var signedIn=!!(session&&session.user);
-      if(onDemandGuest)onDemandGuest.hidden=signedIn;
-      if(onDemandMember)onDemandMember.hidden=!signedIn;
+      onDemandGuests.forEach(function(el){el.hidden=signedIn;});
+      onDemandMembers.forEach(function(el){el.hidden=!signedIn;});
       if(!signedIn&&onDemandPlayer){onDemandPlayer.pause();onDemandPlayer.removeAttribute("src");onDemandPlayer.load();if(onDemandWrap)onDemandWrap.hidden=true;}
-      if(signedIn&&onDemandStatus)onDemandStatus.textContent="You're signed in. Press play to start streaming.";
+      if(signedIn)document.querySelectorAll("#dark-on-demand .dca-ondemand-status").forEach(function(el){el.textContent="You're signed in. Press play to start streaming.";});
     }
-    if(onDemandPlay){
-      onDemandPlay.addEventListener("click",async function(){
+    onDemandButtons.forEach(function(button){
+      button.addEventListener("click",async function(){
         var sessionResult=await client.auth.getSession();
         var session=sessionResult&&sessionResult.data&&sessionResult.data.session;
+        var title=button.getAttribute("data-title");
+        var status=button.parentElement.querySelector(".dca-ondemand-status");
         if(!session){updateOnDemandAccess(null);return;}
-        onDemandPlay.disabled=true;
-        onDemandPlay.textContent="Preparing stream…";
-        if(onDemandStatus)onDemandStatus.textContent="Checking your membership and preparing the audio…";
+        button.disabled=true;
+        button.textContent="Preparing stream…";
+        if(status)status.textContent="Checking your membership and preparing the audio…";
         try{
           var response=await fetch(SUPABASE_URL+"/functions/v1/dark-on-demand-stream",{
             method:"POST",
             headers:{Authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"Content-Type":"application/json"},
-            body:JSON.stringify({title:"Russell Brand: The Fall From Fame"})
+            body:JSON.stringify({title:title})
           });
           var data=await response.json();
           if(!response.ok||!data.streamUrl)throw new Error(data.error||"Unable to start the audiobook.");
+          onDemandPlayer.pause();
           onDemandPlayer.src=data.streamUrl;
           onDemandWrap.hidden=false;
+          if(onDemandNowPlaying)onDemandNowPlaying.textContent="Now playing: "+title;
           onDemandPlayer.load();
           await onDemandPlayer.play();
-          if(onDemandStatus)onDemandStatus.textContent="Now streaming. Keep this page open while listening.";
-          onDemandPlay.textContent="▶ Restart stream";
+          if(status)status.textContent="Now streaming. Keep this page open while listening.";
+          button.textContent="▶ Restart stream";
         }catch(err){
-          if(onDemandStatus)onDemandStatus.textContent=err.message||"Unable to start the audiobook. Please try again.";
-          onDemandPlay.textContent="▶ Try again";
-        }finally{onDemandPlay.disabled=false;}
+          if(status)status.textContent=err.message||"Unable to start the audiobook. Please try again.";
+          button.textContent="▶ Try again";
+        }finally{button.disabled=false;}
       });
-    }
+    });
     client.auth.getSession().then(function(r){updateOnDemandAccess(r.data&&r.data.session);});
     client.auth.onAuthStateChange(function(event,session){updateOnDemandAccess(session);});
 
