@@ -362,29 +362,42 @@ footer a{color:#c9cdd3}
 <a href="#paranormal-audiobooks">Audiobooks</a><a href="#free-case-files">Free Crime Case Files</a><button class="navMore" type="button" aria-expanded="false" aria-controls="mobile-nav-options">+ MORE</button><span id="mobile-nav-options" class="navExtra"><a href="#dark-on-demand">Dark On Demand</a><a href="#free-paranormal-case-files">Free Paranormal Case Files</a><a href="true-crime.html" title="True Crime & Real Cases">True Crime</a><a href="#free-audio">DCA.Live Radio</a><a href="crime-forum.html">Crime Forum</a><a href="paranormal-forum.html">Paranormal Forum</a><a href="mystery-room.html">The Mystery Room</a><a href="broadcast-with-us.html">Broadcast with us</a><a href="messages.html">Private Messages <span id="unreadMessageBadge" hidden style="display:inline-block;background:#b91c2c;color:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:800;margin-left:4px;">0</span></a><a href="membership.html" title="Dark Case Membership — Sign In or Create Account">Member Sign In</a></span>
 </div></nav>
 
-<style>@media(max-width:650px){#dark-on-demand .dca-ondemand-layout{grid-template-columns:1fr!important}#dark-on-demand .dca-ondemand-layout>img{max-width:230px;margin:0 auto!important}}</style>
+<style>
+@media(max-width:650px){
+  #dark-on-demand .dca-ondemand-columns{grid-template-columns:1fr!important}
+  #dark-on-demand .dca-ondemand-layout{grid-template-columns:1fr!important}
+  #dark-on-demand .dca-ondemand-layout>img{max-width:230px;margin:0 auto!important}
+}
+</style>
 <section id="dark-on-demand" class="section">
   <div class="sectionhead"><h2>🎧 Dark On Demand</h2><p>Stream selected Dark Case Audio titles with a free membership.</p></div>
-  <div class="feature" style="max-width:850px;margin:0 auto">
-    <div class="dca-ondemand-layout" style="display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:22px;align-items:center">
-      <img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Russell%20Brand_%20The%20Fall%20From%20Fame.jpg" alt="Russell Brand: The Fall From Fame audiobook cover" style="width:100%;margin:0">
-      <div>
-        <span class="badge">Available to stream</span>
-        <h3 style="font-family:Georgia,serif;font-size:1.5rem;margin:10px 0 5px">Russell Brand: The Fall From Fame</h3>
-        <p class="meta" style="margin:0 0 10px">Dark Case Audio · Full audiobook</p>
-        <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
-        <div id="dca-ondemand-guest">
-          <p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p>
-          <a class="button" href="membership.html">Free membership · Sign in or register</a>
-        </div>
-        <div id="dca-ondemand-member" hidden>
-          <button type="button" class="button" id="dca-ondemand-play" style="cursor:pointer">▶ Play full audiobook</button>
-          <p id="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p>
+  <div class="dca-ondemand-columns" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch">
+    <div class="feature" style="margin:0;height:100%">
+      <h3 style="font-family:Georgia,serif;font-size:1.45rem;margin:0 0 16px">👻 Paranormal</h3>
+      <p style="color:#c3c8d1;margin:0">Paranormal titles will appear here as they become available to stream.</p>
+    </div>
+    <div class="feature" style="margin:0;height:100%">
+      <h3 style="font-family:Georgia,serif;font-size:1.45rem;margin:0 0 16px">🔎 True Crime</h3>
+      <div class="dca-ondemand-layout" style="display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:18px;align-items:center">
+        <img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Russell%20Brand_%20The%20Fall%20From%20Fame.jpg" alt="Russell Brand: The Fall From Fame audiobook cover" style="width:100%;margin:0">
+        <div>
+          <span class="badge">Available to stream</span>
+          <h4 style="font-family:Georgia,serif;font-size:1.25rem;margin:10px 0 5px">Russell Brand: The Fall From Fame</h4>
+          <p class="meta" style="margin:0 0 10px">Dark Case Audio · Full audiobook</p>
+          <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
+          <div id="dca-ondemand-guest">
+            <p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p>
+            <a class="button" href="membership.html">Free membership · Sign in or register</a>
+          </div>
+          <div id="dca-ondemand-member" hidden>
+            <button type="button" class="button" id="dca-ondemand-play" style="cursor:pointer">▶ Play full audiobook</button>
+            <p id="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p>
+          </div>
         </div>
       </div>
-    </div>
-    <div id="dca-ondemand-player-wrap" hidden style="margin-top:20px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px">
-      <audio id="dca-ondemand-player" controls preload="none" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
+      <div id="dca-ondemand-player-wrap" hidden style="margin-top:20px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px">
+        <audio id="dca-ondemand-player" controls preload="none" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
+      </div>
     </div>
   </div>
 </section>
