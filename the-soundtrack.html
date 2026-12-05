@@ -74,6 +74,7 @@ footer{text-align:center;color:#8f929b;border-top:1px solid var(--line);margin-t
    count.textContent=files.length+" "+(files.length===1?"track":"tracks");
    if(!files.length){list.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no tracks uploaded here just yet. Check back soon.</div>';return}
    list.innerHTML="";
+   const players=[];
    files.forEach((file,index)=>{
     const path=file.name;
     const url=client.storage.from("soundtrack").getPublicUrl(path).data.publicUrl;
@@ -85,7 +86,12 @@ footer{text-align:center;color:#8f929b;border-top:1px solid var(--line);margin-t
     const meta=document.createElement("p");meta.className="meta";meta.textContent="The Soundtrack · Track "+(index+1);
     info.append(h,meta);top.append(art,info);
     const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=url;audio.setAttribute("aria-label","Play "+niceName(file.name));
+    players.push(audio);
     audio.addEventListener("play",()=>document.querySelectorAll("#track-list audio").forEach(other=>{if(other!==audio)other.pause()}));
+    audio.addEventListener("ended",()=>{
+     const next=players[index+1];
+     if(next){next.currentTime=0;next.play().catch(err=>console.warn("The next track could not autoplay; use its play button.",err));}
+    });
     card.append(top,audio);list.append(card);
    });
   }catch(err){console.error("The Soundtrack could not load",err);count.textContent="";list.innerHTML='<div class="empty"><strong>Music is temporarily unavailable.</strong>Please try refreshing the page in a moment.</div>'}
