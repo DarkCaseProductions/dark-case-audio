@@ -75,7 +75,7 @@ footer{text-align:center;color:#8f929b;border-top:1px solid var(--line);margin-t
    if(!files.length){list.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no tracks uploaded here just yet. Check back soon.</div>';return}
    list.innerHTML="";
    files.forEach((file,index)=>{
-    const path=file.name.split("/").map(encodeURIComponent).join("/");
+    const path=file.name;
     const url=client.storage.from("soundtrack").getPublicUrl(path).data.publicUrl;
     const card=document.createElement("article");card.className="track";
     const top=document.createElement("div");top.className="track-top";
