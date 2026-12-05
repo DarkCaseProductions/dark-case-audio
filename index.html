@@ -411,6 +411,7 @@ footer a{color:#c9cdd3}
           <span class="badge">Available to stream</span>
           <h4 style="font-family:Georgia,serif;font-size:1.2rem;margin:10px 0 5px">The Forensic Files</h4>
           <p class="meta" style="margin:0 0 10px">BTK · Elizabeth Short · Jack Unterweger · John Wayne Gacy · Jeffrey Dahmer</p>
+          <p class="meta" style="margin:0 0 10px">Running time: 1 hour, 58 minutes, 42 seconds</p>
           <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
           <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
           <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="The Forensic Files - BTK - Elizabeth Short -  Jack Unterweger - John Wayne Gacy - Jeffrey Dahmer" style="cursor:pointer">▶ Play full audiobook</button><p class="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
@@ -420,7 +421,7 @@ footer a{color:#c9cdd3}
   </div>
   <div id="dca-ondemand-player-wrap" hidden style="margin-top:20px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px">
     <p id="dca-ondemand-now-playing" style="margin:0 0 8px;color:#c3c8d1">Now playing</p>
-    <audio id="dca-ondemand-player" controls preload="none" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
+    <audio id="dca-ondemand-player" controls preload="auto" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
   </div>
 </section>
 
@@ -595,12 +596,72 @@ Your browser does not support the audio player.
     var onDemandWrap=document.getElementById("dca-ondemand-player-wrap");
     var onDemandPlayer=document.getElementById("dca-ondemand-player");
     var onDemandNowPlaying=document.getElementById("dca-ondemand-now-playing");
+    var onDemandStreams={};
+    var onDemandPreloaders={};
+    var onDemandSessionToken=null;
+    var onDemandTitles=Array.from(onDemandButtons).map(function(button){return button.getAttribute("data-title");});
+    async function getOnDemandStreamUrl(title,session){
+      if(onDemandStreams[title])return onDemandStreams[title];
+      var response=await fetch(SUPABASE_URL+"/functions/v1/dark-on-demand-stream",{
+        method:"POST",
+        headers:{Authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"Content-Type":"application/json"},
+        body:JSON.stringify({title:title})
+      });
+      var data=await response.json();
+      if(!response.ok||!data.streamUrl)throw new Error(data.error||"Unable to prepare the audiobook.");
+      onDemandStreams[title]=data.streamUrl;
+      return data.streamUrl;
+    }
+    async function preloadOnDemandAudio(session){
+      if(!session||!session.user)return;
+      if(onDemandSessionToken===session.access_token)return;
+      onDemandSessionToken=session.access_token;
+      onDemandStreams={};
+      onDemandTitles.forEach(function(title){
+        var button=Array.from(onDemandButtons).find(function(item){return item.getAttribute("data-title")===title;});
+        var status=button&&button.parentElement.querySelector(".dca-ondemand-status");
+        if(status)status.textContent="Preparing audio in the background…";
+      });
+      await Promise.all(onDemandTitles.map(async function(title){
+        try{
+          var url=await getOnDemandStreamUrl(title,session);
+          var preloader=document.createElement("audio");
+          preloader.preload="metadata";
+          preloader.src=url;
+          preloader.setAttribute("aria-hidden","true");
+          preloader.style.display="none";
+          document.body.appendChild(preloader);
+          onDemandPreloaders[title]=preloader;
+          preloader.load();
+          var button=Array.from(onDemandButtons).find(function(item){return item.getAttribute("data-title")===title;});
+          var status=button&&button.parentElement.querySelector(".dca-ondemand-status");
+          if(status)status.textContent="Audio prepared. Press play when you're ready.";
+        }catch(err){
+          var button=Array.from(onDemandButtons).find(function(item){return item.getAttribute("data-title")===title;});
+          var status=button&&button.parentElement.querySelector(".dca-ondemand-status");
+          if(status)status.textContent="Audio will be prepared when you press play.";
+        }
+      }));
+    }
     function updateOnDemandAccess(session){
       var signedIn=!!(session&&session.user);
       onDemandGuests.forEach(function(el){el.hidden=signedIn;});
       onDemandMembers.forEach(function(el){el.hidden=!signedIn;});
-      if(!signedIn&&onDemandPlayer){onDemandPlayer.pause();onDemandPlayer.removeAttribute("src");onDemandPlayer.load();if(onDemandWrap)onDemandWrap.hidden=true;}
-      if(signedIn)document.querySelectorAll("#dark-on-demand .dca-ondemand-status").forEach(function(el){el.textContent="You're signed in. Press play to start streaming.";});
+      if(!signedIn){
+        onDemandSessionToken=null;
+        onDemandStreams={};
+        Object.keys(onDemandPreloaders).forEach(function(title){
+          onDemandPreloaders[title].pause();
+          onDemandPreloaders[title].removeAttribute("src");
+          onDemandPreloaders[title].load();
+          onDemandPreloaders[title].remove();
+        });
+        onDemandPreloaders={};
+        if(onDemandPlayer){onDemandPlayer.pause();onDemandPlayer.removeAttribute("src");onDemandPlayer.load();if(onDemandWrap)onDemandWrap.hidden=true;}
+      }else{
+        document.querySelectorAll("#dark-on-demand .dca-ondemand-status").forEach(function(el){el.textContent="Preparing audio in the background…";});
+        preloadOnDemandAudio(session);
+      }
     }
     onDemandButtons.forEach(function(button){
       button.addEventListener("click",async function(){
@@ -611,17 +672,12 @@ Your browser does not support the audio player.
         if(!session){updateOnDemandAccess(null);return;}
         button.disabled=true;
         button.textContent="Preparing stream…";
-        if(status)status.textContent="Checking your membership and preparing the audio…";
+        if(status)status.textContent="Checking the prepared audio…";
         try{
-          var response=await fetch(SUPABASE_URL+"/functions/v1/dark-on-demand-stream",{
-            method:"POST",
-            headers:{Authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"Content-Type":"application/json"},
-            body:JSON.stringify({title:title})
-          });
-          var data=await response.json();
-          if(!response.ok||!data.streamUrl)throw new Error(data.error||"Unable to start the audiobook.");
+          var url=await getOnDemandStreamUrl(title,session);
           onDemandPlayer.pause();
-          onDemandPlayer.src=data.streamUrl;
+          onDemandPlayer.src=url;
+          onDemandPlayer.preload="auto";
           onDemandWrap.hidden=false;
           if(onDemandNowPlaying)onDemandNowPlaying.textContent="Now playing: "+title;
           onDemandPlayer.load();
