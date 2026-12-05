@@ -363,58 +363,84 @@ footer a{color:#c9cdd3}
 </div></nav>
 
 <style>
-@media(max-width:650px){
-  #dark-on-demand .dca-ondemand-columns{grid-template-columns:1fr!important}
-  #dark-on-demand .dca-ondemand-layout{grid-template-columns:1fr!important}
-  #dark-on-demand .dca-ondemand-layout>img{max-width:230px;margin:0 auto!important}
+#dark-on-demand{position:relative;isolation:isolate;overflow:hidden;padding:28px 18px 24px;background:radial-gradient(ellipse at 12% 55%,rgba(0,111,145,.25),transparent 42%),radial-gradient(ellipse at 88% 55%,rgba(125,0,0,.22),transparent 42%),linear-gradient(110deg,#03090d,#08090d 52%,#100607);border:1px solid #20252c;border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.42)}
+#dark-on-demand:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:repeating-linear-gradient(115deg,transparent 0 5px,rgba(255,255,255,.035) 6px,transparent 7px 13px)}
+#dark-on-demand .sectionhead{text-align:center;margin:0 auto 26px;max-width:1100px}
+#dark-on-demand .sectionhead h2{font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.11em;font-size:clamp(2rem,5vw,3.6rem);font-weight:900;color:#f4f2ed;text-shadow:0 3px 15px #000;margin:0 0 7px}
+#dark-on-demand .sectionhead h2 span,#dark-on-demand .sectionhead p{color:#d7dce2}
+#dark-on-demand .sectionhead p{font-size:1rem;letter-spacing:.12em;text-transform:uppercase}
+#dark-on-demand .dca-ondemand-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+#dark-on-demand .dca-ondemand-panel{position:relative;min-width:0;padding:18px 20px 20px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,rgba(5,34,43,.96),rgba(4,13,18,.98));border:1px solid rgba(26,190,224,.65);box-shadow:0 0 18px rgba(0,174,220,.22),inset 0 0 28px rgba(0,135,175,.1)}
+#dark-on-demand .dca-ondemand-panel.crime{background:linear-gradient(145deg,rgba(48,9,10,.96),rgba(13,7,9,.98));border-color:rgba(194,29,36,.8);box-shadow:0 0 18px rgba(205,0,15,.2),inset 0 0 28px rgba(155,0,0,.1)}
+#dark-on-demand .dca-ondemand-panel>h3{font-family:Georgia,serif;font-size:clamp(1.55rem,3vw,2.45rem)!important;text-transform:uppercase;letter-spacing:.08em;text-align:center;color:#f4f5f7;margin:0 0 18px!important;padding:4px 0 13px;border-bottom:1px solid rgba(93,196,217,.35);text-shadow:0 2px 10px #000}
+#dark-on-demand .crime>h3{border-color:rgba(219,61,61,.45)}
+#dark-on-demand .dca-ondemand-title{display:grid!important;grid-template-columns:minmax(125px, min(42%,210px)) minmax(0,1fr)!important;gap:18px!important;align-items:center!important;padding:10px 0}
+#dark-on-demand .dca-ondemand-title+ .dca-ondemand-title{margin-top:14px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.13)!important}
+#dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{width:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:13px;border:1px solid rgba(255,255,255,.2);box-shadow:0 5px 18px rgba(0,0,0,.55)}
+#dark-on-demand .dca-ondemand-title h4{font-family:Arial,sans-serif!important;font-size:clamp(1.05rem,1.7vw,1.5rem)!important;line-height:1.2;color:#fff;margin:8px 0!important}
+#dark-on-demand .dca-ondemand-title p{line-height:1.4}
+#dark-on-demand .dca-ondemand-title .meta{color:#d2d6dc;font-size:.93rem}
+#dark-on-demand .dca-ondemand-title .badge{display:inline-block;background:#252a32;color:#f4f4f4;border:1px solid #444b55;border-radius:999px;padding:4px 10px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+#dark-on-demand .dca-ondemand-play,#dark-on-demand .dca-ondemand-guest .button{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:290px;min-height:45px;background:linear-gradient(#e3212a,#9b0008)!important;border:1px solid #f02b34!important;border-radius:9px;color:#fff!important;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.45);text-align:center}
+#dark-on-demand .dca-ondemand-play:hover,#dark-on-demand .dca-ondemand-guest .button:hover{filter:brightness(1.13)}
+#dark-on-demand .dca-ondemand-status{font-size:.8rem!important;color:#c0c8d0!important}
+#dark-on-demand #dca-ondemand-player-wrap{background:linear-gradient(110deg,#071820,#10090b)!important;border:1px solid #53606a!important;box-shadow:0 8px 25px rgba(0,0,0,.4)}
+@media(max-width:760px){
+ #dark-on-demand .dca-ondemand-columns{grid-template-columns:1fr!important}
+ #dark-on-demand .dca-ondemand-title{grid-template-columns:minmax(105px,36%) minmax(0,1fr)!important;gap:13px!important}
+ #dark-on-demand{padding:20px 12px}
+}
+@media(max-width:420px){
+ #dark-on-demand .dca-ondemand-title{grid-template-columns:1fr!important}
+ #dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{max-width:230px;margin:0 auto!important}
 }
 </style>
 <section id="dark-on-demand" class="section">
-  <div class="sectionhead"><h2>🎧 Dark On Demand</h2><p>Stream selected Dark Case Audio titles with a free membership.</p></div>
-  <div class="dca-ondemand-columns" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch">
-    <div class="feature" style="margin:0;height:100%">
-      <h3 style="font-family:Georgia,serif;font-size:1.45rem;margin:0 0 16px">👻 Paranormal</h3>
-      <article class="dca-ondemand-title" style="display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:16px;align-items:center">
-        <img src="Consumed%20by%20Fire_%20Dark%20Case%20Audio.jpg" alt="Consumed by Fire — The Human Combustion Mystery cover" style="width:100%;margin:0">
+  <div class="sectionhead"><h2>Dark On Demand ▶</h2><p>Stream full audiobooks with a free Dark Case Audio membership</p></div>
+  <div class="dca-ondemand-columns">
+    <div class="dca-ondemand-panel paranormal">
+      <h3>👻 Paranormal</h3>
+      <article class="dca-ondemand-title">
+        <img src="Consumed%20by%20Fire_%20Dark%20Case%20Audio.jpg" alt="Consumed by Fire — The Human Combustion Mystery cover">
         <div>
           <span class="badge">Available to stream</span>
-          <h4 style="font-family:Georgia,serif;font-size:1.2rem;margin:10px 0 5px">Consumed by Fire — The Human Combustion Mystery</h4>
-          <p class="meta" style="margin:0 0 10px">Dark Case Audio · 12-part audio series</p>
-          <p class="meta" style="margin:0 0 10px">Running time: 3 hours, 13 minutes, 42 seconds</p>
+          <h4>Consumed by Fire — The Human Combustion Mystery</h4>
+          <p class="meta">Dark Case Audio · 12-part audio series</p>
+          <p class="meta">◷ Running time: 3 hours, 13 minutes, 42 seconds</p>
           <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
           <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
-          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Consumed by Fire — The Human Combustion Mystery" style="cursor:pointer">▶ Play full audiobook</button><p class="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
+          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Consumed by Fire — The Human Combustion Mystery" style="cursor:pointer">▶ Play audiobook</button><p class="dca-ondemand-status" role="status" style="margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
       </article>
     </div>
-    <div class="feature" style="margin:0;height:100%">
-      <h3 style="font-family:Georgia,serif;font-size:1.45rem;margin:0 0 16px">🔎 True Crime</h3>
-      <article class="dca-ondemand-title" style="display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:16px;align-items:center">
-        <img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Russell%20Brand_%20The%20Fall%20From%20Fame.jpg" alt="Russell Brand: The Fall From Fame audiobook cover" style="width:100%;margin:0">
+    <div class="dca-ondemand-panel crime">
+      <h3>🔎 True Crime</h3>
+      <article class="dca-ondemand-title">
+        <img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Russell%20Brand_%20The%20Fall%20From%20Fame.jpg" alt="Russell Brand: The Fall From Fame audiobook cover">
         <div>
           <span class="badge">Available to stream</span>
-          <h4 style="font-family:Georgia,serif;font-size:1.2rem;margin:10px 0 5px">Russell Brand: The Fall From Fame</h4>
-          <p class="meta" style="margin:0 0 10px">Dark Case Audio · Full audiobook</p>
-          <p class="meta" style="margin:0 0 10px">Running time: 1 hour, 51 minutes, 45 seconds</p>
+          <h4>Russell Brand: The Fall From Fame</h4>
+          <p class="meta">Dark Case Audio · Full audiobook</p>
+          <p class="meta">◷ Running time: 1 hour, 51 minutes, 45 seconds</p>
           <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
           <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
-          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Russell Brand: The Fall From Fame" style="cursor:pointer">▶ Play full audiobook</button><p class="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
+          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="Russell Brand: The Fall From Fame" style="cursor:pointer">▶ Play audiobook</button><p class="dca-ondemand-status" role="status" style="margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
       </article>
-      <article class="dca-ondemand-title" style="display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:16px;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid #343a44">
-        <div role="img" aria-label="The Forensic Files audio collection cover" style="width:100%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;border:1px solid #454b57;border-radius:12px;background:linear-gradient(145deg,#202833,#090b10);color:#f2f2f2">
-          <span style="font-size:.7rem;letter-spacing:2px;color:#b9c2ce">DARK CASE AUDIO</span>
-          <strong style="font-family:Georgia,serif;font-size:1.35rem;line-height:1.15;margin-top:10px">THE<br>FORENSIC<br>FILES</strong>
-          <span style="font-size:.65rem;letter-spacing:1px;margin-top:10px;color:#b9c2ce">FIVE CASES</span>
+      <article class="dca-ondemand-title">
+        <div class="dca-ondemand-cover" role="img" aria-label="The Forensic Files audio collection cover" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:radial-gradient(circle at 75% 20%,#174c67,#090d14 54%,#160708);color:#f2f2f2">
+          <span style="font-size:.65rem;letter-spacing:2px;color:#b9c2ce">DARK CASE AUDIO</span>
+          <strong style="font-family:Georgia,serif;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.05;margin-top:10px">THE<br>FORENSIC<br>FILES</strong>
+          <span style="font-size:.62rem;letter-spacing:1px;margin-top:10px;color:#b9c2ce">FIVE CASES</span>
         </div>
         <div>
           <span class="badge">Available to stream</span>
-          <h4 style="font-family:Georgia,serif;font-size:1.2rem;margin:10px 0 5px">The Forensic Files</h4>
-          <p class="meta" style="margin:0 0 10px">BTK · Elizabeth Short · Jack Unterweger · John Wayne Gacy · Jeffrey Dahmer</p>
-          <p class="meta" style="margin:0 0 10px">Running time: 1 hour, 58 minutes, 42 seconds</p>
+          <h4>The Forensic Files</h4>
+          <p class="meta">BTK · Elizabeth Short · Jack Unterweger · John Wayne Gacy · Jeffrey Dahmer</p>
+          <p class="meta">◷ Running time: 1 hour, 58 minutes, 42 seconds</p>
           <p style="color:#c3c8d1;margin:0 0 14px">Listen online with a free Dark Case Audio membership.</p>
           <div class="dca-ondemand-guest"><p style="margin:0 0 12px;color:#e5e7eb">Sign in with your free membership to start listening, or create a free account.</p><a class="button" href="membership.html">Free membership · Sign in or register</a></div>
-          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="The Forensic Files - BTK - Elizabeth Short -  Jack Unterweger - John Wayne Gacy - Jeffrey Dahmer" style="cursor:pointer">▶ Play full audiobook</button><p class="dca-ondemand-status" role="status" style="color:#aeb3bd;font-size:.86rem;margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
+          <div class="dca-ondemand-member" hidden><button type="button" class="button dca-ondemand-play" data-title="The Forensic Files - BTK - Elizabeth Short -  Jack Unterweger - John Wayne Gacy - Jeffrey Dahmer" style="cursor:pointer">▶ Play audiobook</button><p class="dca-ondemand-status" role="status" style="margin:9px 0 0">You're signed in. Press play to start streaming.</p></div>
         </div>
       </article>
     </div>
