@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Soundtrack | Dark Case Audio</title>
+<meta name="description" content="Stream music from The Soundtrack, a Dark Case Audio music collection. Listen free, with no account required.">
+<link rel="canonical" href="https://darkcaseaudio.com/the-soundtrack.html">
+<meta name="theme-color" content="#08090c">
+<style>
+:root{--bg:#08090c;--panel:#12151b;--panel2:#181c23;--text:#f2f2f2;--muted:#aeb3bd;--line:#292e37;--accent:#b8a0ff;--accent2:#6d4bd1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#201738 0,#08090c 48%,#050609 100%);color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif}
+.container{width:min(1120px,92%);margin:auto}
+header{padding:20px 0 10px;text-align:center}header img{display:block;width:100%;max-width:1120px;height:auto;margin:auto;border-radius:12px}
+nav{position:sticky;top:0;z-index:10;margin:8px auto 30px;background:rgba(10,11,15,.95);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(10px)}
+.navinner{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:8px}
+nav a{color:#eee;text-decoration:none;padding:9px 14px;border-radius:8px;font-size:.9rem;font-weight:700}nav a:hover{background:#6d4bd1}
+.hero{border:1px solid #49386c;border-radius:18px;padding:clamp(28px,5vw,58px);background:linear-gradient(130deg,rgba(90,57,150,.38),rgba(12,13,19,.95) 60%),radial-gradient(circle at 90% 15%,rgba(186,151,255,.2),transparent 32%);box-shadow:0 20px 50px #0008}
+.kicker{color:#c6b6ff;text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:800;margin:0 0 12px}
+h1{font:clamp(2.6rem,7vw,5rem)/1 Georgia,serif;letter-spacing:2px;margin:0 0 14px}
+.hero p{max-width:700px;color:#d0ccd9;font-size:1.05rem;margin:0}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:13px;margin:38px 0 20px}
+h2{font:2rem Georgia,serif;margin:0}.sectionhead p{color:var(--muted);margin:0;font-size:.9rem}
+.tracklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.track{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.track-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.art{width:66px;height:66px;flex:0 0 66px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#342455,#11131a);border:1px solid #58477d;color:#d9caff;font-size:1.6rem}
+.track h3{font:1.15rem/1.25 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}
+.track .meta{color:var(--muted);font-size:.84rem;margin:0}
+audio{width:100%;height:42px;display:block;margin-top:10px;color-scheme:dark}
+.empty{border:1px dashed #51436b;border-radius:14px;padding:28px;text-align:center;background:#111019;color:#c8c1d7}
+.empty strong{display:block;color:#fff;font:1.3rem Georgia,serif;margin-bottom:8px}
+.note{color:#8f899e;font-size:.85rem;text-align:center;margin:25px 0 0}
+footer{text-align:center;color:#8f929b;border-top:1px solid var(--line);margin-top:55px;padding:25px 0 40px}footer a{color:#c8b8ff}
+@media(max-width:650px){.navinner{gap:2px}.navinner a{padding:7px 8px;font-size:.75rem}.sectionhead{display:block}.sectionhead p{margin-top:5px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><a href="index.html" aria-label="Dark Case Audio home"><img src="Dark%20Case%20Audio%20Investigation%20Desk.png" alt="Dark Case Audio"></a></header>
+<nav aria-label="Main navigation"><div class="navinner">
+<a href="index.html">Home</a><a href="index.html#paranormal-audiobooks">Audiobooks</a><a href="index.html#dark-on-demand">Dark On Demand</a><a href="mystery-room.html">The Mystery Room</a><a href="index.html#free-audio">DCA.Live Radio</a><a href="the-soundtrack.html" aria-current="page">The Soundtrack</a>
+</div></nav>
+<main>
+<section class="hero">
+<p class="kicker">Dark Case Audio presents</p>
+<h1>THE SOUNDTRACK</h1>
+<p>Music from Dark Case Audio. Settle in, choose a track and listen straight from the page. No sign-in, no membership and no download required.</p>
+</section>
+<section aria-labelledby="music-heading">
+<div class="sectionhead"><div><h2 id="music-heading">Listen to the music</h2><p>Free streaming · Open to everyone</p></div><p id="track-count">Loading music…</p></div>
+<div id="track-list" class="tracklist" aria-live="polite">
+<div class="empty"><strong>Loading The Soundtrack</strong>Just getting the music ready…</div>
+</div>
+<p class="note">The Soundtrack is a separate music collection and does not affect Dark On Demand, audiobooks or DCA.Live Radio.</p>
+</section>
+</main>
+<footer><p>© Dark Case Audio · A Dark Case Productions service</p><a href="index.html">Return to Dark Case Audio</a></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const URL="https://inhiiamepxwjtfyqlqir.supabase.co";
+ const KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
+ const list=document.getElementById("track-list"),count=document.getElementById("track-count");
+ function niceName(name){return name.replace(/\\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim().replace(/\b\w/g,c=>c.toUpperCase())}
+ function duration(seconds){if(!Number.isFinite(seconds)||seconds<=0)return "";const m=Math.floor(seconds/60),s=Math.floor(seconds%60);return m+":"+String(s).padStart(2,"0")}
+ async function load(){
+  try{
+   const client=window.supabase.createClient(URL,KEY);
+   const {data,error}=await client.storage.from("soundtrack").list("",{limit:200,sortBy:{column:"name",order:"asc"}});
+   if(error)throw error;
+   const files=(data||[]).filter(f=>f.name&&!f.name.startsWith(".")&&/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name));
+   count.textContent=files.length+" "+(files.length===1?"track":"tracks");
+   if(!files.length){list.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no tracks uploaded here just yet. Check back soon.</div>';return}
+   list.innerHTML="";
+   files.forEach((file,index)=>{
+    const path=file.name.split("/").map(encodeURIComponent).join("/");
+    const url=client.storage.from("soundtrack").getPublicUrl(path).data.publicUrl;
+    const card=document.createElement("article");card.className="track";
+    const top=document.createElement("div");top.className="track-top";
+    const art=document.createElement("div");art.className="art";art.setAttribute("aria-hidden","true");art.textContent="♫";
+    const info=document.createElement("div");
+    const h=document.createElement("h3");h.textContent=niceName(file.name);
+    const meta=document.createElement("p");meta.className="meta";meta.textContent="The Soundtrack · Track "+(index+1);
+    info.append(h,meta);top.append(art,info);
+    const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=url;audio.setAttribute("aria-label","Play "+niceName(file.name));
+    audio.addEventListener("play",()=>document.querySelectorAll("#track-list audio").forEach(other=>{if(other!==audio)other.pause()}));
+    card.append(top,audio);list.append(card);
+   });
+  }catch(err){console.error("The Soundtrack could not load",err);count.textContent="";list.innerHTML='<div class="empty"><strong>Music is temporarily unavailable.</strong>Please try refreshing the page in a moment.</div>'}
+ }
+ load();
+})();
+</script>
+</body>
+</html>
