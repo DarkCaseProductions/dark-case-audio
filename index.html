@@ -363,50 +363,35 @@ footer a{color:#c9cdd3}
 </div></nav>
 
 <style>
-/* Dark On Demand — cinematic two-world layout based on the approved artwork */
-#dark-on-demand{position:relative;isolation:isolate;overflow:hidden;padding:0 14px 18px;background:linear-gradient(180deg,#03070a 0%,#05080c 42%,#08090d 100%);border:1px solid #26313b;border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.55)}
-#dark-on-demand:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 42%,rgba(0,132,170,.18),transparent 43%),radial-gradient(ellipse at 88% 45%,rgba(150,0,10,.19),transparent 45%),repeating-linear-gradient(125deg,transparent 0 9px,rgba(255,255,255,.018) 10px,transparent 11px 22px)}
-#dark-on-demand .sectionhead{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-width:none;margin:0 -14px 22px;padding:22px 18px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 8% 50%,rgba(0,132,170,.2),transparent 38%),radial-gradient(ellipse at 92% 50%,rgba(145,0,8,.2),transparent 38%),linear-gradient(90deg,#020609,#09090c 50%,#090506)}
-#dark-on-demand .sectionhead:before{content:"DARK CASE AUDIO";display:block;color:#e9edf1;font:600 clamp(.62rem,1.1vw,.9rem)/1.2 Arial,sans-serif;letter-spacing:.55em;margin:0 0 5px;text-shadow:0 2px 8px #000}
-#dark-on-demand .sectionhead h2{display:block;font-family:Georgia,'Times New Roman',serif;text-transform:uppercase;letter-spacing:.035em;font-size:clamp(2rem,5.5vw,4.7rem);font-weight:900;line-height:1.02;color:#f2f0ed;text-shadow:0 3px 16px #000;margin:0}
-#dark-on-demand .sectionhead h2:after{content:"";display:inline-block;width:.82em;height:.82em;margin-left:.2em;vertical-align:-.04em;border:3px solid #f4f4f4;border-radius:50%;background:conic-gradient(from 90deg,transparent 0 25%,#f4f4f4 26% 100%);clip-path:circle(50%)}
-#dark-on-demand .sectionhead h2 span{color:#c91920}
-#dark-on-demand .sectionhead p{margin:5px 0 0;color:#e0e2e5;font-size:clamp(.68rem,1.25vw,1.02rem);letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+/* Dark On Demand — artwork-led layout */
+#dark-on-demand{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:none;margin:24px auto;padding:0 14px 18px;background:#030609;border:1px solid #27333c;border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.55)}
+#dark-on-demand:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 45%,rgba(0,150,190,.2),transparent 44%),radial-gradient(ellipse at 88% 45%,rgba(170,0,12,.2),transparent 44%)}
+#dark-on-demand .sectionhead{display:block;max-width:none;margin:0 -14px 18px;padding:0;border:0;background:#030609;line-height:0}
+#dark-on-demand .dod-hero{display:block;width:100%;height:auto;max-height:250px;object-fit:cover}
 #dark-on-demand .dca-ondemand-columns{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
-#dark-on-demand .dca-ondemand-panel{position:relative;min-width:0;padding:0 18px 14px;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,rgba(0,145,180,.2),transparent 48%),linear-gradient(145deg,#06232c 0%,#041319 55%,#030b10 100%);border:1px solid rgba(26,190,224,.78);box-shadow:0 0 22px rgba(0,174,220,.23),inset 0 0 35px rgba(0,135,175,.12)}
-#dark-on-demand .dca-ondemand-panel.crime{background:radial-gradient(ellipse at 85% 10%,rgba(160,0,8,.22),transparent 48%),linear-gradient(145deg,#26090b 0%,#12080a 58%,#090609 100%);border-color:rgba(220,35,42,.82);box-shadow:0 0 22px rgba(205,0,15,.22),inset 0 0 35px rgba(155,0,0,.12)}
-#dark-on-demand .dca-ondemand-panel>h3{position:relative;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.55rem,3.2vw,2.65rem)!important;text-transform:uppercase;letter-spacing:.055em;text-align:center;color:#f5f6f8;margin:0 -18px 8px!important;padding:12px 8px 11px;border-bottom:1px solid rgba(93,196,217,.42);background:linear-gradient(90deg,rgba(0,12,18,.12),rgba(0,0,0,.42),rgba(0,12,18,.12));text-shadow:0 2px 12px #000}
-#dark-on-demand .dca-ondemand-panel.crime>h3{border-color:rgba(219,61,61,.5);background:linear-gradient(90deg,rgba(24,0,0,.15),rgba(0,0,0,.46),rgba(24,0,0,.15))}
-#dark-on-demand .dca-ondemand-title{display:grid!important;grid-template-columns:minmax(145px,44%) minmax(0,1fr)!important;gap:18px!important;align-items:center!important;padding:10px 0}
-#dark-on-demand .dca-ondemand-title+.dca-ondemand-title{margin-top:5px!important;padding-top:13px!important;border-top:1px solid rgba(255,255,255,.15)!important}
-#dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{display:block;width:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:13px;border:1px solid rgba(255,255,255,.24);box-shadow:0 6px 22px rgba(0,0,0,.65)}
-#dark-on-demand .dca-ondemand-title h4{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(1.05rem,1.8vw,1.65rem)!important;line-height:1.16;color:#fff;margin:8px 0!important}
+#dark-on-demand .dca-ondemand-panel{position:relative;min-width:0;padding:0 18px 15px;border-radius:15px;overflow:hidden;background:linear-gradient(180deg,rgba(0,32,42,.92),rgba(0,12,17,.98)),url('dark-on-demand-paranormal.svg') center top/cover no-repeat;border:2px solid #087f9c;box-shadow:0 0 24px rgba(0,174,220,.24),inset 0 0 36px rgba(0,135,175,.12)}
+#dark-on-demand .dca-ondemand-panel.crime{background:linear-gradient(180deg,rgba(35,4,7,.92),rgba(12,5,7,.98)),url('dark-on-demand-true-crime.svg') center top/cover no-repeat;border-color:#b81722;box-shadow:0 0 24px rgba(205,0,15,.23),inset 0 0 36px rgba(155,0,0,.12)}
+#dark-on-demand .dca-ondemand-panel>h3{display:block!important;margin:0 -18px 8px!important;padding:0!important;line-height:0!important;border:0!important;background:none!important}
+#dark-on-demand .dod-category-art{display:block;width:100%;height:auto;aspect-ratio:900/130;object-fit:cover}
+#dark-on-demand .dca-ondemand-title{display:grid!important;grid-template-columns:minmax(150px,52%) minmax(0,1fr)!important;gap:18px!important;align-items:center!important;padding:10px 0}
+#dark-on-demand .dca-ondemand-title+.dca-ondemand-title{margin-top:5px!important;padding-top:13px!important;border-top:1px solid rgba(255,255,255,.18)!important}
+#dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{display:block;width:100%!important;max-width:none!important;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.3);box-shadow:0 6px 24px rgba(0,0,0,.7)}
+#dark-on-demand .dca-ondemand-title h4{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(1.08rem,1.7vw,1.75rem)!important;line-height:1.15;color:#fff;margin:8px 0!important}
 #dark-on-demand .dca-ondemand-title p{line-height:1.35;margin:7px 0}
-#dark-on-demand .dca-ondemand-title .meta{color:#e0e3e8;font-size:clamp(.78rem,1.05vw,.98rem)}
-#dark-on-demand .dca-ondemand-title .badge{display:inline-block;background:rgba(35,40,48,.92);color:#f4f4f4;border:1px solid #555d68;border-radius:999px;padding:4px 10px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
-#dark-on-demand .dca-ondemand-play,#dark-on-demand .dca-ondemand-guest .button{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:310px;min-height:46px;background:linear-gradient(180deg,#f1262e 0%,#b40009 72%,#790006 100%)!important;border:1px solid #ff424a!important;border-radius:9px;color:#fff!important;font-weight:900;font-size:.98rem;box-shadow:0 5px 18px rgba(0,0,0,.55),0 0 13px rgba(220,0,15,.16);text-align:center;text-transform:uppercase}
+#dark-on-demand .dca-ondemand-title .meta{color:#e6e8eb;font-size:clamp(.78rem,1vw,.98rem)}
+#dark-on-demand .dca-ondemand-title .badge{display:inline-block;background:rgba(35,40,48,.94);color:#f4f4f4;border:1px solid #68717a;border-radius:999px;padding:4px 10px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
+#dark-on-demand .dca-ondemand-play,#dark-on-demand .dca-ondemand-guest .button{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:330px;min-height:48px;background:linear-gradient(180deg,#f1262e 0%,#b40009 72%,#790006 100%)!important;border:1px solid #ff424a!important;border-radius:9px;color:#fff!important;font-weight:900;font-size:1rem;box-shadow:0 5px 18px rgba(0,0,0,.55),0 0 13px rgba(220,0,15,.18);text-align:center;text-transform:uppercase}
 #dark-on-demand .dca-ondemand-play:hover,#dark-on-demand .dca-ondemand-guest .button:hover{filter:brightness(1.13)}
 #dark-on-demand .dca-ondemand-status{font-size:.78rem!important;color:#c8d0d8!important;line-height:1.3}
 #dark-on-demand #dca-ondemand-player-wrap{background:linear-gradient(110deg,#071820,#10090b)!important;border:1px solid #53606a!important;box-shadow:0 8px 25px rgba(0,0,0,.4)}
-@media(max-width:760px){
- #dark-on-demand{padding:0 10px 12px}
- #dark-on-demand .sectionhead{margin-left:-10px;margin-right:-10px;padding:18px 10px 15px}
- #dark-on-demand .dca-ondemand-columns{grid-template-columns:1fr!important}
- #dark-on-demand .dca-ondemand-title{grid-template-columns:minmax(130px,38%) minmax(0,1fr)!important;gap:14px!important}
-}
-@media(max-width:430px){
- #dark-on-demand .sectionhead h2{font-size:1.8rem;letter-spacing:0}
- #dark-on-demand .sectionhead:before{letter-spacing:.35em}
- #dark-on-demand .dca-ondemand-title{grid-template-columns:1fr!important}
- #dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{max-width:250px;margin:0 auto!important}
- #dark-on-demand .dca-ondemand-title>div:last-child{text-align:left}
-}
+@media(max-width:760px){#dark-on-demand{padding:0 9px 12px}#dark-on-demand .sectionhead{margin-left:-9px;margin-right:-9px}#dark-on-demand .dca-ondemand-columns{grid-template-columns:1fr!important}#dark-on-demand .dca-ondemand-title{grid-template-columns:minmax(130px,43%) minmax(0,1fr)!important;gap:14px!important}}
+@media(max-width:430px){#dark-on-demand .dod-hero{min-height:105px;object-fit:cover}#dark-on-demand .dca-ondemand-title{grid-template-columns:1fr!important}#dark-on-demand .dca-ondemand-title>img,#dark-on-demand .dca-ondemand-cover{max-width:260px;margin:0 auto!important}#dark-on-demand .dca-ondemand-title>div:last-child{text-align:left}}
 </style>
 <section id="dark-on-demand" class="section">
-  <div class="sectionhead"><h2>DARK ON <span>DEMAND</span></h2><p>Stream full audiobooks with a free Dark Case Audio membership</p></div>
+  <div class="sectionhead"><img class="dod-hero" src="dark-on-demand-banner.svg" alt="Dark Case Audio — Dark On Demand. Stream full audiobooks with a free Dark Case Audio membership."></div>
   <div class="dca-ondemand-columns">
     <div class="dca-ondemand-panel paranormal">
-      <h3>👻 Paranormal</h3>
+      <h3><img class="dod-category-art" src="dark-on-demand-paranormal.svg" alt="Paranormal"></h3>
       <article class="dca-ondemand-title">
         <img src="Consumed%20by%20Fire_%20Dark%20Case%20Audio.jpg" alt="Consumed by Fire — The Human Combustion Mystery cover">
         <div>
@@ -421,7 +406,7 @@ footer a{color:#c9cdd3}
       </article>
     </div>
     <div class="dca-ondemand-panel crime">
-      <h3>🔎 True Crime</h3>
+      <h3><img class="dod-category-art" src="dark-on-demand-true-crime.svg" alt="True Crime"></h3>
       <article class="dca-ondemand-title">
         <img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Russell%20Brand_%20The%20Fall%20From%20Fame.jpg" alt="Russell Brand: The Fall From Fame audiobook cover">
         <div>
@@ -435,11 +420,7 @@ footer a{color:#c9cdd3}
         </div>
       </article>
       <article class="dca-ondemand-title">
-        <div class="dca-ondemand-cover" role="img" aria-label="The Forensic Files audio collection cover" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:radial-gradient(circle at 75% 20%,#174c67,#090d14 54%,#160708);color:#f2f2f2">
-          <span style="font-size:.65rem;letter-spacing:2px;color:#b9c2ce">DARK CASE AUDIO</span>
-          <strong style="font-family:Georgia,serif;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.05;margin-top:10px">THE<br>FORENSIC<br>FILES</strong>
-          <span style="font-size:.62rem;letter-spacing:1px;margin-top:10px;color:#b9c2ce">FIVE CASES</span>
-        </div>
+        <img src="the-forensic-files-cover.svg" alt="The Forensic Files — BTK, Elizabeth Short, Jack Unterweger, John Wayne Gacy and Jeffrey Dahmer">
         <div>
           <span class="badge">Available to stream</span>
           <h4>The Forensic Files</h4>
