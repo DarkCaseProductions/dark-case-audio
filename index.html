@@ -1222,5 +1222,84 @@ audio.addEventListener("timeupdate",function(){if(isFinite(audio.duration)&&audi
 </script>
 
 
+
+<style id="dca-mobile-app-layout-fix">
+/* Mobile catalogue layout used inside the Dark Case Audio app WebView */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  nav {
+    position: relative !important;
+    top: auto !important;
+    margin: 8px auto 22px !important;
+  }
+  #dca-catalog-search { scroll-margin-top: 12px; }
+  #dark-on-demand {
+    width: 100%;
+    max-width: 100%;
+    margin: 18px auto !important;
+    padding: 0 10px 14px !important;
+    overflow: hidden;
+  }
+  #dark-on-demand .sectionhead {
+    margin-left: -10px !important;
+    margin-right: -10px !important;
+  }
+  #dark-on-demand .dod-hero {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+  }
+  #dark-on-demand .dca-ondemand-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  #dark-on-demand .dca-ondemand-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px 14px !important;
+  }
+  #dark-on-demand .dca-ondemand-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    min-width: 0;
+    padding: 14px 0 !important;
+  }
+  #dark-on-demand .dca-ondemand-title > img,
+  #dark-on-demand .dca-ondemand-cover {
+    width: min(100%, 190px) !important;
+    max-width: 190px !important;
+    height: auto;
+    margin: 0 auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: contain !important;
+  }
+  #dark-on-demand .dca-ondemand-title > div:last-child {
+    width: 100%;
+    min-width: 0;
+    text-align: left !important;
+  }
+  #dark-on-demand .dca-ondemand-title h4 {
+    font-size: 1.08rem !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+  #dark-on-demand .dca-ondemand-title p {
+    overflow-wrap: anywhere;
+  }
+  #dark-on-demand .dca-ondemand-play,
+  #dark-on-demand .dca-ondemand-guest .button {
+    width: 100% !important;
+    max-width: none !important;
+    white-space: normal;
+  }
+}
+</style>
+
 </body>
 </html>
