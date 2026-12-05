@@ -507,7 +507,7 @@ footer a{color:#c9cdd3}
       </article>
     </div>
   </div>
-  <div id="dca-ondemand-player-wrap" hidden style="margin-top:20px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px">
+  <div id="dca-ondemand-player-wrap" hidden style="margin-top:10px;padding:14px;background:#080a0e;border:1px solid #343a46;border-radius:10px;width:100%;box-sizing:border-box">
     <p id="dca-ondemand-now-playing" style="margin:0 0 8px;color:#c3c8d1">Now playing</p>
     <audio id="dca-ondemand-player" controls preload="auto" controlsList="nodownload" style="display:block;width:100%;height:44px"></audio>
   </div>
@@ -752,6 +752,7 @@ Your browser does not support the audio player.
           onDemandPlayer.src=url;
           onDemandPlayer.preload="auto";
           onDemandWrap.hidden=false;
+          button.insertAdjacentElement("afterend",onDemandWrap);
           if(onDemandNowPlaying)onDemandNowPlaying.textContent="Now playing: "+title;
           onDemandPlayer.load();
           await onDemandPlayer.play();
