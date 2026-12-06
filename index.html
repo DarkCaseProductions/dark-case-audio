@@ -245,6 +245,15 @@ footer a{color:#c9cdd3}
   .mystery-home-emblem{flex-basis:56px!important;width:56px!important;height:56px!important}
   .mystery-home-button{font-size:.82rem!important;padding:11px 10px!important}
 }
+
+/* Clickable Soundtrack banner beneath the live radio */
+.soundtrack-home-banner{display:block;position:relative;width:min(1180px,92%);margin:26px auto 34px;overflow:hidden;border:1px solid #514633;border-radius:16px;box-shadow:0 16px 42px rgba(0,0,0,.38);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.soundtrack-home-banner img{display:block;width:100%;height:auto;transition:transform .35s ease}
+.soundtrack-home-banner:hover,.soundtrack-home-banner:focus-visible{transform:translateY(-3px);border-color:#c4a46b;box-shadow:0 20px 48px rgba(0,0,0,.5),0 0 0 2px rgba(196,164,107,.16);outline:none}
+.soundtrack-home-banner:hover img{transform:scale(1.012)}
+@media(max-width:650px){.soundtrack-home-banner{width:92%;margin:18px auto 25px;border-radius:11px}}
+@media(prefers-reduced-motion:reduce){.soundtrack-home-banner,.soundtrack-home-banner img{transition:none}}
+
 </style>
 <meta name="description" content="Dark Case Audio brings together true crime, real crime cases, investigative case files, audiobooks, ebooks and paranormal investigations from the UK and around the world.">
 <link rel="canonical" href="https://darkcaseaudio.com/">
@@ -309,6 +318,9 @@ Your browser does not support the audio player.
 <div class="dca-share-box radioShareBox"><label for="radio-share-url">Sharing link DCA Live Radio</label><input id="radio-share-url" class="dca-share-url" type="text" value="https://darkcaseaudio.com/share/dca-radio.html" readonly aria-label="Direct link to Dark Case Radio"><button id="radio-share-copy" class="dca-share-copy" type="button">Copy link</button></div>
 </section>
 
+<a class="soundtrack-home-banner" href="the-soundtrack.html" aria-label="Visit The Soundtrack music collection">
+ <img src="Dark%20Case%20Audio%20Soundtrack.png" alt="The Soundtrack — Dark Case Audio">
+</a>
 
 <nav id="site-nav"><div class="navinner">
 <a href="#paranormal-audiobooks">Audiobooks</a><a href="#free-case-files">Free Crime Case Files</a><button class="navMore" type="button" aria-expanded="false" aria-controls="mobile-nav-options">+ MORE</button><span id="mobile-nav-options" class="navExtra"><a href="#dark-on-demand">Dark On Demand</a><a href="#free-paranormal-case-files">Free Paranormal Case Files</a><a href="true-crime.html" title="True Crime & Real Cases">True Crime</a><a href="#free-audio">DCA.Live Radio</a><a href="crime-forum.html">Crime Forum</a><a href="paranormal-forum.html">Paranormal Forum</a><a href="the-soundtrack.html">The Soundtrack</a><a href="mystery-room.html">The Mystery Room</a><a href="broadcast-with-us.html">Broadcast with us</a><a href="messages.html">Private Messages <span id="unreadMessageBadge" hidden style="display:inline-block;background:#b91c2c;color:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:800;margin-left:4px;">0</span></a><a href="membership.html" title="Dark Case Membership — Sign In or Create Account">Member Sign In</a></span>
