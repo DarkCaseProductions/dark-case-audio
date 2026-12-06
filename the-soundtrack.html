@@ -208,6 +208,19 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
 .search-empty strong{display:block;margin-bottom:6px;color:#f0dfc1}
 @media(max-width:650px){.soundtrack-search{margin-bottom:25px;padding:15px 13px}.search-field{gap:8px;padding:0 9px}.search-field input{font-size:.84rem}}
 
+
+/* Trance/Dance — a distinct electric-indigo and ultraviolet palette */
+.trance-dance-section{padding:22px 20px 26px;margin-top:18px;border:1px solid rgba(132,126,226,.48);border-top:3px solid #8d88ed;border-radius:10px;background:linear-gradient(112deg,rgba(55,51,117,.42),rgba(31,29,68,.68) 58%,rgba(15,17,27,.9));box-shadow:inset 0 1px rgba(224,222,255,.05)}
+.trance-dance-section .genre-heading{border-bottom-color:rgba(151,146,239,.4)}
+.trance-dance-section .genre-heading h3{color:#d9d8ff}
+.trance-dance-section .genre-heading p{color:#aaa8e8}
+.trance-dance-section .genre-track{border-color:rgba(132,126,226,.42);background:linear-gradient(145deg,#29274f,#17182c)}
+.trance-dance-section .genre-track.is-current{border-color:#aaa6ff;background:linear-gradient(145deg,#403c78,#22213f)}
+.trance-dance-section .play-track,.trance-dance-section .genre-play{border-color:#7772d4;background:#302e68;color:#e4e2ff}
+.trance-dance-section .play-track:hover,.trance-dance-section .genre-play:hover{background:#45418c;border-color:#b5b2ff}
+.trance-dance-section .trance-empty{margin:2px 0 0;padding:16px 14px;border:1px dashed rgba(151,146,239,.38);border-radius:8px;color:#c4c2fa;font-size:.88rem;text-align:center;background:rgba(78,73,157,.16)}
+@media(max-width:650px){.trance-dance-section{padding:16px 11px 19px}}
+
 </style>
 </head>
 <body>
@@ -247,7 +260,7 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
 (function(){
  const URL="https://inhiiamepxwjtfyqlqir.supabase.co";
  const KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
- const genres=["Rock","Emotional Songs","Pop","The Truth Is a Stone","Country","Classical","Electronic","Dance","Blues","Jazz","Soul / R&B","Ambient","Cinematic / Soundtracks","Folk","Metal","Acoustic","Other"];
+ const genres=["Rock","Emotional Songs","Pop","The Truth Is a Stone","Country","Celtic and Legends","Trance/Dance","Classical","Electronic","Blues","Jazz","Soul / R&B","Ambient","Cinematic / Soundtracks","Folk","Metal","Acoustic","Other"];
  const count=document.getElementById("track-count");
  const featuredWrap=document.getElementById("featured-wrap");
  const featuredList=document.getElementById("featured-list");
@@ -294,20 +307,20 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   catalogue.replaceChildren();
   if(!tracks.length){catalogue.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no published tracks here just yet. Check back soon.</div>';return}
   if(q&&!matches.length){const empty=document.createElement("div");empty.className="search-empty";empty.innerHTML="<strong>No music found</strong>Try another song title, artist, genre or soundtrack name.";catalogue.appendChild(empty);return}
-  const availableGenres=[...new Set([...matches.map(x=>String(x.track.genre||"Other").trim()),...(q?[]:["Emotional Songs","The Truth Is a Stone"])])].sort((a,b)=>{
+  const availableGenres=[...new Set([...matches.map(x=>String(x.track.genre||"Other").trim()),...(q?[]:["Emotional Songs","The Truth Is a Stone","Trance/Dance"])])].sort((a,b)=>{
    const ai=genres.findIndex(g=>g.toLocaleLowerCase()===a.toLocaleLowerCase());
    const bi=genres.findIndex(g=>g.toLocaleLowerCase()===b.toLocaleLowerCase());
    return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b);
   });
   availableGenres.forEach(genre=>{
    const items=matches.filter(x=>String(x.track.genre||"Other").trim().toLocaleLowerCase()===genre.toLocaleLowerCase());
-   if(!items.length&&!(!q&&["emotional songs","the truth is a stone"].includes(genre.toLocaleLowerCase())))return;
-   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");if(genre.toLocaleLowerCase()==="country")section.classList.add("country-section");if(genre.toLocaleLowerCase()==="pop")section.classList.add("pop-section");if(genre.toLocaleLowerCase()==="the truth is a stone")section.classList.add("truth-stone-section");if(genre.toLocaleLowerCase()==="celtic and legends")section.classList.add("celtic-legends-section");
+   if(!items.length&&!(!q&&["emotional songs","the truth is a stone","trance/dance"].includes(genre.toLocaleLowerCase())))return;
+   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");if(genre.toLocaleLowerCase()==="country")section.classList.add("country-section");if(genre.toLocaleLowerCase()==="pop")section.classList.add("pop-section");if(genre.toLocaleLowerCase()==="the truth is a stone")section.classList.add("truth-stone-section");if(genre.toLocaleLowerCase()==="celtic and legends")section.classList.add("celtic-legends-section");if(genre.toLocaleLowerCase()==="trance/dance")section.classList.add("trance-dance-section");
    const heading=document.createElement("div");heading.className="genre-heading";
    heading.innerHTML='<div><h3>'+esc(genre)+'</h3><p>'+items.length+' '+(items.length===1?"track":"tracks")+'</p></div><button class="genre-play" type="button">Play genre</button>';
    heading.querySelector("button").addEventListener("click",()=>playIndex(items[0].index));
    const list=document.createElement("div");list.className="genre-list";
-   if(items.length){items.forEach(x=>list.appendChild(trackRow(x.track,x.index,false)));}else{const empty=document.createElement("p");empty.className=genre.toLocaleLowerCase()==="the truth is a stone"?"truth-empty":"emotional-empty";empty.textContent=genre.toLocaleLowerCase()==="the truth is a stone"?"The songs for The Truth Is a Stone will appear here soon.":"A collection of heartfelt songs will appear here soon.";list.appendChild(empty);}
+   if(items.length){items.forEach(x=>list.appendChild(trackRow(x.track,x.index,false)));}else{const empty=document.createElement("p");empty.className=genre.toLocaleLowerCase()==="the truth is a stone"?"truth-empty":genre.toLocaleLowerCase()==="trance/dance"?"trance-empty":"emotional-empty";empty.textContent=genre.toLocaleLowerCase()==="the truth is a stone"?"The songs for The Truth Is a Stone will appear here soon.":genre.toLocaleLowerCase()==="trance/dance"?"Trance and dance releases will appear here soon.":"A collection of heartfelt songs will appear here soon.";list.appendChild(empty);}
    section.append(heading,list);catalogue.appendChild(section);
   });
   document.querySelectorAll("[data-track-id]").forEach(el=>el.classList.toggle("is-current",tracks[currentIndex]&&el.dataset.trackId===tracks[currentIndex].id));
