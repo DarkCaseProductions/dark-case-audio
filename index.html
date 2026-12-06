@@ -320,6 +320,24 @@ Your browser does not support the audio player.
 <div class="dca-share-box radioShareBox"><label for="radio-share-url">Sharing link DCA Live Radio</label><input id="radio-share-url" class="dca-share-url" type="text" value="https://darkcaseaudio.com/share/dca-radio.html" readonly aria-label="Direct link to Dark Case Radio"><button id="radio-share-copy" class="dca-share-copy" type="button">Copy link</button></div>
 </section>
 
+<section id="dca-catalog-search" class="section" aria-label="Search the Dark Case Audio catalogue" style="margin:18px 0 30px">
+  <div style="background:linear-gradient(135deg,rgba(215,25,32,.13),rgba(18,21,27,.98) 55%);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px)">
+    <h2 style="font-family:Georgia,serif;margin:0 0 6px;font-size:clamp(1.35rem,3vw,1.8rem)">Search Dark Case Audio</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Find audiobooks, free crime case files and paranormal case files by title, person or subject.</p>
+    <label for="dca-search-input" style="display:block;font-weight:700;margin-bottom:6px">What are you looking for?</label>
+    <input id="dca-search-input" type="search" autocomplete="off" placeholder="Try Lucy Letby, poltergeist, forensics…" style="display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid #424854;background:#08090c;color:#f2f2f2;font:inherit;outline-color:var(--red)">
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px" id="dca-search-filters" aria-label="Filter search results">
+      <button type="button" class="dca-search-filter active" data-filter="all">All content</button>
+      <button type="button" class="dca-search-filter" data-filter="audiobooks">Audiobooks</button>
+      <button type="button" class="dca-search-filter" data-filter="crime">Crime case files</button>
+      <button type="button" class="dca-search-filter" data-filter="paranormal">Paranormal case files</button>
+    </div>
+    <p id="dca-search-summary" aria-live="polite" style="color:var(--muted);margin:14px 0 0;font-size:.9rem">Enter a title, person's name or subject to search the catalogue.</p>
+    <div id="dca-search-results" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px"></div>
+  </div>
+</section>
+
+
 <a class="soundtrack-home-banner" href="the-soundtrack.html" aria-label="Enter The Soundtrack Room">
  <img src="Dark%20Case%20Audio%20Soundtrack.png" alt="The Soundtrack — Dark Case Audio">
  <span class="soundtrack-home-cta">
@@ -360,22 +378,7 @@ Your browser does not support the audio player.
 
 
 
-<section id="dca-catalog-search" class="section" aria-label="Search the Dark Case Audio catalogue" style="margin:18px 0 30px">
-  <div style="background:linear-gradient(135deg,rgba(215,25,32,.13),rgba(18,21,27,.98) 55%);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px)">
-    <h2 style="font-family:Georgia,serif;margin:0 0 6px;font-size:clamp(1.35rem,3vw,1.8rem)">Search Dark Case Audio</h2>
-    <p style="color:var(--muted);margin:0 0 14px">Find audiobooks, free crime case files and paranormal case files by title, person or subject.</p>
-    <label for="dca-search-input" style="display:block;font-weight:700;margin-bottom:6px">What are you looking for?</label>
-    <input id="dca-search-input" type="search" autocomplete="off" placeholder="Try Lucy Letby, poltergeist, forensics…" style="display:block;width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid #424854;background:#08090c;color:#f2f2f2;font:inherit;outline-color:var(--red)">
-    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px" id="dca-search-filters" aria-label="Filter search results">
-      <button type="button" class="dca-search-filter active" data-filter="all">All content</button>
-      <button type="button" class="dca-search-filter" data-filter="audiobooks">Audiobooks</button>
-      <button type="button" class="dca-search-filter" data-filter="crime">Crime case files</button>
-      <button type="button" class="dca-search-filter" data-filter="paranormal">Paranormal case files</button>
-    </div>
-    <p id="dca-search-summary" aria-live="polite" style="color:var(--muted);margin:14px 0 0;font-size:.9rem">Enter a title, person's name or subject to search the catalogue.</p>
-    <div id="dca-search-results" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px"></div>
-  </div>
-</section>
+
 
 
 <style>
