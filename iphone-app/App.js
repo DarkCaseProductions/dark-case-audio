@@ -18,7 +18,7 @@ const SECTIONS = [
   { title: "Paranormal Forum", subtitle: "Share experiences and theories", url: SITE + "paranormal-forum.html", icon: "✧" },
 ];
 export default function App() {
-  const [page, setPage] = useState(SECTIONS[0]);
+  const [page, setPage] = useState(null);
   const [historyKey, setHistoryKey] = useState(0);
   const [muted, setMuted] = useState(false);
   const player = useAudioPlayer(RADIO_STREAM, { updateInterval: 500 });
