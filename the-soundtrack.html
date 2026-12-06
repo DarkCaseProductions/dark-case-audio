@@ -87,6 +87,18 @@ footer a{color:#c8b88f}
  .hero-categories span{gap:9px}
 }
 
+/* Emotional Songs — a separate, muted blue-slate identity */
+.emotional-songs-section{padding:22px 20px 26px;margin-top:18px;border:1px solid rgba(116,145,166,.42);border-top:3px solid #7893a8;border-radius:10px;background:linear-gradient(112deg,rgba(43,62,77,.32),rgba(20,25,31,.55) 58%,rgba(15,17,21,.8));box-shadow:inset 0 1px rgba(210,224,235,.035)}
+.emotional-songs-section .genre-heading{border-bottom-color:rgba(126,157,180,.35)}
+.emotional-songs-section .genre-heading h3{color:#c3d4e0}
+.emotional-songs-section .genre-heading p{color:#91a5b4}
+.emotional-songs-section .track-number{border-color:#607b90;color:#b9d0df}
+.emotional-songs-section .genre-track{border-color:rgba(112,142,164,.3);background:linear-gradient(145deg,#1d2933,#12191f)}
+.emotional-songs-section .genre-track.is-current{border-color:#91b0c6;background:linear-gradient(145deg,#293d4c,#18232c)}
+.emotional-songs-section .play-track,.emotional-songs-section .genre-play{border-color:#607b90;background:#243541;color:#d4e2eb}
+.emotional-songs-section .play-track:hover,.emotional-songs-section .genre-play:hover{background:#344d5e;border-color:#9bb7ca}
+@media(max-width:650px){.emotional-songs-section{padding:16px 11px 19px}}
+
 /* Catalogue and shared-player layout */
 .featured-list,.genre-list{display:grid;gap:10px}
 .featured-track,.genre-track{display:flex;align-items:center;gap:14px;padding:13px 15px;background:linear-gradient(145deg,#191a1d,#101114);border:1px solid #303034;border-radius:10px;min-width:0}
@@ -199,7 +211,7 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
 (function(){
  const URL="https://inhiiamepxwjtfyqlqir.supabase.co";
  const KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
- const genres=["Rock","Pop","Country","Classical","Electronic","Dance","Blues","Jazz","Soul / R&B","Ambient","Cinematic / Soundtracks","Folk","Metal","Acoustic","Other"];
+ const genres=["Rock","Emotional Songs","Pop","Country","Classical","Electronic","Dance","Blues","Jazz","Soul / R&B","Ambient","Cinematic / Soundtracks","Folk","Metal","Acoustic","Other"];
  const count=document.getElementById("track-count");
  const featuredWrap=document.getElementById("featured-wrap");
  const featuredList=document.getElementById("featured-list");
@@ -254,7 +266,7 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   availableGenres.forEach(genre=>{
    const items=matches.filter(x=>String(x.track.genre||"Other").trim().toLocaleLowerCase()===genre.toLocaleLowerCase());
    if(!items.length)return;
-   const section=document.createElement("section");section.className="genre-section";
+   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");
    const heading=document.createElement("div");heading.className="genre-heading";
    heading.innerHTML='<div><h3>'+esc(genre)+'</h3><p>'+items.length+' '+(items.length===1?"track":"tracks")+'</p></div><button class="genre-play" type="button">Play genre</button>';
    heading.querySelector("button").addEventListener("click",()=>playIndex(items[0].index));
