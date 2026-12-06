@@ -87,7 +87,7 @@ jobs:
                   }
               }
           """
-          s = s.replace("buildTypes {", signing + "\\n        buildTypes {", 1)
+          s = s.replace("buildTypes {", signing + chr(10) + "        buildTypes {", 1)
           target = "signingConfig signingConfigs.debug"
           if target not in s:
               raise SystemExit("Could not find generated debug signing assignment")
