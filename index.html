@@ -216,18 +216,16 @@ footer a{color:#c9cdd3}
 .app-download-badge img{display:block;width:100%;height:auto}
 .app-download a:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:8px}
 
-/* Mystery Room homepage banner */
-.mystery-home-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 auto 26px;padding:23px 28px;overflow:hidden;border:1px solid #414956;border-radius:16px;background:linear-gradient(105deg,rgba(8,10,14,.98) 0%,rgba(17,21,29,.96) 58%,rgba(35,14,19,.94) 100%);box-shadow:0 15px 36px rgba(0,0,0,.38)}
-.mystery-home-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 82% 50%,rgba(190,25,34,.2),transparent 38%),linear-gradient(90deg,transparent 45%,rgba(0,0,0,.15))}
-.mystery-home-copy{min-width:0;max-width:760px;flex:1 1 520px}
-.mystery-home-kicker{margin:0 0 8px;color:#e34b53;font-size:.72rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;line-height:1.4}
-.mystery-home-banner h2{margin:0 0 10px;color:#fff;font-family:Georgia,serif;font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.12}
-.mystery-home-banner p{margin:0;color:#c4c9d2;font-size:.94rem;line-height:1.55}
-.mystery-home-action{flex:0 0 auto;display:flex;align-items:center;gap:16px}
-.mystery-home-emblem{width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(0,0,0,.55))}
-.mystery-home-button{display:inline-flex;align-items:center;justify-content:center;min-width:178px;padding:12px 18px;border:1px solid #ff4b52;border-radius:9px;background:linear-gradient(180deg,#e52b33,#a90e16);color:#fff;text-decoration:none;font-weight:900;box-shadow:0 8px 20px rgba(215,25,32,.22);transition:filter .2s,transform .2s;text-align:center}
-.mystery-home-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-.mystery-home-button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* Mystery Room homepage banner — artwork and invitation both link to the room */
+.mystery-home-banner{display:block!important;position:relative;width:min(1180px,92%)!important;margin:24px auto 30px!important;padding:0!important;overflow:hidden;border:1px solid #514b40;border-radius:15px;background:#101216;text-decoration:none;color:#f1eee8;box-shadow:0 15px 36px rgba(0,0,0,.38);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.mystery-home-art{display:block;width:100%;height:auto;max-height:none;object-fit:cover}
+.mystery-home-cta{display:flex;align-items:center;justify-content:center;gap:18px;padding:17px 20px 19px;text-align:center;border-top:1px solid rgba(190,169,128,.3);background:linear-gradient(90deg,rgba(190,169,128,.055),rgba(255,255,255,.025),rgba(190,169,128,.055))}
+.mystery-home-cta-copy strong{display:block;color:#d5c29b;font-family:Georgia,serif;font-size:clamp(1.05rem,2.1vw,1.45rem);letter-spacing:1.2px;text-transform:uppercase}
+.mystery-home-cta-copy>span{display:block;margin-top:3px;color:#c5c1b8;font-size:.88rem;letter-spacing:.15px}
+.mystery-home-enter{display:inline-block;padding:10px 17px;border-radius:999px;background:linear-gradient(180deg,#d7c49b,#b6a078);color:#111!important;font-size:.77rem;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+.mystery-home-banner:hover,.mystery-home-banner:focus-visible{transform:translateY(-3px);border-color:#bca77e;box-shadow:0 20px 46px rgba(0,0,0,.48),0 0 0 2px rgba(190,169,128,.13);outline:none}
+@media(max-width:650px){.mystery-home-banner{width:92%!important;margin:18px auto 25px!important;border-radius:11px}.mystery-home-cta{display:block;padding:13px 12px 15px}.mystery-home-cta-copy>span{font-size:.8rem}.mystery-home-enter{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.mystery-home-banner{transition:none}}
 /* Phone and narrow WebView layouts: force the copy and action onto separate full-width rows. */
 @media(max-width:1000px){
   .mystery-home-banner{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:16px!important;padding:20px 18px!important}
@@ -295,7 +293,7 @@ footer a{color:#c9cdd3}
 <body>
 <div class="container">
 <header>
-<img class="logo" src="The%20Mystery%20Room%20Investigation%20Desk.png" alt="The Mystery Room — Dark Case Audio">
+<img class="logo" src="Dark%20Case%20Audio%20Investigation%20Desk.png" alt="Dark Case Audio">
 <p class="tagline">True Crime · Real Cases · Paranormal · Stories From Around The World</p>
 </header>
 
@@ -347,17 +345,16 @@ Your browser does not support the audio player.
   </a>
 </section>
 
-<section class="mystery-home-banner container" aria-labelledby="mystery-home-title" style="display:block!important;width:min(1180px,92%)!important">
-  <div class="mystery-home-copy" style="display:block!important;width:100%!important;max-width:none!important;min-width:0!important">
-    <p class="mystery-home-kicker">Dark Case Plus · Investigations and community</p>
-    <h2 id="mystery-home-title">Enter the Mystery Room</h2>
-    <p>Step inside real investigations. Open case files, examine the evidence, follow timelines, question witness accounts and piece together what really happened. Share your theories, compare findings and challenge other members’ conclusions — the investigation doesn’t end when you reach the last page.</p>
-    <div class="mystery-home-action" style="display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;width:100%!important;margin-top:18px!important">
-      <img class="mystery-home-emblem" src="DCA_%20Noir%20Evidence%20Room%20Emblem.png" alt="Dark Case Mystery Room emblem" style="display:block!important;flex:0 0 68px!important;width:68px!important;height:68px!important">
-      <a class="mystery-home-button" href="mystery-room.html" style="display:inline-flex!important;flex:0 1 250px!important;width:auto!important;max-width:250px!important;min-width:0!important;text-align:center!important;white-space:normal!important">Enter the Mystery Room</a>
-    </div>
-  </div>
-</section>
+<a class="mystery-home-banner container" href="mystery-room.html" aria-label="Enter The Mystery Room">
+  <img class="mystery-home-art" src="The%20Mystery%20Room%20Investigation%20Desk.png" alt="The Mystery Room Investigation Desk">
+  <span class="mystery-home-cta">
+    <span class="mystery-home-cta-copy">
+      <strong>Step inside The Mystery Room</strong>
+      <span>Explore the cases. Examine the evidence. Reach your own conclusions.</span>
+    </span>
+    <span class="mystery-home-enter">ENTER THE MYSTERY ROOM&nbsp; →</span>
+  </span>
+</a>
 
 
 
