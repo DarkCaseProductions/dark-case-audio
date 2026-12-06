@@ -1,5 +1,5 @@
 name: Build Dark Case Audio Google Play bundle
-# Android app version is read from the android-native-build branch (release bundle versionCode 5).
+# Android app source and version are read from android-native-build (Android Google Play bundle only).
 
 on:
   workflow_dispatch:
