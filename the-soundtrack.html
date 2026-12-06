@@ -125,7 +125,7 @@ footer a{color:#c8b88f}
  async function load(){
   try{
    const client=window.supabase.createClient(URL,KEY);
-   const {data,error}=await client.storage.from("soundtrack").list("",{limit:200,sortBy:{column:"name",order:"asc"}});
+   const {data,error}=await client.storage.from("soundtracks").list("",{limit:200,sortBy:{column:"name",order:"asc"}});
    if(error)throw error;
    const files=(data||[]).filter(f=>f.name&&!f.name.startsWith(".")&&/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name));
    count.textContent=files.length+" "+(files.length===1?"track":"tracks");
@@ -134,7 +134,7 @@ footer a{color:#c8b88f}
    const players=[];
    files.forEach((file,index)=>{
     const path=file.name;
-    const url=client.storage.from("soundtrack").getPublicUrl(path).data.publicUrl;
+    const url=client.storage.from("soundtracks").getPublicUrl(path).data.publicUrl;
     const card=document.createElement("article");card.className="track";
     const top=document.createElement("div");top.className="track-top";
     const art=document.createElement("div");art.className="art";art.setAttribute("aria-hidden","true");art.textContent=String(index+1).padStart(2,"0");
