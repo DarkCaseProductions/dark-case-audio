@@ -89,6 +89,16 @@ footer a{color:#c8b88f}
 
 /* Emotional Songs — a separate, muted blue-slate identity */
 .emotional-songs-section .emotional-empty{margin:2px 0 0;padding:16px 14px;border:1px dashed rgba(126,157,180,.28);border-radius:8px;color:#a9bbc7;font-size:.88rem;text-align:center;background:rgba(68,91,108,.12)}
+/* Celtic and Legends — a distinct deep heather and antique-stone palette */
+.celtic-legends-section{padding:22px 20px 26px;margin-top:18px;border:1px solid rgba(143,127,158,.44);border-top:3px solid #91809f;border-radius:10px;background:linear-gradient(112deg,rgba(69,55,79,.36),rgba(34,29,39,.6) 58%,rgba(15,17,21,.82));box-shadow:inset 0 1px rgba(229,218,235,.035)}
+.celtic-legends-section .genre-heading{border-bottom-color:rgba(166,148,178,.36)}
+.celtic-legends-section .genre-heading h3{color:#ddd0e5}
+.celtic-legends-section .genre-heading p{color:#b5a5c1}
+.celtic-legends-section .genre-track{border-color:rgba(150,132,164,.34);background:linear-gradient(145deg,#302838,#1b1821)}
+.celtic-legends-section .genre-track.is-current{border-color:#b09abb;background:linear-gradient(145deg,#463852,#282130)}
+.celtic-legends-section .play-track,.celtic-legends-section .genre-play{border-color:#8a7698;background:#392f42;color:#e8ddec}
+.celtic-legends-section .play-track:hover,.celtic-legends-section .genre-play:hover{background:#51415e;border-color:#c1a9ce}
+@media(max-width:650px){.celtic-legends-section{padding:16px 11px 19px}}
 /* Country — a distinct muted sage and weathered-olive palette */
 .country-section{padding:22px 20px 26px;margin-top:18px;border:1px solid rgba(133,151,112,.42);border-top:3px solid #87966d;border-radius:10px;background:linear-gradient(112deg,rgba(58,69,46,.34),rgba(29,34,27,.58) 58%,rgba(15,17,21,.82));box-shadow:inset 0 1px rgba(222,228,205,.035)}
 .country-section .genre-heading{border-bottom-color:rgba(151,166,125,.36)}
@@ -271,7 +281,7 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   availableGenres.forEach(genre=>{
    const items=matches.filter(x=>String(x.track.genre||"Other").trim().toLocaleLowerCase()===genre.toLocaleLowerCase());
    if(!items.length&&!(genre.toLocaleLowerCase()==="emotional songs"&&!q))return;
-   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");if(genre.toLocaleLowerCase()==="country")section.classList.add("country-section");
+   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");if(genre.toLocaleLowerCase()==="country")section.classList.add("country-section");if(genre.toLocaleLowerCase()==="celtic and legends")section.classList.add("celtic-legends-section");
    const heading=document.createElement("div");heading.className="genre-heading";
    heading.innerHTML='<div><h3>'+esc(genre)+'</h3><p>'+items.length+' '+(items.length===1?"track":"tracks")+'</p></div><button class="genre-play" type="button">Play genre</button>';
    heading.querySelector("button").addEventListener("click",()=>playIndex(items[0].index));
