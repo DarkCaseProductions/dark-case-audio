@@ -99,6 +99,16 @@ footer a{color:#c8b88f}
 .celtic-legends-section .play-track,.celtic-legends-section .genre-play{border-color:#8a7698;background:#392f42;color:#e8ddec}
 .celtic-legends-section .play-track:hover,.celtic-legends-section .genre-play:hover{background:#51415e;border-color:#c1a9ce}
 @media(max-width:650px){.celtic-legends-section{padding:16px 11px 19px}}
+/* Pop — a distinct midnight-teal and polished-chrome palette */
+.pop-section{padding:22px 20px 26px;margin-top:18px;border:1px solid rgba(91,157,157,.44);border-top:3px solid #5eaaa7;border-radius:10px;background:linear-gradient(112deg,rgba(29,75,76,.34),rgba(21,39,43,.62) 58%,rgba(15,17,21,.82));box-shadow:inset 0 1px rgba(211,238,235,.04)}
+.pop-section .genre-heading{border-bottom-color:rgba(111,180,176,.36)}
+.pop-section .genre-heading h3{color:#c6e5e1}
+.pop-section .genre-heading p{color:#91bfba}
+.pop-section .genre-track{border-color:rgba(91,157,157,.34);background:linear-gradient(145deg,#1d3436,#121f22)}
+.pop-section .genre-track.is-current{border-color:#82c5bf;background:linear-gradient(145deg,#285052,#182d30)}
+.pop-section .play-track,.pop-section .genre-play{border-color:#4e9995;background:#214548;color:#d8efeb}
+.pop-section .play-track:hover,.pop-section .genre-play:hover{background:#306361;border-color:#91d3cc}
+@media(max-width:650px){.pop-section{padding:16px 11px 19px}}
 /* Country — a distinct muted sage and weathered-olive palette */
 .country-section{padding:22px 20px 26px;margin-top:18px;border:1px solid rgba(133,151,112,.42);border-top:3px solid #87966d;border-radius:10px;background:linear-gradient(112deg,rgba(58,69,46,.34),rgba(29,34,27,.58) 58%,rgba(15,17,21,.82));box-shadow:inset 0 1px rgba(222,228,205,.035)}
 .country-section .genre-heading{border-bottom-color:rgba(151,166,125,.36)}
@@ -281,7 +291,7 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   availableGenres.forEach(genre=>{
    const items=matches.filter(x=>String(x.track.genre||"Other").trim().toLocaleLowerCase()===genre.toLocaleLowerCase());
    if(!items.length&&!(genre.toLocaleLowerCase()==="emotional songs"&&!q))return;
-   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");if(genre.toLocaleLowerCase()==="country")section.classList.add("country-section");if(genre.toLocaleLowerCase()==="celtic and legends")section.classList.add("celtic-legends-section");
+   const section=document.createElement("section");section.className="genre-section";if(genre.toLocaleLowerCase()==="emotional songs")section.classList.add("emotional-songs-section");if(genre.toLocaleLowerCase()==="country")section.classList.add("country-section");if(genre.toLocaleLowerCase()==="pop")section.classList.add("pop-section");if(genre.toLocaleLowerCase()==="celtic and legends")section.classList.add("celtic-legends-section");
    const heading=document.createElement("div");heading.className="genre-heading";
    heading.innerHTML='<div><h3>'+esc(genre)+'</h3><p>'+items.length+' '+(items.length===1?"track":"tracks")+'</p></div><button class="genre-play" type="button">Play genre</button>';
    heading.querySelector("button").addEventListener("click",()=>playIndex(items[0].index));
