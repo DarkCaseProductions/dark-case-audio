@@ -83,17 +83,11 @@ export default function App() {
       ) : (
         <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 34 }}>
           <View style={{ borderRadius: 16, borderWidth: 1, borderColor: "#493039", marginBottom: 20, padding: 18, backgroundColor: "#151017" }}>
-            <Text style={{ color: "#fff", fontSize: 18, fontWeight: "900" }}>📻 DARK CASE RADIO</Text>
-            <Text style={{ color: "#aeb3bd", fontSize: 12, marginTop: 5 }}>LIVE 24/7 • True Crime & Paranormal</Text>
+            <Text style={{ color: "#fff", fontSize: 20, fontWeight: "900" }}>📻 DCA LIVE RADIO</Text>
+            <Text style={{ color: "#aeb3bd", fontSize: 12, marginTop: 5 }}>{status.isBuffering ? "CONNECTING…" : status.playing ? "LIVE NOW • PLAYING 24/7" : "LIVE 24/7 • TRUE CRIME & PARANORMAL"}</Text>
             <Pressable onPress={() => open(SECTIONS[0])} style={{ marginTop: 14, backgroundColor: "#d71920", padding: 13, borderRadius: 9, alignItems: "center" }}>
-              <Text style={{ color: "#fff", fontWeight: "900", fontSize: 14 }}>▶  OPEN LIVE RADIO</Text>
+              <Text style={{ color: "#fff", fontWeight: "900", fontSize: 14 }}>▶  OPEN RADIO PAGE</Text>
             </Pressable>
-          </View>
-          <View style={{ padding: 22, borderRadius: 18, borderWidth: 1, borderColor: "#493039", backgroundColor: "#151017", marginBottom: 22 }}>
-            <Text style={{ color: "#ff3038", fontSize: 11, fontWeight: "900", letterSpacing: 3, marginBottom: 10 }}>DARK CASE PRODUCTIONS</Text>
-            <Text style={{ color: "#fff", fontSize: 31, fontWeight: "900", lineHeight: 36 }}>Real cases.{"\n"}Dark stories.</Text>
-            <Text style={{ color: "#c5c9d0", fontSize: 14, lineHeight: 21, marginTop: 12 }}>Your home for true crime, paranormal investigations, audiobooks and Dark Case Radio — all in one place.</Text>
-            <Pressable onPress={() => open(SECTIONS[0])} style={{ marginTop: 18, backgroundColor: "#d71920", padding: 14, borderRadius: 10, alignItems: "center" }}><Text style={{ color: "#fff", fontWeight: "900", fontSize: 15 }}>▶  LISTEN TO DCA LIVE RADIO</Text></Pressable>
           </View>
           <Text style={{ color: "#fff", fontSize: 21, fontWeight: "900", marginBottom: 12 }}>EXPLORE DARK CASE AUDIO</Text>
           {SECTIONS.map((item) => (
