@@ -166,7 +166,7 @@ footer a{color:#c8b88f}
  const nowGenre=document.getElementById("now-genre");
  const message=document.getElementById("player-message");
  const shuffleButton=document.getElementById("toggle-shuffle");
- let client,tracks=[],currentIndex=-1,shuffle=false,loading=false;
+ let client,tracks=[],currentIndex=-1,shuffle=false,loading=false,shuffleOrder=[],shufflePosition=-1;
  function esc(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
  function orderedTracks(){return tracks}
  function trackRow(track,index,featured){
@@ -211,9 +211,16 @@ footer a{color:#c8b88f}
   }catch(err){console.error("Soundtrack playback error",err);message.textContent=err.message||"Unable to play this track. Please try again."}
   finally{loading=false}
  }
+ function buildShuffleOrder(){
+  const groups=genres.map(genre=>tracks.map((t,i)=>({track:t,index:i})).filter(x=>x.track.genre===genre).map(x=>x.index)).filter(group=>group.length);
+  groups.forEach(group=>{for(let i=group.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[group[i],group[j]]=[group[j],group[i]]}});
+  shuffleOrder=groups.flat();
+  if(currentIndex>=0){shuffleOrder=shuffleOrder.filter(i=>i!==currentIndex);shuffleOrder.unshift(currentIndex)}
+  shufflePosition=currentIndex>=0?0:-1;
+ }
  function nextIndex(){
   if(!tracks.length)return -1;
-  if(shuffle&&tracks.length>1){let n=currentIndex;while(n===currentIndex)n=Math.floor(Math.random()*tracks.length);return n}
+  if(shuffle){if(!shuffleOrder.length)buildShuffleOrder();shufflePosition++;if(shufflePosition>=shuffleOrder.length){buildShuffleOrder();shufflePosition=0}return shuffleOrder[shufflePosition]}
   return currentIndex<0?0:(currentIndex+1)%tracks.length;
  }
  document.getElementById("next-track").addEventListener("click",()=>playIndex(nextIndex()));
@@ -222,7 +229,7 @@ footer a{color:#c8b88f}
   if(audio.currentTime>3){audio.currentTime=0;return}
   playIndex(currentIndex<=0?tracks.length-1:currentIndex-1);
  });
- shuffleButton.addEventListener("click",()=>{shuffle=!shuffle;shuffleButton.setAttribute("aria-pressed",String(shuffle));shuffleButton.textContent="Shuffle "+(shuffle?"on":"off")});
+ shuffleButton.addEventListener("click",()=>{shuffle=!shuffle;if(shuffle)buildShuffleOrder();else{shuffleOrder=[];shufflePosition=-1}shuffleButton.setAttribute("aria-pressed",String(shuffle));shuffleButton.textContent="Shuffle "+(shuffle?"on":"off");message.textContent=shuffle?"Shuffle is on · tracks will play in a mixed order within each genre.":"Shuffle is off · tracks will play in their listed order."});
  audio.addEventListener("ended",()=>playIndex(nextIndex()));
  audio.addEventListener("error",()=>{if(audio.src)message.textContent="This track could not be loaded. Please try another."});
  async function load(){
