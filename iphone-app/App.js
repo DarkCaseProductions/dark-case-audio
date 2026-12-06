@@ -109,3 +109,5 @@ export default function App() {
     </SafeAreaView>
   );
 }
+
+// Android release-signed test build workflow uses the configured Play upload keystore.
