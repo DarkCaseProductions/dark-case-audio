@@ -86,6 +86,32 @@ footer a{color:#c8b88f}
  .hero-categories{font-size:.55rem;gap:7px 9px}
  .hero-categories span{gap:9px}
 }
+
+/* Catalogue and shared-player layout */
+.featured-list,.genre-list{display:grid;gap:10px}
+.featured-track,.genre-track{display:flex;align-items:center;gap:14px;padding:13px 15px;background:linear-gradient(145deg,#191a1d,#101114);border:1px solid #303034;border-radius:10px;min-width:0}
+.featured-track.is-current,.genre-track.is-current{border-color:#b39a70;background:linear-gradient(145deg,#252117,#141416)}
+.track-number{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #5e513b;border-radius:7px;color:#d6c19a;font:1rem Georgia,serif}
+.track-copy{min-width:0;flex:1}
+.track-copy strong{display:block;color:#f2eee7;font:1rem Georgia,serif;overflow-wrap:anywhere}
+.track-copy small{display:block;color:#a7a7aa;font-size:.76rem;margin-top:3px}
+.play-track,.genre-play,.player-button{border:1px solid #64563e;background:#211e18;color:#e5d4b1;border-radius:7px;padding:9px 13px;font-weight:700;cursor:pointer}
+.play-track:hover,.genre-play:hover,.player-button:hover{background:#342b1e;border-color:#b39a70}
+.genre-section{margin:30px 0}
+.genre-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.genre-heading h3{font:1.35rem Georgia,serif;margin:0;color:#eee9df}
+.genre-heading p{font-size:.78rem;color:#999;margin:4px 0 0}
+.featured-label{display:inline-block;color:#c5b28f;text-transform:uppercase;letter-spacing:1.7px;font-size:.65rem;font-weight:700;margin-bottom:11px}
+.shared-player{position:sticky;bottom:12px;z-index:8;margin:28px 0 0;padding:17px;background:rgba(16,17,20,.97);border:1px solid #61543d;border-radius:12px;box-shadow:0 12px 38px rgba(0,0,0,.55);backdrop-filter:blur(12px)}
+.player-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.player-status strong{font:1.08rem Georgia,serif;color:#f2eee7}
+.player-status span{font-size:.72rem;color:#b9a47d;text-transform:uppercase;letter-spacing:1px}
+.player-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.player-button[aria-pressed=true]{background:#4a3b24;border-color:#c5a46c}
+#shared-audio{width:100%;height:40px}
+#player-message{color:#a7a7aa;font-size:.76rem;margin:8px 0 0;min-height:1.2em}
+@media(max-width:650px){.featured-track,.genre-track{padding:11px;gap:10px}.track-number{width:34px;height:34px;flex-basis:34px}.play-track,.genre-play{padding:8px 10px;font-size:.78rem}.shared-player{bottom:6px;padding:13px}.genre-heading h3{font-size:1.2rem}}
+
 </style>
 </head>
 <body>
@@ -104,54 +130,116 @@ footer a{color:#c8b88f}
 <a class="hero-link" href="#music-heading">Explore the collection</a>
 </div>
 </section>
+
 <section aria-labelledby="music-heading">
-<div class="sectionhead"><div><h2 id="music-heading">Listen to the music</h2><p>Free streaming · Open to everyone</p></div><p id="track-count">Loading music…</p></div>
-<div id="track-list" class="tracklist" aria-live="polite">
-<div class="empty"><strong>Loading The Soundtrack</strong>Just getting the music ready…</div>
+<div class="sectionhead"><div><h2 id="music-heading">The collection</h2><p>Featured releases, then explore by genre</p></div><p id="track-count">Loading music…</p></div>
+<div id="featured-wrap" hidden><span class="featured-label">Featured releases</span><div id="featured-list" class="featured-list"></div></div>
+<div id="genre-catalogue"><div class="empty"><strong>Loading The Soundtrack</strong>Just getting the music ready…</div></div>
+<div class="shared-player" aria-label="The Soundtrack player">
+ <div class="player-status"><strong id="now-playing">Choose a track to begin</strong><span id="now-genre">The Soundtrack</span></div>
+ <div class="player-controls">
+  <button class="player-button" id="previous-track" type="button" aria-label="Previous track">Previous</button>
+  <button class="player-button" id="toggle-shuffle" type="button" aria-pressed="false">Shuffle off</button>
+  <button class="player-button" id="next-track" type="button" aria-label="Next track">Next</button>
+ </div>
+ <audio id="shared-audio" controls preload="none"></audio>
+ <p id="player-message" role="status">Select any track or choose Play genre.</p>
 </div>
-<p class="note">The Soundtrack is a separate music collection and does not affect Dark On Demand, audiobooks or DCA.Live Radio.</p>
+<p class="note">Streaming only. The Soundtrack is a separate music collection and does not affect Dark On Demand, audiobooks or DCA.Live Radio.</p>
 </section>
 </main>
 <footer><p>© Dark Case Audio · A Dark Case Productions service</p><a href="index.html">Return to Dark Case Audio</a></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 (function(){
  const URL="https://inhiiamepxwjtfyqlqir.supabase.co";
  const KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
- const list=document.getElementById("track-list"),count=document.getElementById("track-count");
- function niceName(name){return name.replace(/\\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim().replace(/\b\w/g,c=>c.toUpperCase())}
- function duration(seconds){if(!Number.isFinite(seconds)||seconds<=0)return "";const m=Math.floor(seconds/60),s=Math.floor(seconds%60);return m+":"+String(s).padStart(2,"0")}
+ const genres=["Rock","Pop","Country","Classical","Electronic","Dance","Blues","Jazz","Soul / R&B","Ambient","Cinematic / Soundtracks","Folk","Metal","Acoustic","Other"];
+ const count=document.getElementById("track-count");
+ const featuredWrap=document.getElementById("featured-wrap");
+ const featuredList=document.getElementById("featured-list");
+ const catalogue=document.getElementById("genre-catalogue");
+ const audio=document.getElementById("shared-audio");
+ const nowPlaying=document.getElementById("now-playing");
+ const nowGenre=document.getElementById("now-genre");
+ const message=document.getElementById("player-message");
+ const shuffleButton=document.getElementById("toggle-shuffle");
+ let client,tracks=[],currentIndex=-1,shuffle=false,loading=false,shuffleOrder=[],shufflePosition=-1;
+ function esc(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ function orderedTracks(){return tracks}
+ function trackRow(track,index,featured){
+  const row=document.createElement("div");
+  row.className=(featured?"featured-track":"genre-track")+(index===currentIndex?" is-current":"");
+  row.dataset.trackId=track.id;
+  row.innerHTML='<span class="track-number">'+String(index+1).padStart(2,"0")+'</span><div class="track-copy"><strong>'+esc(track.title)+'</strong><small>'+esc(track.artist||"Dark Case Audio")+'</small></div><button class="play-track" type="button">Play</button>';
+  row.querySelector("button").addEventListener("click",()=>playIndex(index));
+  return row;
+ }
+ function render(){
+  count.textContent=tracks.length+" "+(tracks.length===1?"track":"tracks");
+  const featured=tracks.filter(t=>t.is_featured);
+  featuredWrap.hidden=!featured.length;
+  featuredList.replaceChildren();
+  featured.forEach(t=>featuredList.appendChild(trackRow(t,tracks.indexOf(t),true)));
+  catalogue.replaceChildren();
+  if(!tracks.length){catalogue.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no published tracks here just yet. Check back soon.</div>';return}
+  genres.forEach(genre=>{
+   const items=tracks.map((t,i)=>({track:t,index:i})).filter(x=>x.track.genre===genre);
+   if(!items.length)return;
+   const section=document.createElement("section");section.className="genre-section";
+   const heading=document.createElement("div");heading.className="genre-heading";
+   heading.innerHTML='<div><h3>'+esc(genre)+'</h3><p>'+items.length+' '+(items.length===1?"track":"tracks")+'</p></div><button class="genre-play" type="button">Play genre</button>';
+   heading.querySelector("button").addEventListener("click",()=>playIndex(items[0].index));
+   const list=document.createElement("div");list.className="genre-list";
+   items.forEach(x=>list.appendChild(trackRow(x.track,x.index,false)));
+   section.append(heading,list);catalogue.appendChild(section);
+  });
+  document.querySelectorAll("[data-track-id]").forEach(el=>el.classList.toggle("is-current",tracks[currentIndex]&&el.dataset.trackId===tracks[currentIndex].id));
+ }
+ async function playIndex(index){
+  if(loading||!tracks.length)return;
+  if(index<0||index>=tracks.length)index=0;
+  const track=tracks[index];loading=true;message.textContent="Preparing playback…";
+  try{
+   const {data,error}=await client.functions.invoke("soundtrack-playback-url",{body:{trackId:track.id}});
+   if(error)throw error;
+   if(!data||!data.streamUrl)throw new Error(data&&data.error?data.error:"Playback could not be prepared.");
+   currentIndex=index;audio.src=data.streamUrl;nowPlaying.textContent=track.title;nowGenre.textContent=track.genre;
+   render();await audio.play();message.textContent="Now playing · "+track.title;
+  }catch(err){console.error("Soundtrack playback error",err);message.textContent=err.message||"Unable to play this track. Please try again."}
+  finally{loading=false}
+ }
+ function buildShuffleOrder(){
+  const groups=genres.map(genre=>tracks.map((t,i)=>({track:t,index:i})).filter(x=>x.track.genre===genre).map(x=>x.index)).filter(group=>group.length);
+  groups.forEach(group=>{for(let i=group.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[group[i],group[j]]=[group[j],group[i]]}});
+  shuffleOrder=groups.flat();
+  if(currentIndex>=0){shuffleOrder=shuffleOrder.filter(i=>i!==currentIndex);shuffleOrder.unshift(currentIndex)}
+  shufflePosition=currentIndex>=0?0:-1;
+ }
+ function nextIndex(){
+  if(!tracks.length)return -1;
+  if(shuffle){if(!shuffleOrder.length)buildShuffleOrder();shufflePosition++;if(shufflePosition>=shuffleOrder.length){buildShuffleOrder();shufflePosition=0}return shuffleOrder[shufflePosition]}
+  return currentIndex<0?0:(currentIndex+1)%tracks.length;
+ }
+ document.getElementById("next-track").addEventListener("click",()=>playIndex(nextIndex()));
+ document.getElementById("previous-track").addEventListener("click",()=>{
+  if(!tracks.length)return;
+  if(audio.currentTime>3){audio.currentTime=0;return}
+  playIndex(currentIndex<=0?tracks.length-1:currentIndex-1);
+ });
+ shuffleButton.addEventListener("click",()=>{shuffle=!shuffle;if(shuffle)buildShuffleOrder();else{shuffleOrder=[];shufflePosition=-1}shuffleButton.setAttribute("aria-pressed",String(shuffle));shuffleButton.textContent="Shuffle "+(shuffle?"on":"off");message.textContent=shuffle?"Shuffle is on · tracks will play in a mixed order within each genre.":"Shuffle is off · tracks will play in their listed order."});
+ audio.addEventListener("ended",()=>playIndex(nextIndex()));
+ audio.addEventListener("error",()=>{if(audio.src)message.textContent="This track could not be loaded. Please try another."});
  async function load(){
   try{
-   const client=window.supabase.createClient(URL,KEY);
-   const {data,error}=await client.storage.from("soundtracks").list("",{limit:200,sortBy:{column:"name",order:"asc"}});
+   client=window.supabase.createClient(URL,KEY);
+   const {data,error}=await client.from("soundtrack_tracks").select("id,title,artist,genre,display_order,is_featured,created_at").eq("is_published",true).order("display_order",{ascending:true}).order("title",{ascending:true});
    if(error)throw error;
-   const files=(data||[]).filter(f=>f.name&&!f.name.startsWith(".")&&/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name));
-   count.textContent=files.length+" "+(files.length===1?"track":"tracks");
-   if(!files.length){list.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no tracks uploaded here just yet. Check back soon.</div>';return}
-   list.innerHTML="";
-   const players=[];
-   files.forEach((file,index)=>{
-    const path=file.name;
-    const url=client.storage.from("soundtracks").getPublicUrl(path).data.publicUrl;
-    const card=document.createElement("article");card.className="track";
-    const top=document.createElement("div");top.className="track-top";
-    const art=document.createElement("div");art.className="art";art.setAttribute("aria-hidden","true");art.textContent=String(index+1).padStart(2,"0");
-    const info=document.createElement("div");
-    const h=document.createElement("h3");h.textContent=niceName(file.name);
-    const meta=document.createElement("p");meta.className="meta";meta.textContent="DARK CASE AUDIO  /  TRACK "+String(index+1).padStart(2,"0");
-    info.append(h,meta);top.append(art,info);
-    const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=url;audio.setAttribute("aria-label","Play "+niceName(file.name));
-    players.push(audio);
-    audio.addEventListener("play",()=>document.querySelectorAll("#track-list audio").forEach(other=>{if(other!==audio)other.pause()}));
-    audio.addEventListener("ended",()=>{
-     const next=players[index+1];
-     if(next){next.currentTime=0;next.play().catch(err=>console.warn("The next track could not autoplay; use its play button.",err));}
-    });
-    card.append(top,audio);list.append(card);
-   });
-  }catch(err){console.error("The Soundtrack could not load",err);count.textContent="";list.innerHTML='<div class="empty"><strong>Music is temporarily unavailable.</strong>Please try refreshing the page in a moment.</div>'}
+   tracks=(data||[]).sort((a,b)=>genres.indexOf(a.genre)-genres.indexOf(b.genre)||a.display_order-b.display_order||a.title.localeCompare(b.title));
+   render();
+  }catch(err){console.error("The Soundtrack catalogue could not load",err);count.textContent="";catalogue.innerHTML='<div class="empty"><strong>Music is temporarily unavailable.</strong>Please refresh the page in a moment.</div>'}
  }
  load();
 })();
