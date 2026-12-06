@@ -214,13 +214,17 @@ footer a{color:#c8b88f}
  function buildShuffleOrder(){
   const groups=genres.map(genre=>tracks.map((t,i)=>({track:t,index:i})).filter(x=>x.track.genre===genre).map(x=>x.index)).filter(group=>group.length);
   groups.forEach(group=>{for(let i=group.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[group[i],group[j]]=[group[j],group[i]]}});
-  shuffleOrder=groups.flat();
-  if(currentIndex>=0){shuffleOrder=shuffleOrder.filter(i=>i!==currentIndex);shuffleOrder.unshift(currentIndex)}
-  shufflePosition=currentIndex>=0?0:-1;
+  shuffleOrder=groups.flat().filter(i=>i!==currentIndex);
+  shufflePosition=-1;
  }
  function nextIndex(){
   if(!tracks.length)return -1;
-  if(shuffle){if(!shuffleOrder.length)buildShuffleOrder();shufflePosition++;if(shufflePosition>=shuffleOrder.length){buildShuffleOrder();shufflePosition=0}return shuffleOrder[shufflePosition]}
+  if(shuffle){
+   if(!shuffleOrder.length||shufflePosition+1>=shuffleOrder.length){buildShuffleOrder()}
+   if(!shuffleOrder.length)return currentIndex<0?0:currentIndex;
+   shufflePosition++;
+   return shuffleOrder[shufflePosition];
+  }
   return currentIndex<0?0:(currentIndex+1)%tracks.length;
  }
  document.getElementById("next-track").addEventListener("click",()=>playIndex(nextIndex()));
