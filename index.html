@@ -414,6 +414,29 @@ footer a{color:#c9cdd3}
   #dark-on-demand .dca-ondemand-title p{font-size:.73rem!important}
 }
 </style>
+<section id="free-audio" class="section">
+<div class="sectionhead"><h2>📻 Dark Case Radio</h2><p>Live 24/7 Dark Case Radio - True Crime Cases - Real Paranormal Stories</p></div>
+<div class="radioBanner">
+<img src="Dark%20Case%20Radio_%20Noir%20Studio%20Broadcast.png" alt="Dark Case Radio — Live 24/7">
+<div class="radioBannerPlayer">
+<div class="radioConsole" aria-label="Dark Case Radio player">
+<button class="radioPlayButton" id="dca-play" type="button" aria-label="Play Dark Case Radio">▶</button>
+<div class="radioConsoleCenter">
+<div class="radioConsoleTop"><span class="radioLiveMini">LIVE 24/7</span><span>Dark Case Radio</span></div>
+<div class="radioProgress" id="dca-progress" aria-label="Live stream progress"><div class="radioProgressFill" id="dca-progress-fill"></div></div>
+</div>
+<div class="radioConsoleRight"><button class="radioMute" id="dca-mute" type="button" aria-label="Mute">🔊</button><input class="radioVolume" id="dca-volume" type="range" min="0" max="1" step=".01" value=".9" aria-label="Volume"><span class="radioTime" id="dca-time">LIVE</span></div>
+<audio id="dark-case-radio-player" preload="none">
+<source src="https://radio.darkcaseaudio.com/listen/dark_case_radio/radio.mp3" type="audio/mpeg">
+Your browser does not support the audio player.
+</audio>
+</div>
+</div>
+<div class="radioNowPlaying" id="dca-now-playing"><div class="nowBlock"><span class="label">NOW PLAYING</span><span class="title">Loading...</span></div><div class="nextBlock"><span class="label">COMING NEXT</span><span class="title">Loading...</span></div></div>
+</div>
+<div class="dca-share-box radioShareBox"><label for="radio-share-url">Sharing link DCA Live Radio</label><input id="radio-share-url" class="dca-share-url" type="text" value="https://darkcaseaudio.com/share/dca-radio.html" readonly aria-label="Direct link to Dark Case Radio"><button id="radio-share-copy" class="dca-share-copy" type="button">Copy link</button></div>
+</section>
+
 <section id="dark-on-demand" class="section">
   <div class="sectionhead"><img class="dod-hero" src="dark-on-demand-banner.svg" alt="Dark Case Audio — Dark On Demand. Stream full audiobooks with a free Dark Case Audio membership."></div>
   <div class="dca-ondemand-columns">
@@ -513,28 +536,7 @@ footer a{color:#c9cdd3}
   </div>
 </section>
 
-<section id="free-audio" class="section">
-<div class="sectionhead"><h2>📻 Dark Case Radio</h2><p>Live 24/7 Dark Case Radio - True Crime Cases - Real Paranormal Stories</p></div>
-<div class="radioBanner">
-<img src="Dark%20Case%20Radio_%20Noir%20Studio%20Broadcast.png" alt="Dark Case Radio — Live 24/7">
-<div class="radioBannerPlayer">
-<div class="radioConsole" aria-label="Dark Case Radio player">
-<button class="radioPlayButton" id="dca-play" type="button" aria-label="Play Dark Case Radio">▶</button>
-<div class="radioConsoleCenter">
-<div class="radioConsoleTop"><span class="radioLiveMini">LIVE 24/7</span><span>Dark Case Radio</span></div>
-<div class="radioProgress" id="dca-progress" aria-label="Live stream progress"><div class="radioProgressFill" id="dca-progress-fill"></div></div>
-</div>
-<div class="radioConsoleRight"><button class="radioMute" id="dca-mute" type="button" aria-label="Mute">🔊</button><input class="radioVolume" id="dca-volume" type="range" min="0" max="1" step=".01" value=".9" aria-label="Volume"><span class="radioTime" id="dca-time">LIVE</span></div>
-<audio id="dark-case-radio-player" preload="none">
-<source src="https://radio.darkcaseaudio.com/listen/dark_case_radio/radio.mp3" type="audio/mpeg">
-Your browser does not support the audio player.
-</audio>
-</div>
-</div>
-<div class="radioNowPlaying" id="dca-now-playing"><div class="nowBlock"><span class="label">NOW PLAYING</span><span class="title">Loading...</span></div><div class="nextBlock"><span class="label">COMING NEXT</span><span class="title">Loading...</span></div></div>
-</div>
-<div class="dca-share-box radioShareBox"><label for="radio-share-url">Sharing link DCA Live Radio</label><input id="radio-share-url" class="dca-share-url" type="text" value="https://darkcaseaudio.com/share/dca-radio.html" readonly aria-label="Direct link to Dark Case Radio"><button id="radio-share-copy" class="dca-share-copy" type="button">Copy link</button></div>
-</section>
+
 
 
 
