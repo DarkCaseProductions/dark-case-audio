@@ -147,6 +147,19 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
 @media(max-width:650px){header{padding-top:12px}.hero{min-height:0;padding:30px 21px 25px}.hero:before{right:-220px;top:-90px;width:390px;height:390px;opacity:.65}h1{font-size:clamp(2.65rem,12vw,4rem)}.hero p:not(.kicker){font-size:.96rem}.sectionhead{margin-top:36px}.featured-track,.genre-track{padding:12px 11px}.track-number{width:36px;height:36px;flex-basis:36px}.genre-section{margin:29px 0 32px;padding-bottom:18px}.genre-heading h3{font-size:1.4rem}.shared-player{padding:14px 13px}.play-track,.genre-play{padding:9px 10px;font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+.soundtrack-search{margin:0 0 34px;padding:19px 22px 17px;background:linear-gradient(110deg,rgba(25,23,21,.98),rgba(13,14,17,.98));border:1px solid #655238;border-left:3px solid #c4a46b;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.soundtrack-search>label{display:block;margin:0 0 10px;color:#e0c28b;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.search-field{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 13px;background:#090a0d;border:1px solid #49413a;border-radius:5px}
+.search-field:focus-within{border-color:#c4a46b;box-shadow:0 0 0 2px rgba(196,164,107,.12)}
+.search-symbol{color:#c4a46b;font-size:1.65rem;line-height:1}
+.search-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f4f0e8;font:inherit;font-size:.94rem}
+.search-field input::placeholder{color:#8e8981}
+#clear-search{border:1px solid #655238;border-radius:4px;background:#211c15;color:#e4c58f;padding:7px 11px;font-size:.72rem;cursor:pointer}
+.soundtrack-search>p{margin:9px 0 0;color:#999187;font-size:.72rem}
+.search-empty{margin:22px 0;padding:24px;border:1px solid #51432e;border-radius:7px;background:#131211;color:#c8bda9;text-align:center}
+.search-empty strong{display:block;margin-bottom:6px;color:#f0dfc1}
+@media(max-width:650px){.soundtrack-search{margin-bottom:25px;padding:15px 13px}.search-field{gap:8px;padding:0 9px}.search-field input{font-size:.84rem}}
+
 </style>
 </head>
 <body>
@@ -156,6 +169,11 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
 <a href="index.html">Home</a><a href="index.html#paranormal-audiobooks">Audiobooks</a><a href="index.html#dark-on-demand">Dark On Demand</a><a href="mystery-room.html">The Mystery Room</a><a href="index.html#free-audio">DCA.Live Radio</a><a href="the-soundtrack.html" aria-current="page">The Soundtrack</a>
 </div></nav>
 <main>
+<div class="soundtrack-search" role="search">
+ <label for="track-search">Find music</label>
+ <div class="search-field"><span class="search-symbol" aria-hidden="true">⌕</span><input id="track-search" type="search" autocomplete="off" placeholder="Search song titles, genres or soundtracks…" aria-label="Search song titles, genres or soundtracks"><button id="clear-search" type="button" hidden>Clear</button></div>
+ <p>Search by song title, artist, genre or soundtrack</p>
+</div>
 <section aria-labelledby="music-heading">
 <div class="sectionhead"><div><h2 id="music-heading">The collection</h2><p>Featured releases, then explore by genre</p></div><p id="track-count">Loading music…</p></div>
 <div id="featured-wrap" hidden><span class="featured-label">Featured releases</span><div id="featured-list" class="featured-list"></div></div>
@@ -191,6 +209,9 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
  const nowGenre=document.getElementById("now-genre");
  const message=document.getElementById("player-message");
  const shuffleButton=document.getElementById("toggle-shuffle");
+ const searchInput=document.getElementById("track-search");
+ const clearSearch=document.getElementById("clear-search");
+ let searchTerm="";
  let client,tracks=[],currentIndex=-1,shuffle=false,loading=false,shuffleOrder=[],shufflePosition=-1;
  function esc(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
  function orderedTracks(){return tracks}
@@ -203,15 +224,18 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   return row;
  }
  function render(){
-  count.textContent=tracks.length+" "+(tracks.length===1?"track":"tracks");
-  const featured=tracks.filter(t=>t.is_featured);
+  const q=searchTerm.trim().toLocaleLowerCase();
+  const matches=tracks.map((track,index)=>({track,index})).filter(x=>!q||[x.track.title,x.track.artist,x.track.genre].some(value=>String(value||"").toLocaleLowerCase().includes(q)));
+  count.textContent=q?matches.length+" matching "+(matches.length===1?"track":"tracks"):tracks.length+" "+(tracks.length===1?"track":"tracks");
+  const featured=q?[]:tracks.filter(t=>t.is_featured);
   featuredWrap.hidden=!featured.length;
   featuredList.replaceChildren();
   featured.forEach(t=>featuredList.appendChild(trackRow(t,tracks.indexOf(t),true)));
   catalogue.replaceChildren();
   if(!tracks.length){catalogue.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no published tracks here just yet. Check back soon.</div>';return}
+  if(q&&!matches.length){const empty=document.createElement("div");empty.className="search-empty";empty.innerHTML="<strong>No music found</strong>Try another song title, artist, genre or soundtrack name.";catalogue.appendChild(empty);return}
   genres.forEach(genre=>{
-   const items=tracks.map((t,i)=>({track:t,index:i})).filter(x=>x.track.genre===genre);
+   const items=matches.filter(x=>x.track.genre===genre);
    if(!items.length)return;
    const section=document.createElement("section");section.className="genre-section";
    const heading=document.createElement("div");heading.className="genre-heading";
@@ -252,6 +276,8 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   }
   return currentIndex<0?0:(currentIndex+1)%tracks.length;
  }
+ searchInput.addEventListener("input",()=>{searchTerm=searchInput.value;clearSearch.hidden=!searchTerm;render()});
+ clearSearch.addEventListener("click",()=>{searchInput.value="";searchTerm="";clearSearch.hidden=true;render();searchInput.focus()});
  document.getElementById("next-track").addEventListener("click",()=>playIndex(nextIndex()));
  document.getElementById("previous-track").addEventListener("click",()=>{
   if(!tracks.length)return;
