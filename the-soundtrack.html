@@ -214,7 +214,6 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
  let searchTerm="";
  let client,tracks=[],currentIndex=-1,shuffle=false,loading=false,shuffleOrder=[],shufflePosition=-1;
  function esc(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
- function orderedTracks(){return tracks}
  function trackRow(track,index,featured){
   const row=document.createElement("div");
   row.className=(featured?"featured-track":"genre-track")+(index===currentIndex?" is-current":"");
@@ -223,9 +222,17 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   row.querySelector("button").addEventListener("click",()=>playIndex(index));
   return row;
  }
+ function normaliseSearch(value){
+  return String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ }
  function render(){
-  const q=searchTerm.trim().toLocaleLowerCase();
-  const matches=tracks.map((track,index)=>({track,index})).filter(x=>!q||[x.track.title,x.track.artist,x.track.genre].some(value=>String(value||"").toLocaleLowerCase().includes(q)));
+  const q=normaliseSearch(searchTerm);
+  const terms=q.split(/\\s+/).filter(Boolean);
+  const matches=tracks.map((track,index)=>({track,index})).filter(x=>{
+   if(!terms.length)return true;
+   const searchable=normaliseSearch([x.track.title,x.track.artist,x.track.genre,x.track.storage_path].join(" "));
+   return terms.every(term=>searchable.includes(term));
+  });
   count.textContent=q?matches.length+" matching "+(matches.length===1?"track":"tracks"):tracks.length+" "+(tracks.length===1?"track":"tracks");
   const featured=q?[]:tracks.filter(t=>t.is_featured);
   featuredWrap.hidden=!featured.length;
@@ -234,8 +241,13 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   catalogue.replaceChildren();
   if(!tracks.length){catalogue.innerHTML='<div class="empty"><strong>The music is on its way.</strong>There are no published tracks here just yet. Check back soon.</div>';return}
   if(q&&!matches.length){const empty=document.createElement("div");empty.className="search-empty";empty.innerHTML="<strong>No music found</strong>Try another song title, artist, genre or soundtrack name.";catalogue.appendChild(empty);return}
-  genres.forEach(genre=>{
-   const items=matches.filter(x=>x.track.genre===genre);
+  const availableGenres=[...new Set(matches.map(x=>String(x.track.genre||"Other").trim()))].sort((a,b)=>{
+   const ai=genres.findIndex(g=>g.toLocaleLowerCase()===a.toLocaleLowerCase());
+   const bi=genres.findIndex(g=>g.toLocaleLowerCase()===b.toLocaleLowerCase());
+   return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b);
+  });
+  availableGenres.forEach(genre=>{
+   const items=matches.filter(x=>String(x.track.genre||"Other").trim().toLocaleLowerCase()===genre.toLocaleLowerCase());
    if(!items.length)return;
    const section=document.createElement("section");section.className="genre-section";
    const heading=document.createElement("div");heading.className="genre-heading";
@@ -290,7 +302,7 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
  async function load(){
   try{
    client=window.supabase.createClient(URL,KEY);
-   const {data,error}=await client.from("soundtrack_tracks").select("id,title,artist,genre,display_order,is_featured,created_at").eq("is_published",true).order("display_order",{ascending:true}).order("title",{ascending:true});
+   const {data,error}=await client.from("soundtrack_tracks").select("id,title,artist,genre,storage_path,display_order,is_featured,created_at").eq("is_published",true).order("display_order",{ascending:true}).order("title",{ascending:true});
    if(error)throw error;
    tracks=(data||[]).sort((a,b)=>genres.indexOf(a.genre)-genres.indexOf(b.genre)||a.display_order-b.display_order||a.title.localeCompare(b.title));
    render();
