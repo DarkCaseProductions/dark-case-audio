@@ -1192,6 +1192,14 @@ audio.addEventListener("timeupdate",function(){if(isFinite(audio.duration)&&audi
       }
     });
   }
+  /* In the Android app, always start the homepage at the top instead of restoring the previous radio scroll position. */
+  var isAndroidAppWebView=/;\\s*wv\\)/i.test(navigator.userAgent)||(/Android/i.test(navigator.userAgent)&&/Version\\/4\\.0.*Chrome\\//i.test(navigator.userAgent));
+  if(isAndroidAppWebView){
+    if("scrollRestoration" in history)history.scrollRestoration="manual";
+    if(window.location.hash)history.replaceState(null,"",window.location.pathname+window.location.search);
+    window.scrollTo(0,0);
+    window.addEventListener("pageshow",function(){window.scrollTo(0,0);});
+  }
   function scrollToHash(){
     if(!window.location.hash)return;
     var target=document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
