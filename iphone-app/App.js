@@ -4,9 +4,10 @@ import { WebView } from "react-native-webview";
 import { useAudioPlayer, useAudioPlayerStatus, setAudioModeAsync } from "expo-audio";
 
 const SITE = "https://darkcaseaudio.com/";
+const RADIO_HOME = SITE + "?dca_radio_top=20261206";
 const RADIO_STREAM = "https://radio.darkcaseaudio.com/listen/dark_case_radio/radio.mp3";
 const SECTIONS = [
-  { title: "DCA Live Radio", subtitle: "Listen live, day and night", url: SITE + "#free-audio", icon: "▶" },
+  { title: "DCA Live Radio", subtitle: "Listen live, day and night", url: RADIO_HOME + "#free-audio", icon: "▶" },
   { title: "Audiobooks", subtitle: "Explore the latest audio releases", url: SITE + "#audiobooks", icon: "♫" },
   { title: "The Soundtrack", subtitle: "Original music, series themes and atmospheric scores", url: SITE + "the-soundtrack.html", icon: "♫" },
   { title: "Ebooks", subtitle: "Browse digital books", url: SITE + "#ebooks", icon: "▤" },
@@ -79,7 +80,7 @@ export default function App() {
         </Pressable>
       </View>
       {page ? (
-        <WebView key={historyKey} source={{ uri: page.url }} style={{ flex: 1, backgroundColor: "#08090c" }} javaScriptEnabled domStorageEnabled allowsBackForwardNavigationGestures mediaPlaybackRequiresUserAction={false} setSupportMultipleWindows={false} onShouldStartLoadWithRequest={(request) => { if (request.url.startsWith("https://darkcaseaudio.com") || request.url.startsWith("https://www.darkcaseaudio.com")) return true; if (request.url.startsWith("about:blank")) return true; Linking.openURL(request.url).catch(() => {}); return false; }} />
+        <WebView key={historyKey} source={{ uri: page.url }} style={{ flex: 1, backgroundColor: "#08090c" }} cacheEnabled={false} cacheMode="LOAD_NO_CACHE" javaScriptEnabled domStorageEnabled allowsBackForwardNavigationGestures mediaPlaybackRequiresUserAction={false} setSupportMultipleWindows={false} onShouldStartLoadWithRequest={(request) => { if (request.url.startsWith("https://darkcaseaudio.com") || request.url.startsWith("https://www.darkcaseaudio.com")) return true; if (request.url.startsWith("about:blank")) return true; Linking.openURL(request.url).catch(() => {}); return false; }} />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 34 }}>
           <View style={{ borderRadius: 16, borderWidth: 1, borderColor: "#493039", marginBottom: 20, padding: 18, backgroundColor: "#151017" }}>
