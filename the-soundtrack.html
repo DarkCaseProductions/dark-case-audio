@@ -223,11 +223,16 @@ h1{font-size:clamp(3rem,8vw,6.3rem);letter-spacing:.025em;text-shadow:0 4px 28px
   return row;
  }
  function normaliseSearch(value){
-  return String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  return String(value||"")
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g,"")
+   .toLowerCase()
+   .replace(/[^a-z0-9]+/g," ")
+   .trim();
  }
  function render(){
   const q=normaliseSearch(searchTerm);
-  const terms=q.split(/\\s+/).filter(Boolean);
+  const terms=q.split(/\s+/).filter(Boolean);
   const matches=tracks.map((track,index)=>({track,index})).filter(x=>{
    if(!terms.length)return true;
    const searchable=normaliseSearch([x.track.title,x.track.artist,x.track.genre,x.track.storage_path].join(" "));
