@@ -2,7 +2,7 @@
   "expo": {
     "name": "Dark Case Audio",
     "slug": "dark-case-audio",
-    "version": "1.0.7",
+    "version": "1.0.6",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "scheme": "darkcaseaudio",
@@ -16,7 +16,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#08090c"
       },
-      "versionCode": 8
+      "versionCode": 7
     },
     "web": {
       "bundler": "metro"
