@@ -35,9 +35,8 @@ body{margin:0;background:radial-gradient(circle at 50% -12%,#282b2b 0,#11151b 34
 .contact{margin:38px 0 10px;padding:clamp(24px,4vw,38px);text-align:center;background:linear-gradient(135deg,#171c23,#0d1117);border:1px solid #5b5545;border-radius:15px;box-shadow:0 18px 45px #0006}
 .contact h2{font:clamp(1.7rem,3.3vw,2.4rem) Georgia,serif;margin:0 0 10px}
 .contact p{max-width:760px;margin:0 auto 16px;color:#c4c9d1}
-.email{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border:1px solid #b6a174;border-radius:7px;background:linear-gradient(135deg,#d4c094,#a99467);color:#111;text-decoration:none;font-weight:900;overflow-wrap:anywhere;box-shadow:0 8px 22px #0005}
-.email:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.contact-address{display:block;margin-top:13px;color:#ded2b7;font-weight:700;letter-spacing:.3px}
+.contact-address{display:inline-block;margin-top:10px;color:#ded2b7;font-weight:700;letter-spacing:.3px;text-decoration:none;overflow-wrap:anywhere}
+.contact-address:hover{color:var(--gold-light);text-decoration:underline}
 .contact-note{font-size:.82rem!important;color:#929ba7!important;margin:16px auto 0!important}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-align:center;color:#9099a4;font-size:.88rem}
 footer a{color:#d1c19c}
@@ -112,8 +111,7 @@ footer a{color:#d1c19c}
 <section class="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact Dark Case Investigates</h2>
   <p>Do you believe your case, or the case of someone close to you, deserves a closer look? Get in touch with a brief outline of the situation and the questions you believe need answering.</p>
-  <a class="email" href="mailto:darkcaseinvestigates@gmail.com">Email Dark Case Investigates</a>
-  <span class="contact-address">darkcaseinvestigates@gmail.com</span>
+  <a class="contact-address" href="mailto:darkcaseinvestigates@gmail.com">darkcaseinvestigates@gmail.com</a>
   <p class="contact-note">Please begin with a short summary. We can discuss what further information may be appropriate to share. Contacting us does not guarantee that a case will be accepted for investigation or that a particular outcome will be reached.</p>
 </section>
 
