@@ -66,7 +66,7 @@ details.record[open] summary:after{content:"−"}
 .video-panel{padding:22px;border:1px dashed #776c54;border-radius:13px;background:linear-gradient(135deg,rgba(198,173,123,.08),rgba(15,19,25,.95));text-align:center}
 .video-panel h3{font:1.35rem Georgia,serif;margin:0 0 8px;color:#e9dfc9}
 .video-panel p{max-width:720px;margin:0 auto 12px;color:var(--muted)}
-.video-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:18px auto 0;text-align:left;width:100%;max-width:540px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px auto 0;text-align:left;width:100%;max-width:1100px}
 .video-card{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#0c1016}
 .video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .video-card h4{margin:12px 13px 4px;color:#e8dfca;font-size:1rem}
@@ -100,6 +100,7 @@ footer a{color:#d1c19c}
  .source-links{grid-template-columns:1fr}
 }
 @media(max-width:560px){
+ .video-grid{grid-template-columns:1fr}
  .wrap{width:94%;padding-top:15px}
  .hero{padding:17px;gap:17px}
  .hero h1{font-size:2.35rem}
@@ -388,6 +389,11 @@ footer a{color:#d1c19c}
       id:"LF6YKX6n2Lg",
       title:"The Mahony Investigation 1 - Case That Raises Questions",
       description:"The first video in the Dark Case Investigates examination of the Glen Mahony case."
+    },
+    {
+      id:"Ldia75wqMbg",
+      title:"The Mahony Investigation — Video 2",
+      description:"The second video in the Dark Case Investigates examination of the Glen Mahony case."
     }
   ];
   const grid=document.getElementById("videoGrid");
