@@ -13,6 +13,8 @@ const SECTIONS = [
   { title: "Ebooks", subtitle: "Browse digital books", url: SITE + "#ebooks", icon: "▤" },
   { title: "Free Crime Case Files", subtitle: "Explore the crime archive", url: SITE + "crime-case-files.html", icon: "⌕" },
   { title: "Free Paranormal Case Files", subtitle: "Hauntings, investigations and unexplained cases", url: SITE + "paranormal-case-files.html", icon: "☾" },
+  { title: "Dark Case Investigates", subtitle: "Independent case examinations and evidence", url: SITE + "dark-case-investigates.html", icon: "⚖" },
+  { title: "False Accusation Case Register", subtitle: "UK cases and the consequences of false criminal allegations", url: SITE + "false-accusation-register.html", icon: "§" },
   { title: "Membership", subtitle: "Sign in and manage your account", url: SITE + "membership.html", icon: "♙" },
   { title: "Tester Audiobooks", subtitle: "Authorised app testers only", url: SITE + "tester-audiobooks.html", icon: "⬇" },
   { title: "Crime Forum", subtitle: "Discuss cases with the community", url: SITE + "crime-forum.html", icon: "◉" },
