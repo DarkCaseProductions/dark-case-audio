@@ -384,7 +384,13 @@ footer a{color:#d1c19c}
 
   // Add published YouTube videos here after they are uploaded.
   // Each item uses the 11-character YouTube video ID from its watch URL.
-  const videos=[];
+  const videos=[
+    {
+      id:"LF6YKX6n2Lg",
+      title:"The Mahony Investigation 1 - Case That Raises Questions",
+      description:"The first video in the Dark Case Investigates examination of the Glen Mahony case."
+    }
+  ];
   const grid=document.getElementById("videoGrid");
   const empty=document.getElementById("videoEmpty");
   const validVideos=videos.filter(function(video){return /^[A-Za-z0-9_-]{11}$/.test(video.id||"")&&video.title;});
