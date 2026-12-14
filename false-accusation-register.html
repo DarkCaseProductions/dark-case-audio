@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>False Accusation Case Register | Dark Case Investigates</title>
+<meta name="description" content="An expanding, source-led register of UK cases in which women were convicted of deliberately making false criminal allegations or fabricating evidence against men.">
+<link rel="canonical" href="https://darkcaseaudio.com/false-accusation-register.html">
+<style>
+:root{--bg:#080b10;--panel:#121720;--panel2:#171d26;--text:#f1f2f4;--muted:#b7bec8;--line:#343c47;--gold:#c6ad7b;--gold-light:#e0cfaa;--olive:#8c8665}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% -12%,#282b2b 0,#11151b 34%,#07090d 78%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+a{color:#dfd0ad}
+.wrap{width:min(1120px,92%);margin:auto;padding:22px 0 60px}
+.back{display:inline-block;color:#d5d7dc;text-decoration:none;font-weight:700;margin-bottom:17px}
+.back:hover{color:var(--gold-light)}
+.hero{padding:clamp(24px,4vw,42px);border:1px solid #514b3d;border-radius:16px;background:linear-gradient(125deg,rgba(198,173,123,.10),#121720 48%,#0c1016);box-shadow:0 22px 58px #0009}
+.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+h1{font:clamp(2.1rem,5vw,3.5rem)/1.08 Georgia,serif;margin:10px 0 13px;color:#f0ece4}
+.hero p{max-width:850px;color:#c5cbd3;margin:0;font-size:1.02rem}
+.updated{display:inline-block;margin-top:18px;padding-top:10px;border-top:1px solid #554d3d;color:#d8c8a4;font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.method{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:18px 0 28px}
+.method-card{padding:18px 20px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.method-card h2{font:1.15rem Georgia,serif;color:#e7d9b9;margin:0 0 7px}
+.method-card p{margin:0;color:var(--muted);font-size:.9rem}
+.jump{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 30px}
+.jump a{display:inline-block;padding:8px 12px;border:1px solid #625942;border-radius:7px;background:#111720;color:#e2d2b1;text-decoration:none;font-size:.79rem;font-weight:800}
+.jump a:hover{border-color:var(--gold-light);background:#1a2029}
+.country{margin:38px 0}
+.country-head{border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:15px}
+.country-head h2{font:clamp(1.55rem,3vw,2.05rem) Georgia,serif;margin:0;color:#eee7d7}
+.country-head p{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.case-list{display:grid;gap:11px}
+details.case{border:1px solid var(--line);border-radius:11px;background:linear-gradient(180deg,#171d26,#10151c);overflow:hidden}
+details.case[open]{border-color:#766b51}
+details.case summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;color:#eee7d7}
+details.case summary::-webkit-details-marker{display:none}
+.case-title{display:block;font:1.13rem Georgia,serif;color:#eee7d7}
+.case-meta{display:block;margin-top:4px;color:#aeb7c2;font-size:.78rem}
+.case-tag{display:inline-block;border:1px solid #665d49;border-radius:999px;padding:4px 8px;color:#dfd0ad;font-size:.66rem;font-weight:900;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+details.case summary:after{content:"+";grid-column:2;grid-row:1;color:var(--gold);font-size:1.2rem}
+details.case[open] summary:after{content:"−"}
+.case-tag{grid-column:2;grid-row:1;margin-right:24px}
+.case-body{padding:0 18px 18px;color:#c5cbd3;font-size:.92rem}
+.case-body p{margin:0 0 10px}
+.case-body strong{color:#e7d9b9}
+.case-body ul{margin:7px 0 12px;padding-left:20px}
+.case-body li{margin:4px 0}
+.source-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08)}
+.source-links a{font-size:.79rem;font-weight:800;text-decoration:none;border-bottom:1px solid #77694d;padding-bottom:2px}
+.source-links a:hover{color:#fff;text-decoration:none;border-color:var(--gold-light)}
+.note{margin:28px 0;padding:18px 20px;border:1px solid #625942;border-left:3px solid var(--gold);border-radius:10px;background:linear-gradient(110deg,rgba(198,173,123,.10),rgba(18,23,32,.9));color:#d2d5da}
+.note strong{color:var(--gold-light)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-align:center;color:#9099a4;font-size:.88rem}
+footer a{color:#d1c19c}
+.member-gate{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 50% 10%,rgba(198,173,123,.14),transparent 48%),#080b10}
+#memberGate[hidden],#memberContent[hidden]{display:none!important}
+.member-gate-card{width:min(620px,100%);padding:clamp(25px,5vw,44px);text-align:center;background:linear-gradient(145deg,#181e27,#0d1118);border:1px solid #5b5545;border-radius:16px;box-shadow:0 24px 65px #0009}
+.member-gate .eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.member-gate h1{font:clamp(2rem,5vw,3rem)/1.1 Georgia,serif;margin:12px 0}
+.member-gate p{color:#c4c9d1;margin:0 auto 15px;max-width:490px}
+.member-gate .member-benefit{color:#e0cfaa;font-weight:700}
+.member-gate .gate-link{display:inline-flex;align-items:center;justify-content:center;min-height:47px;margin-top:12px;padding:12px 20px;border:1px solid #b6a174;border-radius:7px;background:linear-gradient(135deg,#d4c094,#a99467);color:#111;text-decoration:none;font-weight:900}
+.member-gate .gate-back{display:block;margin-top:17px;color:#c1c6cf;text-decoration:none;font-weight:700}
+@media(max-width:760px){.method{grid-template-columns:1fr}.case-tag{display:none}details.case summary{grid-template-columns:1fr 18px}.case-title{font-size:1.05rem}.case-meta{font-size:.75rem}.case-tag{grid-column:1;grid-row:2;justify-self:start;margin:6px 0 0}.jump a{flex:1 1 42%;text-align:center}}
+@media(max-width:600px){.member-gate-card{padding:25px 19px}.member-gate .gate-link{width:100%}.hero{padding:25px 20px}.case-body{padding:0 15px 16px}details.case summary{padding:14px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="memberGate" class="member-gate" aria-labelledby="memberGateTitle">
+  <div class="member-gate-card">
+    <div class="eyebrow">Dark Case Audio membership</div>
+    <h1 id="memberGateTitle">False Accusation Case Register</h1>
+    <p>This investigation is available to Dark Case Audio members. Sign in with your existing free membership or create a free account to continue.</p>
+    <p class="member-benefit">Free membership is all you need. No paid subscription is required.</p>
+    <a class="gate-link" href="membership.html?return=false-accusation-register.html">Sign in or create a free membership</a>
+    <a class="gate-back" href="dark-case-investigates.html">← Back to Dark Case Investigates</a>
+  </div>
+</section>
+
+<main class="wrap" id="memberContent" hidden>
+<a class="back" href="dark-case-investigates.html">← Back to Dark Case Investigates</a>
+
+<header class="hero">
+  <div class="eyebrow">Dark Case Investigates · UK research register</div>
+  <h1>False Accusation Case Register</h1>
+  <p>An expanding, source-led record of cases in England, Wales, Scotland and Northern Ireland where a woman was convicted or pleaded guilty to deliberately making a false criminal report, fabricating evidence or otherwise perverting justice in a case involving an identifiable man.</p>
+  <div class="updated">First edition · 16 case entries · Research position: 14 December 2026</div>
+</header>
+
+<section class="method" aria-label="Research method">
+  <article class="method-card">
+    <h2>What this register includes</h2>
+    <p>Entries require a reported criminal conviction or guilty plea for conduct establishing a deliberate false report or fabrication. Each summary records what happened to the man: investigation, arrest, detention, remand, charge or wrongful conviction, where the sources establish it.</p>
+  </article>
+  <article class="method-card">
+    <h2>What it does not claim</h2>
+    <p>This is not a complete national list or a measure of how common false allegations are. A withdrawn report, acquittal or case with insufficient evidence is not, on its own, proof that an allegation was false.</p>
+  </article>
+</section>
+
+<nav class="jump" aria-label="Jump to jurisdiction">
+  <a href="#england">England</a>
+  <a href="#wales">Wales</a>
+  <a href="#scotland">Scotland</a>
+  <a href="#northern-ireland">Northern Ireland</a>
+</nav>
+
+<section class="country" id="england">
+  <div class="country-head">
+    <h2>England</h2>
+    <p>Eleven initial entries. England and Wales share a criminal justice jurisdiction; Welsh-specific cases are recorded separately below.</p>
+  </div>
+  <div class="case-list">
+
+    <details class="case" id="jemma-beale">
+      <summary><span><span class="case-title">Jemma Beale</span><span class="case-meta">London · False rape and sexual-assault allegations · 2017 sentence</span></span><span class="case-tag">Wrongful conviction</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Beale invented multiple allegations of rape and sexual assault against several men. She was convicted of perjury and perverting the course of justice and sentenced to 10 years' imprisonment.</p>
+        <p><strong>What happened to a man:</strong> Mahad Cassim was convicted of rape and sentenced to seven years. His conviction was later quashed; the Court of Appeal record states that he served two years and nine months. Other false allegations also led to men being arrested, interviewed or charged.</p>
+        <p><strong>Prison exposure:</strong> This is a confirmed wrongful-imprisonment case. Cassim served part of a seven-year sentence before his conviction was quashed.</p>
+        <div class="source-links">
+          <a href="https://www.theguardian.com/society/2017/aug/24/woman-jailed-10-years-false-rape-claims-jemma-beale" target="_blank" rel="noopener noreferrer">The Guardian · 2017 sentencing</a>
+          <a href="https://www.bailii.org/ew/cases/EWCA/Crim/2019/665.html" target="_blank" rel="noopener noreferrer">Court of Appeal · R v Beale [2019] EWCA Crim 665</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="eleanor-williams">
+      <summary><span><span class="case-title">Eleanor Williams</span><span class="case-meta">Barrow-in-Furness · False rape and trafficking allegations · 2023 sentence</span></span><span class="case-tag">Remand custody</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Williams made serious false sexual-offence and trafficking allegations against a number of men and fabricated supporting material. She was convicted at trial of eight counts of perverting the course of justice and pleaded guilty to a ninth. The total sentence was eight years and six months.</p>
+        <p><strong>What happened to the men:</strong> The sentencing judge recorded that Jordan Trengove was arrested and remanded in custody from 18 May to 1 August 2019 following repeated false rape allegations. Another man, identified in the remarks as Mohammed Ramzan, was arrested and held in custody for 36 hours. A further man was arrested and interviewed but not remanded.</p>
+        <p><strong>Prison exposure:</strong> The court record confirms that one man was held on remand for more than two months and another was arrested and detained. These were allegations capable of leading to serious criminal charges and imprisonment.</p>
+        <div class="source-links">
+          <a href="https://www.judiciary.uk/wp-content/uploads/2023/03/R-v-Eleanor-Williams-sentencing.pdf" target="_blank" rel="noopener noreferrer">Judiciary · Sentencing remarks (PDF)</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="rhiannon-brooker">
+      <summary><span><span class="case-title">Rhiannon Brooker</span><span class="case-meta">Bristol · False rape, assault and false-imprisonment allegations · 2014 sentence</span></span><span class="case-tag">Charged and imprisoned</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Brooker was found guilty of 12 offences relating to false allegations of five rapes, six assaults and one false imprisonment. She received three and a half years' imprisonment.</p>
+        <p><strong>What happened to the man:</strong> Her former partner, Paul Fensome, was arrested, charged and held in prison for 37 days before the allegations were exposed. He later received compensation.</p>
+        <p><strong>Prison exposure:</strong> He was charged and held in custody for over five weeks. The allegations could have resulted in a substantial prison sentence had he been convicted.</p>
+        <div class="source-links">
+          <a href="https://www.theguardian.com/society/2014/jun/05/law-graduate-guilty-falsely-accusing-boyfriend-rape" target="_blank" rel="noopener noreferrer">The Guardian · Conviction</a>
+          <a href="https://www.theguardian.com/uk-news/2014/jun/26/trainee-barrister-jailed-false-rape-claims" target="_blank" rel="noopener noreferrer">The Guardian · Sentence and impact on Fensome</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="kirsty-barr">
+      <summary><span><span class="case-title">Kirsty Barr</span><span class="case-meta">North Lincolnshire · False abuse, assault and threats allegations · 2022 sentence</span></span><span class="case-tag">Remand custody</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Barr repeatedly reported that her former partner, Ryan Kerrison, had harassed and assaulted her, threatened her with a gun and cut her with a knife. She admitted perverting the course of justice and was sentenced to three years and nine months.</p>
+        <p><strong>What happened to the man:</strong> ITV reported that on one occasion he was remanded in custody for two months after being arrested. On another, her claims led to a full firearms response.</p>
+        <p><strong>Prison exposure:</strong> The reported two-month remand is a serious consequence. The published report does not fully separate the procedural basis for that remand from each individual false report, so the precise chronology remains a point for further court-record checking.</p>
+        <div class="source-links">
+          <a href="https://www.itv.com/news/calendar/2022-10-21/woman-who-faked-abuse-by-ex-partner-jailed-for-almost-four-years" target="_blank" rel="noopener noreferrer">ITV News · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="cathy-richardson">
+      <summary><span><span class="case-title">Cathy Richardson</span><span class="case-meta">Essex · Repeated false rape allegations against two men · 2022 sentence</span></span><span class="case-tag">Arrest and forensic exam</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Richardson admitted ten counts of perverting the course of justice after making repeated false rape allegations against two men. She was sentenced to five years and one month.</p>
+        <p><strong>What happened to the men:</strong> The allegations generated around 60 police investigations. One of the men was arrested and subjected to a forensic examination. CCTV, phone data and automatic number plate recognition records contradicted the allegations.</p>
+        <p><strong>Prison exposure:</strong> One man was arrested and investigated for repeated alleged rapes. A conviction for rape could have resulted in a lengthy custodial sentence, but he was not convicted.</p>
+        <div class="source-links">
+          <a href="https://www.itv.com/news/anglia/2022-10-01/woman-who-made-a-series-of-false-rape-claims-is-jailed-for-five-years" target="_blank" rel="noopener noreferrer">ITV News · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="tina-williamson">
+      <summary><span><span class="case-title">Tina Williamson</span><span class="case-meta">County Durham · False rape allegation and fabricated messages · 2022 sentence</span></span><span class="case-tag">Police investigation</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Williamson admitted attempting to pervert the course of justice after making a false rape allegation and creating text messages that appeared to come from the man she accused. She was sentenced at Teesside Crown Court to 38 months' imprisonment.</p>
+        <p><strong>What happened to the man:</strong> Police investigated the rape allegation for about a month. The fabricated messages were sent to Williamson's partner and purported to show the man threatening further rape.</p>
+        <p><strong>Prison exposure:</strong> The man was investigated on a rape allegation, an offence carrying a substantial custodial penalty if proved. The report does not say he was arrested or charged.</p>
+        <div class="source-links">
+          <a href="https://www.hartlepoolmail.co.uk/news/crime/woman-sent-false-rape-texts-and-lied-about-having-terminal-cancer-3597897" target="_blank" rel="noopener noreferrer">Hartlepool Mail · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="sinead-nelson">
+      <summary><span><span class="case-title">Sinead Nelson (also known as Kylie Howard)</span><span class="case-meta">Northamptonshire · False threats, assault and sexual-violence reports · 2023 sentence</span></span><span class="case-tag">Repeated arrests</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Nelson pleaded guilty to perverting the course of justice after creating false accounts and sending herself threatening messages in her former partner's name. The claims included threats of rape, killing, arson and harm to children. She was jailed for 37 months.</p>
+        <p><strong>What happened to the man:</strong> Her former partner was arrested and questioned on four separate occasions. He lost his home and job, according to the police account reported by ITV.</p>
+        <p><strong>Prison exposure:</strong> The reports included serious sexual and violent offences and repeated alleged threats. He was arrested, but the report does not say he was charged or remanded.</p>
+        <div class="source-links">
+          <a href="https://www.itv.com/news/anglia/2023-10-14/lying-mum-who-falsely-claimed-her-ex-threatened-to-rape-and-kill-her-is-jailed" target="_blank" rel="noopener noreferrer">ITV News · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="emma-heys">
+      <summary><span><span class="case-title">Emma Heys</span><span class="case-meta">Lincolnshire · Fabricated stalking and abuse evidence against former husband · 2023 sentence</span></span><span class="case-tag">Repeated arrests</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Heys sent herself threatening texts and letters and made false statements to police and in court about her former husband, claiming he was abusive and violent. She was jailed for 28 months.</p>
+        <p><strong>What happened to the man:</strong> Christopher Heys was arrested three times and spent more than 30 hours in police custody. Fabricated evidence also contributed to a family-court non-molestation order being made against him.</p>
+        <p><strong>Prison exposure:</strong> The repeated allegations and fabricated evidence exposed him to criminal investigation and restrictions through family court proceedings. The public report confirms arrest and detention, but not a criminal conviction against him.</p>
+        <div class="source-links">
+          <a href="https://news.sky.com/story/wedding-planner-jailed-after-trying-to-frame-ex-husband-for-stalking-12922718" target="_blank" rel="noopener noreferrer">Sky News · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="stacey-sharples">
+      <summary><span><span class="case-title">Stacey Sharples</span><span class="case-meta">Greater Manchester · False rape allegations against ten men · 2026 appeal sentence</span></span><span class="case-tag">Ten men affected</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Sharples made false rape allegations against ten men between 2013 and 2020, leading to eight separate police investigations. She was convicted of ten counts of perverting the course of justice.</p>
+        <p><strong>What happened to the men:</strong> The Attorney General's Office reported that the majority of the ten men were arrested and held in custody. The investigations took months and used more than 550 hours of police time.</p>
+        <p><strong>Sentence:</strong> She received four years and six months at Bolton Crown Court in March 2026. The Court of Appeal increased this to seven years on 9 September 2026.</p>
+        <p><strong>Prison exposure:</strong> Multiple men were arrested and detained while facing rape allegations. The official account confirms the risk went beyond investigation alone.</p>
+        <div class="source-links">
+          <a href="https://www.gov.uk/government/news/womans-sentence-increased-after-multiple-false-rape-allegations" target="_blank" rel="noopener noreferrer">GOV.UK · Attorney General's Office</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="khloe-simmonds">
+      <summary><span><span class="case-title">Khloe Simmonds</span><span class="case-meta">Harrow, London · False rape allegations against six men · 2026 sentence</span></span><span class="case-tag">Several men detained</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Simmonds pleaded guilty to eight counts of perverting the course of justice after making repeated false rape allegations against six men between July 2018 and January 2026. She was sentenced at Harrow Crown Court to seven years and six months.</p>
+        <p><strong>What happened to the men:</strong> Court reporting describes at least 12 false claims and several arrests. One man remained under investigation for 88 days; another was arrested at home and spent about 20 hours at a police station before release.</p>
+        <p><strong>Prison exposure:</strong> Men were arrested and detained while facing rape allegations. The reported conduct could have led to prosecution and imprisonment if the claims had been accepted as true and proved.</p>
+        <div class="source-links">
+          <a href="https://news.sky.com/story/trans-woman-jailed-for-seven-years-for-false-rape-claims-against-multiple-men-13582936" target="_blank" rel="noopener noreferrer">Sky News · Court report</a>
+          <a href="https://harrowonline.org/2026/09/08/transgender-woman-jailed-after-falsely-accusing-six-men-of-rape-in-harrow/" target="_blank" rel="noopener noreferrer">Harrow Online · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="zara-squire">
+      <summary><span><span class="case-title">Zara Squire</span><span class="case-meta">Cheshire · False rape report and wider stalking campaign · 2026 sentence</span></span><span class="case-tag">Arrest before custody</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Squire made an online police report while impersonating a doctor's wife and falsely accused the doctor of raping her. She pleaded guilty to three counts of perverting the course of justice as part of a wider series of offences involving stalking, threats and assault.</p>
+        <p><strong>What happened to the man:</strong> Police attended with blue lights and arrested the doctor on 22 August 2025. His wife immediately denied making the report and said he had never raped her. Police de-arrested him before he reached custody. Squire's former partner had also been arrested after she sent fabricated threats in his name.</p>
+        <p><strong>Sentence:</strong> Squire received an overall sentence of ten years and seven months at Chester Crown Court on 7 December 2026. This is the total sentence for the wider offending, not a sentence solely for the false rape report.</p>
+        <p><strong>Prison exposure:</strong> The doctor was arrested on suspicion of rape, but de-arrested before custody. The false report could have led to a serious prosecution had it not been checked immediately.</p>
+        <div class="source-links">
+          <a href="https://www.cheshire.police.uk/news/cheshire/news/articles/2026/12/woman-jailed-for-relentless-stalking-campaign/" target="_blank" rel="noopener noreferrer">Cheshire Constabulary · Official account</a>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section class="country" id="wales">
+  <div class="country-head">
+    <h2>Wales</h2>
+    <p>One initial entry. The available records confirm the conviction and sentence; the original criminal case papers are still needed to establish every underlying count in detail.</p>
+  </div>
+  <div class="case-list">
+
+    <details class="case" id="jennifer-pritchard">
+      <summary><span><span class="case-title">Jennifer Pritchard</span><span class="case-meta">Tredegar, Blaenau Gwent · Perverting the course of justice · 2022 sentence</span></span><span class="case-tag">Primary record incomplete</span></summary>
+      <div class="case-body">
+        <p><strong>What is documented:</strong> The Nursing and Midwifery Council's published decision confirms that Pritchard was convicted at Merthyr Tydfil Crown Court on 26 October 2021 of five counts of doing acts tending to and intended to pervert the course of public justice. She was sentenced to 12 months' immediate imprisonment on 4 February 2022. The NMC decision does not set out the individual underlying incidents.</p>
+        <p><strong>What was reported about the man:</strong> In September 2026, BBC Wales reporting on a further Cardiff Crown Court case said the prosecution described her earlier perverting-justice case as involving lies about her former husband, a South Wales Police officer. He said he had been investigated by his own force over false allegations. In that later case she pleaded guilty to malicious communications after publishing false claims about him, including calling him a rapist and a baby killer, and received a further 18-month sentence.</p>
+        <p><strong>Prison exposure:</strong> The published reports establish that her former husband was investigated by police and that the earlier proceedings involved lies about him. The detailed allegations and the precise link between each of the five 2021 counts and the man require the original indictment and sentencing remarks. This entry is retained with that limitation clearly marked.</p>
+        <div class="source-links">
+          <a href="https://www.nmc.org.uk/globalassets/sitedocuments/ftpoutcomes/2022/july-2022/reasons-pritchard-ftpcsm-65252-20220718.pdf" target="_blank" rel="noopener noreferrer">NMC · Published decision confirming convictions and sentence (PDF)</a>
+          <a href="https://www.aol.com/articles/woman-jailed-false-rapist-baby-131629000.html" target="_blank" rel="noopener noreferrer">BBC Wales report republished by AOL · September 2026 case</a>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section class="country" id="scotland">
+  <div class="country-head">
+    <h2>Scotland</h2>
+    <p>Two initial entries. Scottish cases may be prosecuted under different offences, including wasting police time.</p>
+  </div>
+  <div class="case-list">
+
+    <details class="case" id="susan-stewart">
+      <summary><span><span class="case-title">Susan Stewart</span><span class="case-meta">Aberdeenshire · False rape allegation · 2022 appeal sentence</span></span><span class="case-tag">Man arrested</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Stewart admitted wasting police time after falsely accusing a man of rape. The court heard she fabricated the allegation after he showed more interest in dating her cousin. She was initially sentenced to 14 months' imprisonment; the appeal court reduced the term to nine months.</p>
+        <p><strong>What happened to the man:</strong> Police cautioned and arrested him on 22 January 2019 and began a high-priority sexual-offences investigation. He denied the allegation and asked police to examine his phone, which revealed messages relevant to the accusation.</p>
+        <p><strong>Prison exposure:</strong> He was arrested and investigated for rape. The reports do not establish that he was charged or remanded in custody.</p>
+        <div class="source-links">
+          <a href="https://www.pressandjournal.co.uk/fp/news/crime-courts/4703959/woman-who-cried-rape-did-it-in-act-of-revenge/" target="_blank" rel="noopener noreferrer">Press and Journal · Court account</a>
+          <a href="https://www.pressandjournal.co.uk/fp/news/crime-courts/5126530/false-rape-accuser-susan-stewart-wins-appeal-to-cut-prison-sentence/" target="_blank" rel="noopener noreferrer">Press and Journal · Appeal and reduced sentence</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="michele-smith">
+      <summary><span><span class="case-title">Michele Smith</span><span class="case-meta">Aberdeen · False stabbing allegation against neighbour · 2023 court outcome</span></span><span class="case-tag">Man arrested</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Smith told police that her neighbour had stabbed her in the abdomen. She later admitted that the wound was self-inflicted and pleaded guilty to wasting police time. The court imposed a one-year supervision order.</p>
+        <p><strong>What happened to the man:</strong> Her neighbour was arrested and spent approximately four hours in police custody while officers investigated the alleged stabbing. Police deployed 13 officers and recorded 43 hours of police time.</p>
+        <p><strong>Prison exposure:</strong> The accusation was of a serious knife attack. The man was arrested, but the published report does not say he was charged. Smith did not receive a prison sentence in this case.</p>
+        <div class="source-links">
+          <a href="https://www.pressandjournal.co.uk/fp/news/crime-courts/5642146/woman-stabbed-herself-and-falsely-accused-her-neighbour/" target="_blank" rel="noopener noreferrer">Press and Journal · Court account</a>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section class="country" id="northern-ireland">
+  <div class="country-head">
+    <h2>Northern Ireland</h2>
+    <p>Two initial entries. The register distinguishes an arrest from a case where the man was named but not reported to have been arrested.</p>
+  </div>
+  <div class="case-list">
+
+    <details class="case" id="denise-hynds">
+      <summary><span><span class="case-title">Denise Hynds</span><span class="case-meta">County Tyrone · False rape allegation · 2015 sentence</span></span><span class="case-tag">13 hours in custody</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Hynds pleaded guilty at Dungannon Crown Court to perverting the course of justice by making a false rape allegation against a man in County Tyrone. She was sentenced to nine months' imprisonment.</p>
+        <p><strong>What happened to the man:</strong> He was arrested on suspicion of rape and spent 13 hours in police custody. His account was supported by two other women who had been at the location. Hynds withdrew the complaint three days after making it.</p>
+        <p><strong>Prison exposure:</strong> He was arrested and held in custody while facing a rape allegation. He was not reported as having been charged or remanded.</p>
+        <div class="source-links">
+          <a href="https://www.irishtimes.com/news/crime-and-law/woman-jailed-after-admitting-false-allegation-of-rape-1.2390748" target="_blank" rel="noopener noreferrer">The Irish Times · Court report</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="chantelle-clarke">
+      <summary><span><span class="case-title">Chantelle Clarke</span><span class="case-meta">Bangor · False rape allegation · 2022 sentence</span></span><span class="case-tag">No arrest reported</span></summary>
+      <div class="case-body">
+        <p><strong>What was reported:</strong> Clarke pleaded guilty to perverting the course of justice after identifying a local man as the person who had raped her in the toilets of Bangor's Flagship Shopping Centre. She was sentenced to 12 months' imprisonment, suspended for two years.</p>
+        <p><strong>What happened to the man:</strong> The Public Prosecution Service concluded there was no evidence linking him to the alleged offence and the case against him was dropped. The court heard that graffiti appeared about him and that he and his family moved home.</p>
+        <p><strong>Prison exposure:</strong> The allegation was rape, but the reporting does not say the man was arrested or charged. The register therefore records the potential seriousness of the accusation without suggesting that he was detained or prosecuted.</p>
+        <div class="source-links">
+          <a href="https://www.irishnews.com/news/northernirelandnews/2022/04/30/news/woman-avoids-jail-for-wicked-false-rape-claim-against-innocent-man-2656352/" target="_blank" rel="noopener noreferrer">The Irish News · Court report</a>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section class="note">
+  <strong>Research standard:</strong> The entries above describe individual convictions and documented consequences. They are not evidence that false allegations are common, and they must never be used to dismiss a genuine report. The <a href="https://www.cps.gov.uk/prosecution-guidance/perverting-course-justice-and-wasting-police-time-cases-involving-allegedly" target="_blank" rel="noopener noreferrer">Crown Prosecution Service guidance</a> says a retraction alone is not sufficient proof that an original allegation was false; independent evidence is required. This register will be expanded only when the conviction and the reported effect on the accused man can be supported by reliable sources.
+</section>
+
+<footer><a href="dark-case-investigates.html">Dark Case Investigates</a> · <a href="index.html">Dark Case Audio</a> · <a href="membership.html">Membership</a><br>© Dark Case Audio / Dark Case Productions</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const client=window.supabase.createClient("https://inhiiamepxwjtfyqlqir.supabase.co","sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5");
+  const gate=document.getElementById("memberGate");
+  const content=document.getElementById("memberContent");
+
+  function renderAccess(session){
+    const isMember=Boolean(session&&session.user);
+    gate.hidden=isMember;
+    content.hidden=!isMember;
+  }
+
+  client.auth.getSession().then(function(result){
+    renderAccess(result&&result.data?result.data.session:null);
+  }).catch(function(){
+    gate.hidden=false;
+    content.hidden=true;
+  });
+
+  client.auth.onAuthStateChange(function(event,session){
+    renderAccess(session);
+  });
+})();
+</script>
+</body>
+</html>
