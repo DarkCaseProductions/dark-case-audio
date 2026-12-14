@@ -157,7 +157,8 @@ button:hover{filter:brightness(1.12)}
   var SUPABASE_URL="https://inhiiamepxwjtfyqlqir.supabase.co";
   var SUPABASE_KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
   var client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  var returnTarget=new URLSearchParams(window.location.search).get("return")==="dark-case-investigates.html"?"dark-case-investigates.html":"index.html";
+  var requestedReturn=new URLSearchParams(window.location.search).get("return");
+  var returnTarget=["dark-case-investigates.html","mahony-investigation.html"].includes(requestedReturn)?requestedReturn:"index.html";
 
   var authArea=document.getElementById("authArea");
   var accountArea=document.getElementById("accountArea");
@@ -383,7 +384,7 @@ button:hover{filter:brightness(1.12)}
   if(params.get("plus")==="cancelled"){var pm2=document.getElementById("plusStatus");if(pm2)pm2.textContent="Checkout cancelled. No subscription has been started."}
   client.auth.getSession().then(function(result){
     renderSession(result.data.session);
-    if(result.data.session&&returnTarget==="dark-case-investigates.html"){
+    if(result.data.session&&returnTarget!=="index.html"){
       window.location.href=returnTarget;
     }
   });
