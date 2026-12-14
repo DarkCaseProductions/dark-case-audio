@@ -157,6 +157,7 @@ button:hover{filter:brightness(1.12)}
   var SUPABASE_URL="https://inhiiamepxwjtfyqlqir.supabase.co";
   var SUPABASE_KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
   var client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  var returnTarget=new URLSearchParams(window.location.search).get("return")==="dark-case-investigates.html"?"dark-case-investigates.html":"index.html";
 
   var authArea=document.getElementById("authArea");
   var accountArea=document.getElementById("accountArea");
@@ -294,7 +295,7 @@ button:hover{filter:brightness(1.12)}
     }
 
     if(result.data.session){
-      window.location.href="index.html";
+      window.location.href=returnTarget;
     }else{
       showMessage(signupMessage,"Your account has been created. Please check your email to confirm your membership, then log in.");
     }
@@ -307,7 +308,7 @@ button:hover{filter:brightness(1.12)}
     var password=document.getElementById("loginPassword").value;
     var result=await client.auth.signInWithPassword({email:email,password:password});
     if(result.error){showMessage(loginMessage,result.error.message);return}
-    window.location.href="index.html";
+    window.location.href=returnTarget;
   });
 
   document.getElementById("plusSubscribeButton").addEventListener("click",async function(){
@@ -380,7 +381,12 @@ button:hover{filter:brightness(1.12)}
   if(params.get("plus")==="checkout"){var loginNote=document.getElementById("loginMessage");if(loginNote)loginNote.textContent="Log in to continue to your Dark Case Plus checkout.";}
   if(params.get("plus")==="success"){var pm=document.getElementById("plusStatus");if(pm)pm.textContent="Payment submitted. We're confirming your subscription now; refresh this page in a moment to see your credits.";}
   if(params.get("plus")==="cancelled"){var pm2=document.getElementById("plusStatus");if(pm2)pm2.textContent="Checkout cancelled. No subscription has been started."}
-  client.auth.getSession().then(function(result){renderSession(result.data.session)});
+  client.auth.getSession().then(function(result){
+    renderSession(result.data.session);
+    if(result.data.session&&returnTarget==="dark-case-investigates.html"){
+      window.location.href=returnTarget;
+    }
+  });
   client.auth.onAuthStateChange(function(event,session){renderSession(session)});
   window.setInterval(function(){client.auth.getSession().then(function(r){updateAccountUnreadBadge(r.data&&r.data.session&&r.data.session.user);});},60000);
 })();
