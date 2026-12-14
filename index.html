@@ -256,8 +256,21 @@ footer a{color:#c9cdd3}
 @media(max-width:650px){.soundtrack-home-banner{width:92%;margin:18px auto 25px;border-radius:11px}.soundtrack-home-cta{display:block;padding:13px 12px 15px}.soundtrack-home-cta span{font-size:.8rem}.soundtrack-home-cta .soundtrack-enter{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.soundtrack-home-banner,.soundtrack-home-banner img{transition:none}}
 
+
+/* Dark Case Investigates homepage banner — separate destination alongside The Mystery Room */
+.investigates-home-banner{display:block;position:relative;width:min(1180px,92%);margin:24px auto 30px;overflow:hidden;border:1px solid #5b5545;border-radius:15px;background:#101216;text-decoration:none;color:#f1eee8;box-shadow:0 15px 36px rgba(0,0,0,.38);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.investigates-home-banner img{display:block;width:100%;height:auto;max-width:100%;transition:transform .35s ease}
+.investigates-home-cta{display:flex;align-items:center;justify-content:center;gap:18px;padding:17px 20px 19px;text-align:center;border-top:1px solid rgba(176,158,119,.3);background:linear-gradient(90deg,rgba(176,158,119,.07),rgba(255,255,255,.025),rgba(176,158,119,.07))}
+.investigates-home-copy strong{display:block;color:#d5c29b;font-family:Georgia,serif;font-size:clamp(1.05rem,2.1vw,1.45rem);letter-spacing:1.2px;text-transform:uppercase}
+.investigates-home-copy>span{display:block;margin-top:3px;color:#c5c1b8;font-size:.88rem;letter-spacing:.15px}
+.investigates-home-enter{display:inline-block;padding:10px 17px;border-radius:999px;background:linear-gradient(180deg,#d5c49e,#ad9b72);color:#111!important;font-size:.77rem;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+.investigates-home-banner:hover,.investigates-home-banner:focus-visible{transform:translateY(-3px);border-color:#bca77e;box-shadow:0 20px 46px rgba(0,0,0,.48),0 0 0 2px rgba(176,158,119,.13);outline:none}
+.investigates-home-banner:hover img{transform:scale(1.012)}
+@media(max-width:650px){.investigates-home-banner{width:92%;margin:18px auto 25px;border-radius:11px}.investigates-home-cta{display:block;padding:13px 12px 15px}.investigates-home-copy>span{font-size:.8rem}.investigates-home-enter{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.investigates-home-banner,.investigates-home-banner img{transition:none}}
+
 </style>
-<meta name="description" content="Dark Case Audio brings together true crime, real crime cases, investigative case files, audiobooks, ebooks and paranormal investigations from the UK and around the world.">
+<meta name="description" content="Dark Case Audio brings together true crime, real crime cases, investigative case files, audiobooks, ebooks and paranormal investigations from the UK and around the world. Dark Case Investigates examines allegations, evidence and unanswered questions.">
 <link rel="canonical" href="https://darkcaseaudio.com/">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="Dark Case Audio | True Crime, Real Cases & Paranormal Stories">
@@ -347,7 +360,7 @@ Your browser does not support the audio player.
 </a>
 
 <nav id="site-nav"><div class="navinner">
-<a href="#paranormal-audiobooks">Audiobooks</a><a href="#free-case-files">Free Crime Case Files</a><button class="navMore" type="button" aria-expanded="false" aria-controls="mobile-nav-options">+ MORE</button><span id="mobile-nav-options" class="navExtra"><a href="#dark-on-demand">Dark On Demand</a><a href="#free-paranormal-case-files">Free Paranormal Case Files</a><a href="true-crime.html" title="True Crime & Real Cases">True Crime</a><a href="#free-audio">DCA.Live Radio</a><a href="crime-forum.html">Crime Forum</a><a href="paranormal-forum.html">Paranormal Forum</a><a href="the-soundtrack.html">The Soundtrack</a><a href="mystery-room.html">The Mystery Room</a><a href="broadcast-with-us.html">Broadcast with us</a><a href="messages.html">Private Messages <span id="unreadMessageBadge" hidden style="display:inline-block;background:#b91c2c;color:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:800;margin-left:4px;">0</span></a><a href="membership.html" title="Dark Case Membership — Sign In or Create Account">Member Sign In</a></span>
+<a href="#paranormal-audiobooks">Audiobooks</a><a href="#free-case-files">Free Crime Case Files</a><button class="navMore" type="button" aria-expanded="false" aria-controls="mobile-nav-options">+ MORE</button><span id="mobile-nav-options" class="navExtra"><a href="#dark-on-demand">Dark On Demand</a><a href="#free-paranormal-case-files">Free Paranormal Case Files</a><a href="true-crime.html" title="True Crime & Real Cases">True Crime</a><a href="#free-audio">DCA.Live Radio</a><a href="crime-forum.html">Crime Forum</a><a href="paranormal-forum.html">Paranormal Forum</a><a href="the-soundtrack.html">The Soundtrack</a><a href="mystery-room.html">The Mystery Room</a><a href="dark-case-investigates.html">Dark Case Investigates</a><a href="broadcast-with-us.html">Broadcast with us</a><a href="messages.html">Private Messages <span id="unreadMessageBadge" hidden style="display:inline-block;background:#b91c2c;color:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:800;margin-left:4px;">0</span></a><a href="membership.html" title="Dark Case Membership — Sign In or Create Account">Member Sign In</a></span>
 </div></nav>
 
 
@@ -373,6 +386,18 @@ Your browser does not support the audio player.
     <span class="mystery-home-enter">ENTER THE MYSTERY ROOM&nbsp; →</span>
   </span>
 </a>
+
+<a class="investigates-home-banner" href="dark-case-investigates.html" aria-label="Enter Dark Case Investigates">
+  <img src="Dark%20Case%20Investigates_%20Evidence%20in%20the%20Rain.png" alt="Dark Case Investigates — Evidence in the Rain">
+  <span class="investigates-home-cta">
+    <span class="investigates-home-copy">
+      <strong>Step inside Dark Case Investigates</strong>
+      <span>Examine the evidence. Challenge unanswered questions. Seek the truth.</span>
+    </span>
+    <span class="investigates-home-enter">EXPLORE INVESTIGATES&nbsp; →</span>
+  </span>
+</a>
+
 
 
 
