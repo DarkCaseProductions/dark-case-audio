@@ -14,8 +14,8 @@ body{margin:0;background:radial-gradient(circle at 50% -12%,#282b2b 0,#11151b 34
 .wrap{width:min(1160px,92%);margin:auto;padding:22px 0 58px}
 .back{display:inline-block;color:#d5d7dc;text-decoration:none;font-weight:700;margin-bottom:8px}
 .back:hover{color:var(--gold-light)}
-.banner{overflow:hidden;border:1px solid #4a4a43;border-radius:16px;background:#090c11;box-shadow:0 22px 58px #0009;margin:18px 0 30px}
-.banner img{display:block;width:100%;height:auto;max-width:100%}
+.banner{overflow:hidden;aspect-ratio:3/1;max-height:360px;border:1px solid #4a4a43;border-radius:16px;background:#090c11;box-shadow:0 22px 58px #0009;margin:18px 0 30px}
+.banner img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center}
 .intro{max-width:900px;margin:0 auto 30px;text-align:center}
 .eyebrow{color:var(--gold);font-size:.73rem;font-weight:800;letter-spacing:2.8px;text-transform:uppercase}
 .intro h1{font:clamp(2rem,4vw,3.2rem)/1.12 Georgia,serif;margin:10px 0 12px}
@@ -40,7 +40,7 @@ body{margin:0;background:radial-gradient(circle at 50% -12%,#282b2b 0,#11151b 34
 .contact-note{font-size:.82rem!important;color:#929ba7!important;margin:16px auto 0!important}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-align:center;color:#9099a4;font-size:.88rem}
 footer a{color:#d1c19c}
-@media(max-width:760px){.approach{grid-template-columns:1fr}.banner{border-radius:11px}.intro h1{font-size:2.2rem}.mission{padding:25px 21px}.contact{padding:25px 18px}.email{width:100%;max-width:440px}}
+@media(max-width:760px){.approach{grid-template-columns:1fr}.banner{aspect-ratio:2.2/1;max-height:190px;border-radius:11px}.intro h1{font-size:2.2rem}.mission{padding:25px 21px}.contact{padding:25px 18px}.email{width:100%;max-width:440px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.email{transition:none}}
 
 #memberGate[hidden]{display:none!important}
