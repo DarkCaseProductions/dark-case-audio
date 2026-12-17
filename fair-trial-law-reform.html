@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fair Trials & Defence Accountability | Dark Case Investigates</title>
+<meta name="description" content="A UK law-reform project examining fair-trial protections, evidence safeguards and accountability for criminal defence representation across England and Wales, Scotland and Northern Ireland.">
+<link rel="canonical" href="https://darkcaseaudio.com/fair-trial-law-reform.html">
+<style>
+:root{--bg:#080b10;--panel:#121720;--panel2:#171d26;--text:#f1f2f4;--muted:#b7bec8;--line:#343c47;--gold:#c6ad7b;--gold-light:#e0cfaa;--olive:#8c8665}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% -12%,#282b2b 0,#11151b 34%,#07090d 78%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.68}
+a{color:#e1d1ad}
+a:hover{color:#fff}
+.wrap{width:min(1120px,92%);margin:auto;padding:22px 0 62px}
+.back{display:inline-block;color:#d5d7dc;text-decoration:none;font-weight:700;margin-bottom:13px}
+.back:hover{color:var(--gold-light)}
+.hero{padding:clamp(25px,4.5vw,48px);border:1px solid #5b5545;border-radius:16px;background:linear-gradient(125deg,rgba(198,173,123,.12),#121720 46%,#0c1016);box-shadow:0 22px 58px #0009}
+.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+h1{font:clamp(2.1rem,5vw,3.45rem)/1.08 Georgia,serif;margin:11px 0 15px;color:#f0ece4;letter-spacing:-.5px}
+.hero p{max-width:900px;color:#c7cdd5;margin:0;font-size:1.03rem}
+.updated{display:inline-block;margin-top:19px;padding-top:10px;border-top:1px solid #554d3d;color:#d8c8a4;font-size:.74rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.position{margin:21px 0 26px;padding:19px 22px;border:1px solid #6b624e;border-left:3px solid var(--gold);border-radius:10px;background:linear-gradient(110deg,rgba(198,173,123,.11),rgba(18,23,32,.9));color:#d6d9de}
+.position strong{color:var(--gold-light)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0 32px}
+.jump a{display:inline-block;padding:8px 11px;border:1px solid #625942;border-radius:7px;background:#111720;color:#e2d2b1;text-decoration:none;font-size:.77rem;font-weight:800}
+.jump a:hover{border-color:var(--gold-light);background:#1a2029}
+.section{margin:40px 0;scroll-margin-top:18px}
+.section-head{border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:17px}
+.section-head h2{font:clamp(1.55rem,3vw,2.1rem)/1.2 Georgia,serif;color:#eee7d7;margin:0}
+.section-head p{color:var(--muted);margin:5px 0 0;font-size:.92rem}
+h3{font:1.2rem Georgia,serif;color:#e7d9b9;margin:24px 0 8px}
+p{margin:0 0 12px;color:#c5cbd3}
+ul,ol{color:#c5cbd3;padding-left:22px;margin:8px 0 16px}
+li{margin:5px 0}
+strong{color:#ece2cc}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0}
+.card{padding:17px 18px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.card h3{margin:0 0 7px;font-size:1.13rem}
+.card p{margin:0;color:var(--muted);font-size:.91rem}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;min-width:620px;background:#111720;border:1px solid var(--line);font-size:.88rem}
+th{background:#252b34;color:#e9dec5;text-align:left;font-weight:800}
+th,td{padding:11px 12px;border:1px solid #343c47;vertical-align:top}
+td{color:#c6cbd2}
+.note{margin:20px 0;padding:16px 19px;border:1px solid #625942;border-left:3px solid var(--gold);border-radius:9px;background:rgba(198,173,123,.07);color:#d0d4da}
+.note strong{color:var(--gold-light)}
+details.topic{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#171d26,#10151c);overflow:hidden}
+details.topic[open]{border-color:#766b51}
+details.topic summary{cursor:pointer;list-style:none;padding:15px 17px;color:#e8dfca;font:1.13rem Georgia,serif}
+details.topic summary::-webkit-details-marker{display:none}
+details.topic summary:after{content:"+";float:right;color:var(--gold);font:1.25rem Arial,sans-serif}
+details.topic[open] summary:after{content:"−"}
+.topic-body{padding:0 18px 18px}
+.topic-body p:last-child{margin-bottom:0}
+.clause{margin:13px 0;padding:16px 18px;border:1px solid #4e4b43;border-radius:9px;background:#0c1118;color:#d0d4da}
+.clause .label{display:block;color:var(--gold);font-size:.7rem;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:7px}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.source{padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:#111720}
+.source a{font-weight:800;text-decoration:none}
+.source p{font-size:.8rem;color:#9da7b3;margin:5px 0 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-align:center;color:#9099a4;font-size:.88rem}
+footer a{color:#d1c19c}
+#memberGate[hidden],#memberContent[hidden]{display:none!important}
+.member-gate{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 50% 10%,rgba(198,173,123,.14),transparent 48%),#080b10}
+.member-gate-card{width:min(620px,100%);padding:clamp(25px,5vw,44px);text-align:center;background:linear-gradient(145deg,#181e27,#0d1118);border:1px solid #5b5545;border-radius:16px;box-shadow:0 24px 65px #0009}
+.member-gate .eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.member-gate h1{font:clamp(2rem,5vw,3rem)/1.1 Georgia,serif;margin:12px 0}
+.member-gate p{color:#c4c9d1;margin:0 auto 15px;max-width:490px}
+.member-gate .member-benefit{color:#e0cfaa;font-weight:700}
+.member-gate .gate-link{display:inline-flex;align-items:center;justify-content:center;min-height:47px;margin-top:12px;padding:12px 20px;border:1px solid #b6a174;border-radius:7px;background:linear-gradient(135deg,#d4c094,#a99467);color:#111;text-decoration:none;font-weight:900}
+.member-gate .gate-back{display:block;margin-top:17px;color:#c1c6cf;text-decoration:none;font-weight:700}
+@media(max-width:760px){.cards,.source-list{grid-template-columns:1fr}.jump a{flex:1 1 43%;text-align:center}.hero{padding:25px 20px}.section{margin:33px 0}.topic-body{padding:0 15px 16px}.member-gate-card{padding:25px 19px}.member-gate .gate-link{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="memberGate" class="member-gate" aria-labelledby="memberGateTitle">
+  <div class="member-gate-card">
+    <div class="eyebrow">Dark Case Audio membership</div>
+    <h1 id="memberGateTitle">Fair Trials &amp; Defence Accountability</h1>
+    <p>This research project is available to Dark Case Audio members. Sign in with your existing free membership or create a free account to continue.</p>
+    <p class="member-benefit">Free membership is all you need. No Dark Case Plus subscription is required.</p>
+    <a class="gate-link" href="membership.html?return=fair-trial-law-reform.html">Sign in or create a free membership</a>
+    <a class="gate-back" href="dark-case-investigates.html">← Back to Dark Case Investigates</a>
+  </div>
+</section>
+
+<main class="wrap" id="memberContent" hidden>
+<a class="back" href="dark-case-investigates.html">← Back to Dark Case Investigates</a>
+
+<header class="hero">
+  <div class="eyebrow">Dark Case Investigates · UK law reform project</div>
+  <h1>Fair Trials &amp; Defence Accountability</h1>
+  <p>A detailed examination of the safeguards people accused of rape need to defend themselves fairly, the responsibilities of investigators and prosecutors, and the standards expected of the solicitors and barristers entrusted with a criminal defence.</p>
+  <div class="updated">Research position checked 17 December 2026 · England and Wales · Scotland · Northern Ireland</div>
+</header>
+
+<div class="position">
+  <strong>Our central principle:</strong> a person accused of rape must have a practical and effective opportunity to challenge the evidence, pursue reasonable lines of enquiry and present a properly prepared defence. A complainant must remain protected from irrelevant intrusion, stereotypes and intimidation. A fair system must do both. This project does not assume that rape allegations are generally false, and it does not treat an acquittal, withdrawal or discontinued prosecution as proof that an allegation was fabricated.
+</div>
+
+<nav class="jump" aria-label="Page sections">
+  <a href="#purpose">Purpose and principles</a>
+  <a href="#existing-law">What the law already says</a>
+  <a href="#investigation">Investigation and evidence</a>
+  <a href="#fabrication">Fabrication evidence</a>
+  <a href="#lawyers">Lawyer accountability</a>
+  <a href="#proposals">Proposed new laws</a>
+  <a href="#jurisdictions">Three jurisdictions</a>
+  <a href="#statistics">Evidence and statistics</a>
+  <a href="#safeguards">Safeguards</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section class="section" id="purpose">
+  <div class="section-head">
+    <h2>1. Why this project exists</h2>
+    <p>Fair process must be real in practice, not just written into legislation.</p>
+  </div>
+  <p>Rape is a serious allegation with potentially life-changing consequences. A person accused may face arrest, restrictive bail conditions, public identification, damage to family and employment, a lengthy investigation and, if convicted, imprisonment. A person who reports rape may face trauma, exposure of private information, hostile questioning and the burden of giving evidence. The justice system must protect the rights and dignity of both.</p>
+  <p>The issue examined here is whether the accused person can actually use the rights that already exist: can they identify a reasonable defence enquiry, preserve relevant material before it disappears, obtain disclosure, challenge evidence and receive competent legal representation? Where the answer is no, what should the law require?</p>
+  <div class="cards">
+    <article class="card"><h3>Evidence, not assumption</h3><p>An allegation is not proof of guilt. Equally, an acquittal or a case that cannot be prosecuted does not prove that the complainant knowingly lied.</p></article>
+    <article class="card"><h3>Effective defence</h3><p>A right is of limited value if a defendant cannot get material evidence examined or cannot obtain legal representation capable of using it.</p></article>
+    <article class="card"><h3>Privacy and proportionality</h3><p>Relevant records can matter, but nobody should face unrestricted searches of their phone, medical records, counselling notes or private life.</p></article>
+    <article class="card"><h3>Accountability on both sides</h3><p>Investigators, prosecutors and defence lawyers should be answerable for serious failures. The remedy must be proportionate to the proven failure.</p></article>
+  </div>
+  <div class="note"><strong>Scope:</strong> this page concerns criminal process and fair-trial safeguards in England and Wales, Scotland and Northern Ireland. It is a public-policy research project, not legal advice or a substitute for advice about an individual case.</div>
+</section>
+
+<section class="section" id="existing-law">
+  <div class="section-head">
+    <h2>2. What the law already says</h2>
+    <p>Some of the duties being proposed already exist. The reform question is how to make them visible, enforceable and effective.</p>
+  </div>
+  <h3>The right to a fair trial</h3>
+  <p>Article 6 of the European Convention on Human Rights, given effect in domestic law through the Human Rights Act 1998, protects the right to a fair hearing. It includes the presumption of innocence, adequate time and facilities to prepare a defence, legal assistance where the interests of justice require it, the ability to examine prosecution witnesses and the ability to obtain witnesses in support of the defence.</p>
+  <p>These protections do not give either side an unrestricted right to private records or irrelevant questioning. They require the court to secure a fair process while respecting privacy, dignity and open justice.</p>
+
+  <h3>Reasonable lines of enquiry and disclosure</h3>
+  <p>In England and Wales, section 23 of the Criminal Procedure and Investigations Act 1996 provides for a Code of Practice designed to secure that all reasonable lines of enquiry are pursued, relevant information is recorded and retained, and relevant material is revealed through the prosecution disclosure process. The duty is not limited to material that supports the prosecution.</p>
+  <p>The CPS Disclosure Manual says reasonable lines of enquiry may point towards or away from a suspect and may extend to third-party material. The enquiry must be reasonable, necessary and proportionate, and investigators should be able to explain why it is needed. The CPS also recognises that third parties do not have a general duty under the CPIA to reveal or retain material.</p>
+  <p>Scotland has its own disclosure provision. Section 121 of the Criminal Justice and Licensing (Scotland) Act 2010 requires the prosecutor to review information known to them that may be relevant for or against the accused, and disclose information that materially weakens the prosecution or materially strengthens the accused's case, as well as prosecution evidence.</p>
+
+  <h3>Restrictions on sexual-history evidence</h3>
+  <p>England and Wales, Scotland and Northern Ireland each restrict evidence and questioning about a complainant's previous sexual behaviour. The relevant provisions include section 41 of the Youth Justice and Criminal Evidence Act 1999 in England and Wales, sections 274–275 of the Criminal Procedure (Scotland) Act 1995 in Scotland, and Article 28 of the Criminal Evidence (Northern Ireland) Order 1999 in Northern Ireland.</p>
+  <p>Those rules are designed to prevent irrelevant sexual history being used to imply consent or undermine credibility. This project does not propose unrestricted questioning about sexual history. It asks that evidence with a proper evidential foundation and genuine relevance to an issue in the case can be considered under clear judicial tests.</p>
+
+  <h3>False allegations and existing offences</h3>
+  <p>In England and Wales, prosecutors may consider existing offences such as perverting the course of justice or wasting police time where there is evidence of deliberate wrongdoing. These offences are not interchangeable, and the precise elements of the offence must be proved. A complaint being withdrawn, an investigation ending without charge or a defendant being acquitted does not, on its own, establish a knowingly false allegation.</p>
+  <p>This project does not recommend creating a new offence of making a false rape allegation at this stage. The priority is consistent evidence-led handling of suspected deliberate fabrication, better data and clear protection for honest mistakes, genuine retractions and allegations that cannot be proved.</p>
+
+  <h3>Current and proposed changes to sexual-offence evidence rules</h3>
+  <p>The Law Commission published its final report on evidence in sexual offences prosecutions on 22 July 2025. It considered both complainant protection and the defendant's right to a fair trial. It recommended that previous allegations of sexual offending should be regulated under the sexual-behaviour evidence framework where applicable, or the bad-character framework where they do not fall within that definition. It also said that non-reporting, no further action, non-prosecution or acquittal should not, by themselves, amount to a proper evidential basis for saying a previous allegation was false.</p>
+  <p>The Courts and Tribunals Bill 2026–27 includes proposed reforms to evidence and procedure in sexual-offence cases. Its parliamentary status must be checked before anyone treats a proposal as law. A Bill is not an Act, and even an Act may require commencement before a provision takes effect.</p>
+</section>
+
+<section class="section" id="investigation">
+  <div class="section-head">
+    <h2>3. Where investigations and evidence handling could improve</h2>
+    <p>The aim is to make existing rights usable before evidence is lost or a trial becomes unfair.</p>
+  </div>
+
+  <details class="topic" open>
+    <summary>Recommendation 1 — A formal Defence Enquiry Notice</summary>
+    <div class="topic-body">
+      <p>A suspect or accused person, normally through their solicitor, should be able to submit a formal notice identifying a specific and reasonably founded line of enquiry that may help establish the defence. The notice would identify the witness or material sought, the issue it may bear on, the factual basis for believing it exists, why it is time-sensitive and why the request is proportionate.</p>
+      <p>The investigator or prosecutor should record the request and respond within a defined period—proposed as 14 days where practicable—or explain why more time is reasonably required. If the enquiry is refused, the response should give written reasons. After charge, a case-management judge should be able to review a material dispute and order a targeted enquiry or other proportionate remedy.</p>
+      <p>This would not give the defence control of the police investigation or permit fishing expeditions. It would create a clear record and an effective route to challenge a refusal that could materially affect the defence.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 2 — A Defence Evidence Preservation Order</summary>
+    <div class="topic-body">
+      <p>Digital messages, CCTV, location data, social-media records and other documents can be lost, deleted or overwritten. A court should be able to order the temporary preservation of specifically identified material where there are reasonable grounds to believe it is materially relevant, at real risk of loss and where preservation is necessary and proportionate.</p>
+      <p><strong>Preservation must be separate from access.</strong> The order should not itself authorise the police, prosecution or defence to inspect, search, copy, download or disclose the material. Access would require a separate lawful basis or further judicial order, with protections for privacy, privilege, data protection and irrelevant information.</p>
+      <p>The order should specify the custodian, material, preservation period and permitted steps. It should be available for material held by either party or a third party, with equivalent safeguards for everyone affected.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 3 — A disclosure audit trail and proportionate remedies</summary>
+    <div class="topic-body">
+      <p>Investigators and prosecutors should maintain an auditable record of material defence enquiries, third-party requests, preservation attempts, material inspected but not retained, disclosure decisions and reasons for not pursuing a material enquiry.</p>
+      <p>Where a serious dispute arises, the judge should be able to inspect the record and require a targeted audit or further explanation. Remedies should be graduated: further enquiry, additional disclosure, an adjournment, recall of a witness where fair, exclusion of affected evidence where justified, or a stay only where no fair trial can otherwise be secured.</p>
+      <p>A procedural failure should not automatically dismiss a case. The court should assess materiality, prejudice and whether fairness can still be restored.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 4 — Properly evidenced fabrication or retaliatory planning</summary>
+    <div class="topic-body">
+      <p>A defendant should be able to apply to present evidence of a specific, knowingly fabricated material allegation, a deliberate threat or plan to make a false allegation, or coordinated conduct intended to cause an innocent person to be investigated or prosecuted—provided there is a proper evidential foundation and the material is genuinely relevant.</p>
+      <p>Examples might include contemporaneous messages explicitly threatening to make a false report, a recorded plan to frame someone, or independent evidence contradicting a key assertion in a way that supports a deliberate-fabrication theory. General hostility, a relationship breakdown or a financial dispute is not enough on its own.</p>
+      <p>The judge should give reasons for refusing an application. If the evidence is admitted, the jury should be told that admission does not amount to a finding that the complainant fabricated the allegation. An acquittal, withdrawal, delayed report, no further action decision or discontinued prosecution must never be treated on its own as proof of falsity.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 5 — Specialist defence representation and evidence funding</summary>
+    <div class="topic-body">
+      <p>Review whether legal aid and defence funding allow a person charged with rape or another serious offence to obtain competent representation and the specialist help reasonably necessary to test the prosecution evidence. This may include independent digital, medical, forensic or other expert assistance where a defined issue justifies it.</p>
+      <p>Funding decisions should consider the seriousness of the charge, the volume and complexity of evidence, the defendant's finances after essential living costs and whether the expertise is reasonably necessary. A fast independent review should be available where funding for material defence work is refused.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 6 — Reviews of prolonged investigations</summary>
+    <div class="topic-body">
+      <p>Where an identified suspect remains under investigation without charge, a regular review should examine progress, preservation of evidence, outstanding lines of enquiry and reasons for delay. A review every 90 days is proposed as a management standard, not a deadline that automatically closes an investigation.</p>
+      <p>Investigations continuing beyond six months should receive senior review. The suspect should receive a proportionate status update and explanation of material delay, subject to lawful limits where disclosure could prejudice enquiries or put someone at risk. No new limitation period for rape is proposed; delayed reporting must remain possible.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 7 — Annual data and independent evaluation</summary>
+    <div class="topic-body">
+      <p>Each jurisdiction should publish consistent annual statistics separating reports, charges, prosecutions, discontinuances, convictions, acquittals, investigations into suspected fabrication and formally established deliberate fabrication. It should also report the use and outcomes of defence enquiry notices, preservation orders, disclosure disputes and court remedies.</p>
+      <p>Acquittals, withdrawals, retractions, no further action decisions and discontinued cases must not be counted as false allegations. Definitions should be published and independently evaluated after three years.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary>Recommendation 8 — Limited pre-charge reporting protections</summary>
+    <div class="topic-body">
+      <p>Public identification before charge can cause serious reputational and personal harm. A limited, time-bound and judicially reviewable presumption against naming a person before charge in a sexual-offence investigation should be considered.</p>
+      <p>Any restriction must include public-interest exceptions, including public safety, locating a person, finding witnesses or obtaining evidence. Media organisations should be able to apply to vary or discharge an order. This is not a proposal for permanent anonymity for everyone accused, and it must preserve open justice and freedom of expression.</p>
+    </div>
+  </details>
+</section>
+
+<section class="section" id="fabrication">
+  <div class="section-head">
+    <h2>4. Deliberate fabrication: a precise legal test</h2>
+    <p>Distinguish an unproven allegation from a knowingly false one.</p>
+  </div>
+  <p>There is no reliable UK-wide statistic establishing how many rape allegations are deliberately fabricated. A lack of data must not be used to claim that fabrication is either common or rare. The criminal justice system should record proven outcomes carefully and avoid treating an acquittal as proof that a complainant lied.</p>
+  <p>Where there is credible independent evidence of deliberate fabrication, it should be capable of being investigated and, where the legal elements are met, prosecuted under the existing offences. The focus should be on proof of knowledge and intent, not on inconsistencies, delayed reporting, retraction or inability to prove the original allegation.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>What happened</th><th>What it establishes</th></tr></thead>
+      <tbody>
+        <tr><td>Allegation not pursued or no further action</td><td>Does not, by itself, establish fabrication.</td></tr>
+        <tr><td>Prosecution discontinued or defendant acquitted</td><td>Does not, by itself, establish that the complainant knowingly lied.</td></tr>
+        <tr><td>Account changes or contains inconsistencies</td><td>May require careful assessment; does not automatically prove deliberate fabrication.</td></tr>
+        <tr><td>Independent evidence of a specific plan to make a false allegation</td><td>May provide a proper evidential basis for further investigation and a judicial admissibility decision.</td></tr>
+        <tr><td>Criminal conviction for a relevant offence</td><td>Must be described by the precise offence and findings of the court; do not overstate what was proved.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="lawyers">
+  <div class="section-head">
+    <h2>5. Lawyer accountability: competent representation must be more than a promise</h2>
+    <p>A defendant should not have to become a legal expert to discover whether their own defence was properly prepared.</p>
+  </div>
+  <p>A solicitor or barrister is not responsible for guaranteeing an acquittal. A properly prepared case can still be lost. The question is whether the lawyer exercised competent professional judgement, prepared the case with reasonable diligence, followed instructions within the law, investigated properly arguable defence issues and explained important decisions.</p>
+
+  <h3>What already exists</h3>
+  <p>In England and Wales, the SRA Code of Conduct requires solicitors to provide competent services in a timely manner, maintain professional knowledge and skills, and supervise work effectively. The SRA can take regulatory action where serious or persistent failures are established. Barristers are regulated by the Bar Standards Board: its Core Duty 7 requires a competent standard of work and service, and Core Duty 2 requires them to act in each client's best interests.</p>
+  <p>Service complaints and professional misconduct are not the same route. The Legal Ombudsman handles eligible complaints about service and can provide remedies such as apologies, fee reductions or compensation. The SRA and BSB address regulatory and conduct matters. A civil negligence claim and an appeal against conviction are separate processes, with different tests and remedies.</p>
+
+  <h3>What the complaints data says—and does not say</h3>
+  <p>The Legal Ombudsman's 2024/25 annual data lists 275 criminal-law complaints accepted and 330 resolved, with a 47% poor-service finding rate for that area. It says common issues included barristers' advice on evidence, witnesses and pleas, and describes a case where a barrister ignored potentially outcome-changing evidence supplied by a client. It also reports that failure-to-advise complaints were upheld in 11 of 189 resolved complaints in that category.</p>
+  <p>These are complaints statistics, not a rate of incompetent criminal lawyers. They are not specific to rape cases, do not establish that every complaint was justified and do not show how many cases were affected by poor representation. They do show that the quality of criminal defence service is a real subject of recorded complaints and deserves transparent monitoring.</p>
+
+  <h3>What the CCRC says about inadequate defence</h3>
+  <p>The Criminal Cases Review Commission says inadequate defence and legal incompetence are common complaints from applicants, but legal incompetence has been the main reason for a reference in relatively few cases. Poor preparation or failure to call a witness is not automatically enough to make a conviction unsafe. The applicant must show how the failure led to identifiable errors or irregularities that affected the fairness or safety of the trial. The CCRC also records cases where a critical defence witness was not called and the conviction was later quashed.</p>
+
+  <h3>Recommendation 9 — A Criminal Defence Representation and Accountability Act</h3>
+  <p>This project proposes a coordinated statutory framework for serious criminal cases, including rape cases. It should apply to privately funded and publicly funded defence work, with equivalent safeguards adapted for each jurisdiction. The point is not to punish lawyers because their clients lose. It is to make serious failures of preparation visible, reviewable and remediable.</p>
+
+  <div class="cards">
+    <article class="card"><h3>1. Defence preparation plan</h3><p>A written plan setting out the prosecution case, disputed issues, the defendant's account, potential witnesses, evidence to obtain or challenge, disclosure issues, expert needs and proposed legal applications.</p></article>
+    <article class="card"><h3>2. Recorded preparation work</h3><p>A proportionate record of material defence enquiries, witness contact attempts, disclosure review, expert decisions, client conferences and reasons for not pursuing a material line.</p></article>
+    <article class="card"><h3>3. Client review meetings</h3><p>Mandatory, meaningful preparation meetings before trial so the client can understand the case, raise missing evidence and receive explanations of important decisions.</p></article>
+    <article class="card"><h3>4. Trial-readiness certification</h3><p>The lead solicitor and advocate should confirm that the case has been properly reviewed, disclosure considered, instructions taken and outstanding issues identified. A certificate must not conceal inadequate preparation.</p></article>
+    <article class="card"><h3>5. Independent quality inspections</h3><p>An independent inspectorate should audit a risk-based sample of serious criminal defence files, examine credible complaints and identify patterns across firms and practitioners, with strict legal-privilege protections.</p></article>
+    <article class="card"><h3>6. A funded second opinion</h3><p>Where objectively reasonable concerns identify a material failure, a defendant should be able to obtain an independent review during the case, with public funding where the threshold is met and the person cannot reasonably pay.</p></article>
+    <article class="card"><h3>7. Financial consequences for work not done</h3><p>Publicly funded payments should be recoverable where work was falsely claimed or not performed. Fee reductions, compensation or regulatory sanctions may be appropriate where failures are established. Payment must not depend on winning.</p></article>
+    <article class="card"><h3>8. Stronger action for repeated failures</h3><p>Regulators should consider substantiated patterns across cases, not treat each complaint in isolation. Outcomes could include remediation, supervision, conditions, restrictions or disciplinary action where justified.</p></article>
+  </div>
+
+  <h3>Proposed statutory wording — model clauses</h3>
+  <div class="clause"><span class="label">Model clause A · duty of preparation</span>“A legal representative acting for a person accused of a serious criminal offence must take reasonable and proportionate steps to prepare the defence competently and in a timely manner, including considering properly arguable lines of enquiry, material evidence identified by the client and relevant disclosure.”</div>
+  <div class="clause"><span class="label">Model clause B · recorded decisions</span>“Where a material defence enquiry, witness, item of evidence or proposed legal application is not pursued, the legal representative must record the decision and the professional reasons for it. The record must be sufficient to permit a proportionate independent review where a credible concern is raised.”</div>
+  <div class="clause"><span class="label">Model clause C · preparation information for the client</span>“Before trial, the legal representative must provide the client with an understandable summary of the material preparation completed, significant outstanding matters and material decisions affecting the conduct of the defence, subject to legal professional privilege, duties to the court and legitimate tactical confidentiality.”</div>
+  <div class="clause"><span class="label">Model clause D · trial readiness</span>“A legal representative must not certify that a serious criminal case is ready for trial unless they have taken reasonable steps to review the prosecution evidence and disclosure, obtain and consider the client's instructions, identify material defence enquiries and assess whether further preparation is reasonably required. Any material limitation must be disclosed to the court.”</div>
+  <div class="clause"><span class="label">Model clause E · independent review</span>“Where a defendant raises a specific and objectively reasonable concern that a material preparation obligation has not been met, an independent review mechanism must be available. The reviewer may recommend corrective action, further enquiry, a change of representation where necessary or referral to the relevant regulator.”</div>
+  <div class="clause"><span class="label">Model clause F · sanctions and protection for professional judgement</span>“A legal representative must not be sanctioned merely because a client is convicted or a defence submission is unsuccessful. Any sanction must be based on an established breach of professional duty, assessed in context and with regard to materiality, culpability, prejudice and any pattern of conduct. Nothing in this provision requires a legal representative to advance an unarguable case or mislead the court.”</div>
+
+  <h3>Workload and late instruction</h3>
+  <p>Professional rules already recognise that lawyers must manage workloads so they can provide competent service. The proposed system should require a lawyer to disclose when workload, late instruction or lack of specialist capacity means proper preparation cannot be achieved. Courts should have power to adjourn or permit replacement representation where necessary to protect trial fairness.</p>
+  <p>There should be no fixed number of hours that automatically proves competence. The time and work required depend on the charge, evidence, number of witnesses, digital material, expert issues and complexity of the defence. The standard should be adequate preparation measured against the case, not a box-ticking exercise.</p>
+</section>
+
+<section class="section" id="proposals">
+  <div class="section-head">
+    <h2>6. The proposed UK reform programme</h2>
+    <p>Equivalent safeguards should be created through separate legislative routes for the three criminal-law jurisdictions.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Proposed reform</th><th>What it would change</th></tr></thead>
+      <tbody>
+        <tr><td>Defence Enquiry Notice</td><td>Specific defence enquiries receive a recorded response, reasoned refusals and a route to judicial review.</td></tr>
+        <tr><td>Defence Evidence Preservation Order</td><td>Identified evidence at real risk of loss can be preserved by court order without automatic access.</td></tr>
+        <tr><td>Disclosure audit and remedies</td><td>Material decisions are logged and courts can order proportionate remedies where failures prejudice the defence.</td></tr>
+        <tr><td>Fabrication evidence rule</td><td>Properly evidenced, material fabrication or retaliatory planning can be considered by a judge; acquittal or withdrawal alone is not enough.</td></tr>
+        <tr><td>Defence representation guarantee</td><td>Review legal aid and specialist expert funding so complex serious cases can be defended effectively.</td></tr>
+        <tr><td>Investigation review standard</td><td>Regular reviews and explanations for prolonged investigations, without creating a limitation period for delayed rape reports.</td></tr>
+        <tr><td>Annual data and evaluation</td><td>Separate, comparable figures for case progression, defence enquiries, proven fabrication and professional complaints.</td></tr>
+        <tr><td>Pre-charge reporting protections</td><td>Time-limited, judicially reviewable protection from identification before charge, balanced with public interest and media challenge.</td></tr>
+        <tr><td>Criminal Defence Representation and Accountability Act</td><td>Preparation plans, recorded work, client conferences, readiness certificates, independent inspections, second opinions and proportionate sanctions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="jurisdictions">
+  <div class="section-head">
+    <h2>7. How reform would work in each jurisdiction</h2>
+    <p>The UK does not have one unified criminal procedure system.</p>
+  </div>
+
+  <h3>England and Wales</h3>
+  <ul>
+    <li>Build the Defence Enquiry Notice and audit requirements onto the CPIA 1996 Code of Practice and relevant Criminal Procedure Rules.</li>
+    <li>Create a statutory preservation order with separate access authorisation and privacy safeguards.</li>
+    <li>Review the interaction between section 41 of the Youth Justice and Criminal Evidence Act 1999, the bad-character framework and the Courts and Tribunals Bill.</li>
+    <li>Require the SRA and BSB to develop serious-criminal-case preparation standards, inspection protocols and a clear route for material failures.</li>
+    <li>Review criminal legal aid and independent expert funding for complex cases; coordinate complaint, appeal and CCRC routes without confusing their different functions.</li>
+  </ul>
+
+  <h3>Scotland</h3>
+  <ul>
+    <li>Adapt the Defence Enquiry Notice and disclosure audit to Scotland's procedure and section 121 of the Criminal Justice and Licensing (Scotland) Act 2010.</li>
+    <li>Create a Scottish Evidence Preservation Order within Scottish criminal procedure legislation, with a separate access process.</li>
+    <li>Review sections 274–275 of the Criminal Procedure (Scotland) Act 1995 so relevant, properly evidenced material can be considered without reviving irrelevant sexual-history questioning.</li>
+    <li>Work through the Scottish Legal Complaints Commission and relevant professional regulators, with appeal and review cases remaining within the Scottish Criminal Cases Review Commission's remit.</li>
+    <li>Review Scottish legal aid and specialist evidence funding, and report on the operation of relevant provisions of the Victims, Witnesses, and Justice Reform (Scotland) Act 2025 by their actual commencement dates.</li>
+  </ul>
+
+  <h3>Northern Ireland</h3>
+  <ul>
+    <li>Adapt the notice and audit duties to the PSNI, PPS and Northern Ireland court framework.</li>
+    <li>Create a Northern Ireland preservation order and separate judicial access process.</li>
+    <li>Review Article 28 of the Criminal Evidence (Northern Ireland) Order 1999 in relation to properly evidenced fabrication material and irrelevant sexual-history evidence.</li>
+    <li>Use the existing statutory complaints structures for solicitors and barristers as the starting point for stronger serious-criminal-case oversight.</li>
+    <li>Review publicly funded defence preparation and independent expert support, and establish transparent annual reporting.</li>
+  </ul>
+
+  <div class="note"><strong>Devolution matters:</strong> Wales is within the England and Wales criminal-law jurisdiction. Scotland and Northern Ireland have separate criminal justice systems and legislatures. The detailed rules and institutions therefore need to be adapted locally; identical wording should not simply be assumed to fit all three.</div>
+</section>
+
+<section class="section" id="statistics">
+  <div class="section-head">
+    <h2>8. Evidence, statistics and independent scrutiny</h2>
+    <p>Policy must be tested against reliable data, not assumptions or isolated examples.</p>
+  </div>
+  <h3>What should be published annually</h3>
+  <ul>
+    <li>Rape reports and referrals, with clear time periods and counting rules.</li>
+    <li>Cases resulting in no further action, charge, prosecution, discontinuance, trial, conviction and acquittal, reported separately.</li>
+    <li>Suspected deliberate-fabrication investigations and formal outcomes, with precise offence categories.</li>
+    <li>Defence Enquiry Notices: number submitted, response times, reasons for refusal, court applications and remedies.</li>
+    <li>Evidence preservation requests: number granted or refused, material preserved and separate access decisions.</li>
+    <li>Serious-criminal-case complaints about preparation, disclosure, witnesses, advice and representation, with outcomes and jurisdiction.</li>
+    <li>Regulatory action, remedial orders, fee reductions and confirmed public-funding recovery, reported without identifying clients.</li>
+  </ul>
+  <div class="note"><strong>What the numbers must never imply:</strong> an acquittal, withdrawal, no further action decision, inconsistent account or discontinued case does not prove fabrication. A complaint is not proof that a lawyer was incompetent. A conviction does not, without analysis of the judgment, establish every detail reported in the media.</div>
+
+  <h3>Independent evaluation</h3>
+  <p>After three years, an independent inspectorate or research body should assess whether the reforms improve defence access to relevant evidence and representation quality. It should also measure cost, delay, privacy intrusions, unnecessary or speculative requests, impact on complainants' participation and whether the safeguards are working consistently across regions.</p>
+</section>
+
+<section class="section" id="safeguards">
+  <div class="section-head">
+    <h2>9. Safeguards and limits</h2>
+    <p>Fairness requires controls on the proposed powers as well as duties.</p>
+  </div>
+  <ul>
+    <li>No automatic seizure or complete forensic download of a complainant's phone. A request must identify a relevant issue, factual basis and proportionate scope.</li>
+    <li>No automatic access to medical, counselling, ISVA or other confidential records. Existing statutory protections must remain in place.</li>
+    <li>No inference of fabrication from an acquittal, no further action, failure to report promptly, withdrawal or inconsistency alone.</li>
+    <li>No presumption of guilt because a defendant exercises the right to silence or does not give evidence, subject to existing law.</li>
+    <li>No automatic dismissal of a prosecution because a procedural error occurred. The court should assess materiality, prejudice and whether a fair trial can still be secured.</li>
+    <li>No sanction for a defence lawyer merely because the client loses. A finding must be based on an established failure to meet professional duties, assessed in context.</li>
+    <li>No rule forcing a lawyer to advance an unarguable case, mislead the court or breach legal professional privilege.</li>
+    <li>No unrestricted access to defence strategy or confidential case notes. Independent review must use a controlled process respecting privilege and the client's interests.</li>
+    <li>No automatic permanent anonymity for every person accused. Any pre-charge restriction must be judicially reviewable and capable of public-interest challenge.</li>
+    <li>No numerical targets for false-allegation prosecutions or disciplinary action against lawyers. Decisions must remain evidence-led and independent.</li>
+  </ul>
+</section>
+
+<section class="section" id="requests">
+  <div class="section-head">
+    <h2>10. What Dark Case Investigates is calling for</h2>
+    <p>A practical reform agenda for governments, legislatures, regulators and justice agencies.</p>
+  </div>
+  <ol>
+    <li>Commission a published review of whether accused people can effectively pursue material defence enquiries and obtain relevant evidence.</li>
+    <li>Consult on a Defence Enquiry Notice and judicially supervised Evidence Preservation Order.</li>
+    <li>Strengthen disclosure audit trails and court remedies for material failures.</li>
+    <li>Ensure properly evidenced deliberate fabrication and retaliatory planning can be considered by a court, without treating unproven allegations as false.</li>
+    <li>Review legal aid and independent expert funding for serious and complex criminal defences.</li>
+    <li>Introduce regular reviews of prolonged investigations with accountable explanations for delay.</li>
+    <li>Publish consistent annual data and independently evaluate the results.</li>
+    <li>Consider proportionate pre-charge reporting restrictions with judicial oversight and media challenge rights.</li>
+    <li>Develop a Criminal Defence Representation and Accountability Act or equivalent jurisdiction-specific legislation.</li>
+    <li>Introduce defence preparation plans, recorded material decisions, client preparation meetings, trial-readiness certification, independent inspections and funded second opinions.</li>
+    <li>Require proportionate financial and regulatory consequences where work was falsely claimed, not performed or seriously below professional standards.</li>
+    <li>Report publicly after three years on fairness, cost, outcomes, privacy and whether the reforms are working.</li>
+  </ol>
+  <div class="position"><strong>The standard proposed:</strong> a person accused must be able to identify and pursue a reasonable defence enquiry, preserve evidence before it disappears, test the prosecution case and receive competent representation. A complainant must be protected from irrelevant intrusion, stereotypes and retaliation. The system must do both, consistently and transparently.</div>
+</section>
+
+<section class="section" id="sources">
+  <div class="section-head">
+    <h2>11. Sources and further reading</h2>
+    <p>Primary legislation, official regulator guidance and published complaints or review information. Links are included so readers can check the source material themselves.</p>
+  </div>
+  <div class="source-list">
+    <article class="source"><a href="https://www.legislation.gov.uk/ukpga/1996/25/section/23" target="_blank" rel="noopener noreferrer">Criminal Procedure and Investigations Act 1996, section 23</a><p>Code of Practice and reasonable lines of enquiry.</p></article>
+    <article class="source"><a href="https://www.cps.gov.uk/prosecution-guidance/disclosure-manual-chapter-5-reasonable-lines-enquiry-and-third-parties" target="_blank" rel="noopener noreferrer">CPS Disclosure Manual, Chapter 5</a><p>Reasonable lines of enquiry and third-party material; updated 14 January 2026.</p></article>
+    <article class="source"><a href="https://www.legislation.gov.uk/ukpga/1998/42/schedule/1" target="_blank" rel="noopener noreferrer">Human Rights Act 1998, Schedule 1</a><p>Convention rights including Article 6.</p></article>
+    <article class="source"><a href="https://www.legislation.gov.uk/ukpga/1999/23/section/41" target="_blank" rel="noopener noreferrer">Youth Justice and Criminal Evidence Act 1999, section 41</a><p>Restrictions on sexual-history evidence in England and Wales.</p></article>
+    <article class="source"><a href="https://www.legislation.gov.uk/asp/2010/13/section/121" target="_blank" rel="noopener noreferrer">Criminal Justice and Licensing (Scotland) Act 2010, section 121</a><p>Prosecutor's duty to disclose information for or against the accused.</p></article>
+    <article class="source"><a href="https://www.legislation.gov.uk/ukpga/1995/46/part/XI/crossheading/evidence-of-sexual-behaviour-and-character" target="_blank" rel="noopener noreferrer">Criminal Procedure (Scotland) Act 1995, sections 274–275</a><p>Sexual-history and character evidence.</p></article>
+    <article class="source"><a href="https://www.legislation.gov.uk/nisi/1999/2789/article/28" target="_blank" rel="noopener noreferrer">Criminal Evidence (Northern Ireland) Order 1999, Article 28</a><p>Sexual-history evidence restrictions in Northern Ireland.</p></article>
+    <article class="source"><a href="https://lawcom.gov.uk/publication/evidence-in-sexual-offences-prosecutions-a-final-report/" target="_blank" rel="noopener noreferrer">Law Commission, Evidence in Sexual Offences Prosecutions</a><p>Final report published 22 July 2025.</p></article>
+    <article class="source"><a href="https://bills.parliament.uk/bills/4083" target="_blank" rel="noopener noreferrer">UK Parliament, Courts and Tribunals Bill 2026–27</a><p>Bill text and current parliamentary stages; check before treating proposals as law.</p></article>
+    <article class="source"><a href="https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/" target="_blank" rel="noopener noreferrer">SRA Code of Conduct for Solicitors</a><p>Competent, timely service, competence and supervision obligations.</p></article>
+    <article class="source"><a href="https://www.barstandardsboard.org.uk/for-barristers/compliance-with-your-obligations/the-core-duties.html" target="_blank" rel="noopener noreferrer">Bar Standards Board Core Duties</a><p>Including duties to act in clients' best interests and provide competent work and service.</p></article>
+    <article class="source"><a href="https://www.legalombudsman.org.uk/information-centre/data-centre/complaints-data/legal-ombudsman-202425-annual-complaints-data-and-insight/" target="_blank" rel="noopener noreferrer">Legal Ombudsman, 2024/25 annual complaints data</a><p>Criminal-law complaint categories and reported poor-service findings.</p></article>
+    <article class="source"><a href="https://ccrc.gov.uk/inadequate-defence-and-legal-incompetence/" target="_blank" rel="noopener noreferrer">Criminal Cases Review Commission: Inadequate Defence and Legal Incompetence</a><p>How alleged defence failures are assessed in conviction reviews.</p></article>
+    <article class="source"><a href="https://www.scottishlegalcomplaints.org.uk/your-complaint/start-your-complaint/" target="_blank" rel="noopener noreferrer">Scottish Legal Complaints Commission</a><p>Complaint process for solicitors, advocates and law firms in Scotland.</p></article>
+    <article class="source"><a href="https://www.legislation.gov.uk/nia/2016/14" target="_blank" rel="noopener noreferrer">Legal Complaints and Regulation Act (Northern Ireland) 2016</a><p>Statutory complaint arrangements for legal services in Northern Ireland.</p></article>
+    <article class="source"><a href="https://www.sccrc.org.uk/" target="_blank" rel="noopener noreferrer">Scottish Criminal Cases Review Commission</a><p>Independent review body for alleged miscarriages of justice in Scotland.</p></article>
+  </div>
+</section>
+
+<div class="note"><strong>Editorial and legal status:</strong> This is Dark Case Investigates' policy and research project. The existing-law summaries reflect sources checked on 17 December 2026. The model clauses and reform proposals are recommendations, not enacted law or legal advice. They would require specialist scrutiny, consultation and formal legislative drafting before introduction. The page will be reviewed when legislation, commencement dates, regulator rules or official statistics change.</div>
+
+<footer><a href="dark-case-investigates.html">Dark Case Investigates</a> · <a href="index.html">Dark Case Audio</a> · <a href="membership.html">Membership</a><br>© Dark Case Audio / Dark Case Productions</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const client=window.supabase.createClient("https://inhiiamepxwjtfyqlqir.supabase.co","sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5");
+  const gate=document.getElementById("memberGate");
+  const content=document.getElementById("memberContent");
+
+  function renderAccess(session){
+    const isMember=Boolean(session&&session.user);
+    gate.hidden=isMember;
+    content.hidden=!isMember;
+  }
+
+  client.auth.getSession().then(function(result){
+    renderAccess(result&&result.data?result.data.session:null);
+  }).catch(function(){
+    gate.hidden=false;
+    content.hidden=true;
+  });
+
+  client.auth.onAuthStateChange(function(event,session){
+    renderAccess(session);
+  });
+})();
+</script>
+</body>
+</html>
