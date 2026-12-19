@@ -36,6 +36,12 @@ details.case{border:1px solid var(--line);border-radius:11px;background:linear-g
 details.case[open]{border-color:#766b51}
 details.case summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;color:#eee7d7}
 details.case summary::-webkit-details-marker{display:none}
+details.research-lead{border:1px solid #5b5545;border-radius:11px;background:linear-gradient(180deg,#1a2028,#111720);overflow:hidden}
+details.research-lead[open]{border-color:#8b7959}
+details.research-lead summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;color:#eee7d7}
+details.research-lead summary::-webkit-details-marker{display:none}
+details.research-lead summary:after{content:"+";grid-column:2;grid-row:1;color:var(--gold);font-size:1.2rem}
+details.research-lead[open] summary:after{content:"−"}
 .case-title{display:block;font:1.13rem Georgia,serif;color:#eee7d7}
 .case-meta{display:block;margin-top:4px;color:#aeb7c2;font-size:.78rem}
 .case-tag{display:inline-block;border:1px solid #665d49;border-radius:999px;padding:4px 8px;color:#dfd0ad;font-size:.66rem;font-weight:900;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
@@ -87,26 +93,28 @@ footer a{color:#d1c19c}
   <div class="eyebrow">Dark Case Investigates · UK research register</div>
   <h1>False Accusation Case Register</h1>
   <p>An expanding, source-led record of cases in England, Wales, Scotland and Northern Ireland. It includes women convicted or pleading guilty to deliberate fabrication, and separately labelled cases where a complainant admitted making a false allegation and the resulting harm to the accused is documented.</p>
-  <div class="updated">Expanded edition · 150 case entries · Research position: 19 December 2026</div>
+  <div class="updated">Expanded edition · 150 case entries · 3 historical research leads · Research position: 19 December 2026</div>
 </header>
 
 <section class="method" aria-label="Research method">
   <article class="method-card">
     <h2>What this register includes</h2>
-    <p>Entries qualify through either of two evidence routes. First, a woman was convicted or pleaded guilty to deliberate false reporting, fabrication or related perverting-justice conduct. Second, the complainant explicitly admitted that the allegation was deliberately false, and that admission is recorded in a court judgment, an official parliamentary record or reliable reporting; no conviction of the complainant is required for this second route. For both routes, a real person affected and documented consequences must be established.</p>
+    <p>The 150 counted entries qualify through either of two evidence routes. First, a woman was convicted or pleaded guilty to deliberate false reporting, fabrication or related perverting-justice conduct. Second, the complainant explicitly admitted that the allegation was deliberately false, and that admission is recorded in a court judgment, an official parliamentary record or reliable reporting; no conviction of the complainant is required for this second route. For both routes, a real person affected and documented consequences must be established.</p>
+    <p>A separate section below preserves historical research leads where a confession was later disputed, or a historical report exists but its underlying evidence or court outcome cannot yet be verified. These leads are not counted among the 150 and must not be presented as established false allegations.</p>
     <p>Cases involving children and young people are within scope. Their names and identifying details will be withheld, and entries will be included only where reliable reporting and safeguarding or reporting restrictions allow the case to be described responsibly.</p>
   </article>
   <article class="method-card">
     <h2>What it does not claim</h2>
-    <p>This is not a complete national list or a measure of how common false allegations are. A withdrawn report, acquittal or a conviction being quashed is not, on its own, proof that an allegation was deliberately false. Admission-based entries are clearly labelled and are not presented as convictions of the complainant. The earliest case currently listed under this wider standard concerns a 1974 conviction; the parliamentary source does not establish the court location.</p>
+    <p>This is not a complete national list or a measure of how common false allegations are. A withdrawn report, acquittal or a conviction being quashed is not, on its own, proof that an allegation was deliberately false. Admission-based entries are clearly labelled and are not presented as convictions of the complainant. Historical research leads below are disclosed separately and are not counted as confirmed entries. The earliest counted case currently listed under the wider evidence standard concerns a 1974 conviction; the parliamentary source does not establish the court location.</p>
   </article>
 </section>
 
-<nav class="jump" aria-label="Jump to jurisdiction">
+<nav class="jump" aria-label="Jump to register section">
   <a href="#england">England</a>
   <a href="#wales">Wales</a>
   <a href="#scotland">Scotland</a>
   <a href="#northern-ireland">Northern Ireland</a>
+  <a href="#historical-research-leads">Historical research leads</a>
 </nav>
 
 <nav class="jump decade-jump" aria-label="Jump to decade">
@@ -1868,6 +1876,43 @@ footer a{color:#d1c19c}
       </div>
     </div>
     </div>
+</section>
+
+<section class="country historical-leads" id="historical-research-leads">
+  <div class="country-head">
+    <h2>Historical reports and disputed admissions</h2>
+    <p>3 research leads. These accounts are preserved for further investigation, not counted in the 150 confirmed case entries. Their evidential status and gaps are stated individually. They must not be presented as proven false allegations unless further reliable evidence is found.</p>
+  </div>
+  <div class="case-list">
+    <details class="research-lead" id="anne-fitzpatrick-anthony-mycock">
+      <summary><span><span class="case-title">Anne Fitzpatrick — Anthony Mycock case</span><span class="case-meta">Manchester · Reported robbery in 1983 · televised retraction in October 1985 / Court of Appeal hearing in December 1985</span></span><span class="case-tag">Disputed retraction</span></summary>
+      <div class="case-body">
+        <p><strong>Original allegation and consequence:</strong> Fitzpatrick reported that two men had entered her Manchester flat and robbed her. Anthony Mycock was convicted in 1983 and sentenced to five years' imprisonment. UPI reported that he had served around two years before his conviction was quashed.</p>
+        <p><strong>Reported admission:</strong> In a BBC <em>Rough Justice</em> programme broadcast on 3 October 1985, Fitzpatrick said the robbery had not happened and described it as a figment of her imagination. UPI's reports dated 2 and 3 October described this as an admission that she had invented the crime.</p>
+        <p><strong>Why this remains disputed:</strong> UPI reported on 5 December 1985 that Fitzpatrick appeared in court and stood by her original account, saying the televised retraction followed threats by the programme makers. The House of Lords was later told that she had also told police in California that the filmed retraction was not freely given and that she stood by her trial evidence. The Lord Chief Justice criticised the programme makers' interview methods. Mycock's conviction was quashed, but these sources do not establish that the court accepted the televised confession as proof that no robbery occurred.</p>
+        <p><strong>Publication status:</strong> The record establishes a televised admission, a later withdrawal of that admission, and the quashing of Mycock's conviction. It does not establish a settled admission of deliberate fabrication or a prosecution of Fitzpatrick. This is a disputed historical lead, not a confirmed false-allegation case.</p>
+        <div class="source-links"><a href="https://www.upi.com/Archives/1985/10/02/Woman-confesses-to-inventing-crime-in-which-man-drew-5-years/8745497073600/" target="_blank" rel="noopener noreferrer">UPI · Initial reported confession, 2 October 1985</a><a href="https://www.upi.com/Archives/1985/10/03/Woman-says-she-invented-crime/5117497160000/" target="_blank" rel="noopener noreferrer">UPI · Broadcast admission, 3 October 1985</a><a href="https://www.upi.com/Archives/1985/12/05/Recanted-testimony-in-British-TV-show/4591502606800/" target="_blank" rel="noopener noreferrer">UPI · Retraction and court hearing, 5 December 1985</a><a href="https://hansard.parliament.uk/lords/1986-04-09/debates/446ff4ff-e411-460b-a6b2-4c9057351b77/TheMediaAndTheLaw" target="_blank" rel="noopener noreferrer">UK Parliament · House of Lords Hansard, 9 April 1986</a></div>
+      </div>
+    </details>
+    <details class="research-lead" id="frances-lawlor-cowie-1986">
+      <summary><span><span class="case-title">Frances Lawlor — Cowie historical report</span><span class="case-meta">Cowie, Scotland · Reported rape allegation in September 1986 · alleged accused named in archive as Scott Walker</span></span><span class="case-tag">Unverified historical report</span></summary>
+      <div class="case-body">
+        <p><strong>What the accessible source says:</strong> An online historical timeline says Lawlor of Cowie reported a rape in September 1986 and identifies the man she accused as Scott Walker. It says a front-page article about the two Cowie reports appeared in the <em>Stirling Observer Incorporating The Callender Advertiser</em> on 27 February 1987.</p>
+        <p><strong>Evidence gap:</strong> The timeline author says no further information about the case could be found. The original newspaper scan is linked from the timeline page, but its contents have not been independently verified for this entry. No police statement, court record, documented admission, prosecution outcome or reliable independent account establishing deliberate falsity has been located in this research pass.</p>
+        <p><strong>Publication status:</strong> This is an archival research lead only. The register does not assert that Lawlor lied, that Scott Walker was arrested or charged, or that any court reached a finding. It is excluded from the confirmed case total unless stronger evidence is obtained.</p>
+        <div class="source-links"><a href="https://www.falserapetimeline.org/false-rape-7016.html" target="_blank" rel="noopener noreferrer">False Rape Timeline · Historical entry and reference to the 27 February 1987 newspaper scan</a></div>
+      </div>
+    </details>
+    <details class="research-lead" id="bernadette-lydon-cowie-1986">
+      <summary><span><span class="case-title">Bernadette Lydon — Cowie historical report</span><span class="case-meta">Cowie, Scotland · Reported rape allegation dated 30 September 1986 · alleged accused described as a lorry driver</span></span><span class="case-tag">Unverified historical report</span></summary>
+      <div class="case-body">
+        <p><strong>What the accessible source says:</strong> The same online historical timeline says Lydon of Cowie reported being raped on 30 September 1986 and describes the alleged accused as a lorry driver.</p>
+        <p><strong>Evidence gap:</strong> The source does not name the lorry driver, describe the investigation, establish whether an arrest or charge occurred, or provide any court outcome or admission. The timeline author says no further information about either Cowie case could be found. The referenced <em>Stirling Observer</em> front-page report is dated 27 February 1987, but its contents have not been independently verified here.</p>
+        <p><strong>Publication status:</strong> This is an archival research lead only. The register does not assert that Lydon's allegation was false or that a named driver was wrongly accused. It is excluded from the confirmed case total unless further reliable evidence is found.</p>
+        <div class="source-links"><a href="https://www.falserapetimeline.org/false-rape-7016.html" target="_blank" rel="noopener noreferrer">False Rape Timeline · Historical entry and reference to the 27 February 1987 newspaper scan</a></div>
+      </div>
+    </details>
+  </div>
 </section>
 
 <section class="note">
