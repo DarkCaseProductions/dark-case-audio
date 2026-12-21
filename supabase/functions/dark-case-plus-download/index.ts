@@ -43,10 +43,15 @@ const CATALOG: Record<string,string> = {
   "The Forensic Files Vol. 2": "The Forensic Files Vol. 2.zip",
   "The Strangest Crimes UK": "The Strangest Crimes UK.zip",
   "The Paranormal Investigator’s Toolkit": "Dark Paranormal Investigators Toolkit.zip",
+  "The Paranormal Investigator’s Workshop — Volume One": "Paranormal Investigators Workshop Vol 1.zip",
+  "The Paranormal Investigator’s Workshop — Volume Two": "Paranormal Investigator s Workshop Vol 2.zip",
   "The Art of Deception": "Dark Case Audio_ The Art of Deception.zip",
   "Consumed by Fire — The Human Combustion Mystery": "Consumed by Fire.zip",
   "Russell Brand: The Fall From Fame": "Russell Brand The Fall From Fame.zip",
-  "A Story of Lies: The Eleanor Williams Case": "A Story of Lies_ The Eleanor Williams Case.zip"
+  "A Story of Lies: The Eleanor Williams Case": "A Story of Lies_ The Eleanor Williams Case.zip",
+  "The Haunted Places": "Dark Case_ Haunted Places.zip",
+  "Dark Case Cryptozoology — Case Files": "DARK CASE CRYPTOZOOLOGY.zip",
+  "Bought, Groomed and Exploited": "Bought, Groomed and Exploited.zip"
 };
 
 function reply(req: Request, body: unknown, status = 200) {
