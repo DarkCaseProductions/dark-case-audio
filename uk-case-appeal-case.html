@@ -101,10 +101,10 @@ async function check(){
 const loginLink=document.getElementById("memberLoginLink");
 if(loginLink&&slug)loginLink.href="membership.html?return="+encodeURIComponent("uk-case-appeal-case.html?case="+slug);
 const {data,error}=await client.auth.getSession();
-if(error||!data.session){showGate();return;}
+if(error||!data.session||data.session.user.is_anonymous){showGate();return;}
 showContent();await load();
 }
-client.auth.onAuthStateChange(function(event,session){if(session){showContent();load();}else{showGate();}});
+client.auth.onAuthStateChange(function(event,session){if(session&&!session.user.is_anonymous){showContent();load();}else{showGate();}});
 check();
 })();
 </script>
