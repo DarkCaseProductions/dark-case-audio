@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Index Administration | UK Case &amp; Appeal Index</title>
+<style>
+:root{--bg:#080b10;--panel:#141d28;--line:#354252;--text:#f1f3f6;--muted:#b4bfcb;--gold:#c6aa76;--gold2:#e5d1a7;--danger:#9c5555}
+*{box-sizing:border-box}body{margin:0;background:#090d13;color:var(--text);font:15px/1.55 Arial,sans-serif}.wrap{width:min(1160px,94%);margin:auto;padding:24px 0 60px}a{color:var(--gold2)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.back{color:#d8dee6;text-decoration:none;font-weight:700}h1,h2,h3{font-family:Georgia,serif}h1{font-size:2.35rem;margin:16px 0 6px}.muted{color:var(--muted)}.panel{background:linear-gradient(180deg,#16212e,#111923);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}.panel h2{margin:0 0 14px;font-size:1.45rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field.full{grid-column:1/-1}label{display:block;font-weight:800;margin:10px 0 5px;color:#d9e0e8}input,select,textarea{width:100%;padding:11px;border:1px solid #465466;border-radius:7px;background:#080e16;color:#f5f6f8;font:inherit}textarea{min-height:110px;resize:vertical}.hint{margin:5px 0 0;color:#95a3b2;font-size:.8rem}.btn{padding:10px 15px;border:1px solid #9f875d;background:linear-gradient(135deg,#d3bc8d,#aa8e5c);color:#111;border-radius:7px;font-weight:800;cursor:pointer}.btn.secondary{background:#202b38;border-color:#4c5b6a;color:#f2f4f6}.btn.danger{background:#592e34;border-color:#825057;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.status{padding:10px 13px;border:1px solid #465466;border-radius:8px;background:#0b131d;color:#cbd4df;margin:13px 0;min-height:38px}.case-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.case-item{padding:13px;background:#0c141e;border:1px solid #344253;border-radius:8px}.case-item strong{display:block}.case-item small{color:#9eacbb}.case-item button{margin-top:9px}.hidden{display:none!important}.checkrow{display:flex;gap:10px;align-items:center;margin:10px 0;color:#d7dfe8}.checkrow input{width:auto}.admin-only-note{border-left:3px solid var(--gold);padding:10px 13px;background:#c6aa7612;color:#bdc7d2;border-radius:0 7px 7px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{width:94%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="back" href="uk-case-appeal-index.html">← UK Case &amp; Appeal Index</a><a class="back" href="index.html">Dark Case Audio</a></div>
+<h1>Index administration</h1>
+<p class="muted">Create and maintain case records, appeals, chronology and public sources. Publication is a separate editorial decision.</p>
+<div id="status" class="status" role="status">Checking administrator access…</div>
+<section id="authGate" class="panel hidden"><h2>Administrator sign-in required</h2><p class="muted">Log in with an authorised Dark Case Audio administrator account.</p><a class="btn" href="membership.html?return=uk-case-appeal-admin.html">Log in</a></section>
+<section id="denied" class="panel hidden"><h2>Access not authorised</h2><p class="muted">This account does not have permission to administer the Index. Contact the site administrator if access is required.</p></section>
+<div id="adminArea" class="hidden">
+<section class="panel"><div class="top"><h2>Existing case records</h2><button class="btn secondary" id="newCase" type="button">+ New case</button></div><div id="caseList" class="case-list"><p class="muted">Loading records…</p></div></section>
+<form id="caseForm">
+<input id="caseId" type="hidden">
+<section class="panel"><h2>1. Case details</h2>
+<div class="grid">
+<div class="field"><label for="title">Case title *</label><input id="title" required maxlength="180"></div>
+<div class="field"><label for="slug">URL slug *</label><input id="slug" required pattern="[a-z0-9-]+" maxlength="180"><p class="hint">Lowercase letters, numbers and hyphens only.</p></div>
+<div class="field"><label for="caseType">Case type *</label><input id="caseType" required placeholder="Murder, missing person, robbery…"></div>
+<div class="field"><label for="caseStatus">Case status *</label><select id="caseStatus"><option value="active_police_appeal">Active police appeal</option><option value="ongoing_investigation">Ongoing investigation</option><option value="unsolved_historic">Unsolved / historic</option><option value="solved_conviction">Solved / conviction</option><option value="conviction_quashed_review">Conviction quashed / review</option><option value="archived_closed">Archived / closed</option></select></div>
+<div class="field"><label for="nation">UK nation *</label><select id="nation"><option>England</option><option>Wales</option><option>Scotland</option><option>Northern Ireland</option></select></div>
+<div class="field"><label for="region">Region / county</label><input id="region"></div>
+<div class="field"><label for="location">General location</label><input id="location"></div>
+<div class="field"><label for="policeForce">Investigating police force</label><input id="policeForce"></div>
+<div class="field"><label for="incidentStart">Incident start date</label><input id="incidentStart" type="date"></div>
+<div class="field"><label for="incidentEnd">Incident end date</label><input id="incidentEnd" type="date"></div>
+<div class="field"><label for="appealDate">Latest appeal date</label><input id="appealDate" type="date"></div>
+<div class="field"><label for="lastChecked">Last checked</label><input id="lastChecked" type="date"></div>
+<div class="field full"><label for="summary">Public summary *</label><textarea id="summary" required></textarea></div>
+<div class="field full"><label for="keywords">Search keywords (comma separated)</label><input id="keywords"></div>
+<div class="field full"><label for="imageUrl">Hero image URL (rights must be confirmed before publication)</label><input id="imageUrl" type="url"></div>
+</div>
+</section>
+<section class="panel"><h2>2. Detailed case information</h2>
+<div class="grid">
+<div class="field full"><label for="background">Case background</label><textarea id="background"></textarea></div>
+<div class="field full"><label for="investigation">Police investigation</label><textarea id="investigation"></textarea></div>
+<div class="field full"><label for="evidence">Evidence and records</label><textarea id="evidence"></textarea></div>
+<div class="field full"><label for="court">Court proceedings</label><textarea id="court"></textarea></div>
+<div class="field full"><label for="unresolved">What remains unanswered</label><textarea id="unresolved"></textarea></div>
+</div>
+</section>
+<section class="panel"><h2>3. Police appeal</h2><div class="grid">
+<div class="field"><label for="appealTitle">Appeal title</label><input id="appealTitle"></div>
+<div class="field"><label for="appealPublished">Appeal published date</label><input id="appealPublished" type="date"></div>
+<div class="field full"><label for="publicRequest">Exact public request</label><textarea id="publicRequest"></textarea></div>
+<div class="field"><label for="forceReference">Official reference number</label><input id="forceReference"></div>
+<div class="field"><label for="reward">Reward and terms</label><input id="reward"></div>
+<div class="field"><label for="officialUrl">Official police appeal URL</label><input id="officialUrl" type="url"></div>
+<div class="field"><label for="contactUrl">Official reporting/contact URL</label><input id="contactUrl" type="url"></div>
+<div class="field"><label for="appealStatus">Appeal status</label><select id="appealStatus"><option value="active">Active</option><option value="superseded">Superseded</option><option value="closed">Closed</option><option value="withdrawn">Withdrawn</option><option value="needs_recheck">Needs recheck</option></select></div>
+</div>
+</section>
+<section class="panel"><h2>4. Add a public source</h2><p class="muted">Add source records one at a time. Internal verification notes are not shown to members.</p><div class="grid">
+<div class="field"><label for="sourceTitle">Source title</label><input id="sourceTitle"></div>
+<div class="field"><label for="sourcePublisher">Publisher</label><input id="sourcePublisher"></div>
+<div class="field"><label for="sourceType">Source type</label><select id="sourceType"><option value="police">Police</option><option value="court">Court</option><option value="oversight">Oversight / public body</option><option value="news">News report</option><option value="other">Other</option></select></div>
+<div class="field"><label for="sourceDate">Publication date</label><input id="sourceDate" type="date"></div>
+<div class="field full"><label for="sourceUrl">Source URL</label><input id="sourceUrl" type="url"></div>
+<div class="field full"><label for="sourceSupports">What this source supports</label><textarea id="sourceSupports"></textarea></div>
+<div class="field full"><label for="sourceLimits">Source limitations (internal editor record; not public)</label><textarea id="sourceLimits"></textarea></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" id="addSource">Save source to selected case</button></div><div id="sourceList" class="muted"></div>
+</section>
+<section class="panel"><h2>5. Add a chronology entry</h2><div class="grid">
+<div class="field"><label for="eventDate">Event date</label><input id="eventDate" type="date"></div>
+<div class="field"><label for="datePrecision">Date precision</label><select id="datePrecision"><option value="exact">Exact date</option><option value="approximate">Approximate</option><option value="date_range">Date range</option><option value="unknown">Unknown</option></select></div>
+<div class="field full"><label for="eventText">Chronology entry</label><textarea id="eventText"></textarea></div>
+<div class="field"><label for="attribution">Attribution</label><select id="attribution"><option>Police stated</option><option>Court found</option><option>Official record</option><option>Witness alleged</option><option>Media reported</option><option>Family stated</option><option>Not established</option></select></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" id="addTimeline">Save chronology entry to selected case</button></div><div id="timelineList" class="muted"></div>
+</section>
+<section class="panel"><h2>6. Publication controls</h2>
+<div class="field"><label for="publishState">Publication stage</label><select id="publishState"><option value="draft">Draft</option><option value="researching">Researching</option><option value="fact_checked">Fact-checked</option><option value="legal_review">Legal review</option><option value="approved">Approved</option><option value="published">Published</option><option value="needs_recheck">Needs recheck</option><option value="archived">Archived</option></select></div>
+<label class="checkrow"><input type="checkbox" id="editorialApproved"> Editorial approval recorded</label>
+<label class="checkrow"><input type="checkbox" id="legalReviewed"> Legal review completed where required</label>
+<label class="checkrow"><input type="checkbox" id="rightsChecked"> Image/media rights checked</label>
+<div class="field full"><label for="publicUpdate">Public update note (optional)</label><textarea id="publicUpdate" placeholder="Describe a material change for the public update history."></textarea></div>
+<div class="admin-only-note">Only publish after current police status, source dates, court position, names, legal risk and media rights have been checked. A free Dark Case Audio membership is required to read published content.</div>
+<div class="actions"><button class="btn" type="submit" id="saveCase">Save case record</button><button class="btn secondary" type="button" id="previewCase" disabled>Preview case page</button></div>
+</section>
+</form>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const URL="https://inhiiamepxwjtfyqlqir.supabase.co",KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
+const client=window.supabase.createClient(URL,KEY),status=document.getElementById("status");
+const authGate=document.getElementById("authGate"),denied=document.getElementById("denied"),area=document.getElementById("adminArea");
+let currentId=null,currentSlug=null,adminReady=false;
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function val(id){return document.getElementById(id).value.trim();}
+function setStatus(s){status.textContent=s;}
+function show(el){el.classList.remove("hidden");}function hide(el){el.classList.add("hidden");}
+function resetForm(){document.getElementById("caseForm").reset();document.getElementById("caseId").value="";currentId=null;currentSlug=null;document.getElementById("previewCase").disabled=true;document.getElementById("sourceList").textContent="Save a case before adding sources.";document.getElementById("timelineList").textContent="Save a case before adding chronology entries.";}
+async function listCases(){
+const {data,error}=await client.from("uk_case_appeal_cases").select("id,slug,title,publish_state,case_status,updated_at").order("updated_at",{ascending:false});
+if(error){document.getElementById("caseList").innerHTML='<div class="case-item">Database schema not applied yet. Add the reviewed SQL foundation before using case administration.</div>';return;}
+const rows=data||[];document.getElementById("caseList").innerHTML=rows.length?rows.map(c=>'<div class="case-item"><strong>'+esc(c.title)+'</strong><small>'+esc(c.publish_state)+' · '+esc(c.case_status)+'</small><br><button class="btn secondary" data-edit="'+esc(c.id)+'" type="button">Edit</button></div>').join(""):'<div class="case-item">No case records have been created yet.</div>';
+document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>loadCase(b.dataset.edit)));
+}
+async function loadCase(id){
+setStatus("Loading selected case…");
+const {data:c,error}=await client.from("uk_case_appeal_cases").select("*").eq("id",id).single();
+if(error){setStatus("Unable to load case: "+error.message);return;}
+currentId=c.id;currentSlug=c.slug;document.getElementById("caseId").value=c.id;
+const map={title:c.title,slug:c.slug,caseType:c.case_type,caseStatus:c.case_status,nation:c.nation,region:c.region,location:c.general_location,policeForce:c.police_force,incidentStart:c.incident_start,incidentEnd:c.incident_end,appealDate:c.latest_appeal_date,lastChecked:c.last_checked_at,summary:c.summary,keywords:(c.keywords||[]).join(", "),imageUrl:c.hero_image_url,publishState:c.publish_state};
+Object.keys(map).forEach(k=>document.getElementById(k).value=map[k]||"");
+document.getElementById("editorialApproved").checked=!!c.editorial_approved;
+document.getElementById("legalReviewed").checked=!!c.legal_reviewed;
+document.getElementById("rightsChecked").checked=!!c.media_rights_checked;
+const cr=await client.from("uk_case_appeal_content").select("*").eq("case_id",id).maybeSingle();
+const d=cr.data||{};document.getElementById("background").value=d.background||"";document.getElementById("investigation").value=d.investigation_summary||"";document.getElementById("evidence").value=d.evidence_and_records||"";document.getElementById("court").value=d.court_history||"";document.getElementById("unresolved").value=d.unresolved_questions||"";
+const ar=await client.from("uk_case_appeal_appeals").select("*").eq("case_id",id).order("appeal_published_at",{ascending:false}).limit(1).maybeSingle();
+const a=ar.data||{};document.getElementById("appealTitle").value=a.appeal_title||"";document.getElementById("appealPublished").value=a.appeal_published_at||"";document.getElementById("publicRequest").value=a.public_request||"";document.getElementById("forceReference").value=a.force_reference||"";document.getElementById("reward").value=a.reward_text||"";document.getElementById("officialUrl").value=a.official_url||"";document.getElementById("contactUrl").value=a.contact_url||"";document.getElementById("appealStatus").value=a.appeal_status||"active";
+document.getElementById("previewCase").disabled=false;document.getElementById("previewCase").onclick=()=>window.open("uk-case-appeal-case.html?case="+encodeURIComponent(c.slug),"_blank");
+await loadChildren();setStatus("Loaded: "+c.title);
+}
+async function loadChildren(){
+const [s,t]=await Promise.all([client.from("uk_case_appeal_sources").select("title,publisher,publication_date").eq("case_id",currentId).order("publication_date",{ascending:false}),client.from("uk_case_appeal_timeline").select("event_date,event_text").eq("case_id",currentId).order("event_date",{ascending:true})]);
+document.getElementById("sourceList").textContent=(s.data||[]).length+" source record(s) attached.";
+document.getElementById("timelineList").textContent=(t.data||[]).length+" chronology entry/entries attached.";
+}
+async function saveCase(e){
+if(e)e.preventDefault();
+if(!adminReady)return;
+const state=val("publishState");
+if(state==="published"&&!(document.getElementById("editorialApproved").checked&&document.getElementById("legalReviewed").checked&&document.getElementById("rightsChecked").checked)){setStatus("Publication blocked. Record editorial approval, required legal review and media rights checks first.");return;}
+const keywords=val("keywords").split(",").map(x=>x.trim()).filter(Boolean);
+const row={slug:val("slug"),title:val("title"),summary:val("summary"),case_type:val("caseType"),case_status:val("caseStatus"),nation:val("nation"),region:val("region")||null,general_location:val("location")||null,police_force:val("policeForce")||null,incident_start:val("incidentStart")||null,incident_end:val("incidentEnd")||null,latest_appeal_date:val("appealDate")||null,last_checked_at:val("lastChecked")||null,last_updated_at:new Date().toISOString(),keywords,hero_image_url:val("imageUrl")||null,publish_state:state,editorial_approved:document.getElementById("editorialApproved").checked,legal_reviewed:document.getElementById("legalReviewed").checked,media_rights_checked:document.getElementById("rightsChecked").checked};
+if(!/^[a-z0-9-]+$/.test(row.slug)){setStatus("Use a lowercase URL slug with letters, numbers and hyphens only.");return;}
+setStatus("Saving case and content…");
+const res=currentId?await client.from("uk_case_appeal_cases").update(row).eq("id",currentId).select().single():await client.from("uk_case_appeal_cases").insert(row).select().single();
+if(res.error){setStatus("Case could not be saved: "+res.error.message);return;}
+currentId=res.data.id;currentSlug=res.data.slug;document.getElementById("caseId").value=currentId;
+const content={case_id:currentId,background:val("background")||null,investigation_summary:val("investigation")||null,evidence_and_records:val("evidence")||null,court_history:val("court")||null,unresolved_questions:val("unresolved")||null,updated_at:new Date().toISOString()};
+const cr=await client.from("uk_case_appeal_content").upsert(content,{onConflict:"case_id"});
+if(cr.error){setStatus("Case saved, but detailed content failed: "+cr.error.message);return;}
+if(val("appealTitle")||val("publicRequest")||val("officialUrl")){
+const existing=await client.from("uk_case_appeal_appeals").select("id").eq("case_id",currentId).order("appeal_published_at",{ascending:false}).limit(1).maybeSingle();
+const appeal={case_id:currentId,appeal_title:val("appealTitle")||"Police appeal",appeal_published_at:val("appealPublished")||null,public_request:val("publicRequest")||null,police_force:val("policeForce")||null,force_reference:val("forceReference")||null,reward_text:val("reward")||null,official_url:val("officialUrl")||null,contact_url:val("contactUrl")||null,appeal_status:val("appealStatus"),is_public:true,last_checked_at:val("lastChecked")||null};
+const ap=existing.data?await client.from("uk_case_appeal_appeals").update(appeal).eq("id",existing.data.id):await client.from("uk_case_appeal_appeals").insert(appeal);
+if(ap.error){setStatus("Case saved, but appeal update failed: "+ap.error.message);return;}
+}
+if(val("publicUpdate")){const up=await client.from("uk_case_appeal_updates").insert({case_id:currentId,change_summary:val("publicUpdate"),is_public:true});if(up.error){setStatus("Case saved, but update note failed: "+up.error.message);return;}document.getElementById("publicUpdate").value="";}
+setStatus("Saved successfully. Check the preview before any publication.");document.getElementById("previewCase").disabled=false;document.getElementById("previewCase").onclick=()=>window.open("uk-case-appeal-case.html?case="+encodeURIComponent(currentSlug),"_blank");await listCases();await loadChildren();
+}
+async function addSource(){
+if(!currentId){setStatus("Save the case before adding a source.");return;}
+if(!val("sourceTitle")||!val("sourceUrl")){setStatus("A source title and URL are required.");return;}
+const r=await client.from("uk_case_appeal_sources").insert({case_id:currentId,title:val("sourceTitle"),publisher:val("sourcePublisher")||null,source_type:val("sourceType"),publication_date:val("sourceDate")||null,url:val("sourceUrl"),supports_claim:val("sourceSupports")||null,is_public:true});
+if(r.error){setStatus("Source could not be saved: "+r.error.message);return;}
+const note=val("sourceLimits");if(note){const n=await client.from("uk_case_appeal_editorial_notes").insert({case_id:currentId,note_type:"source_limitation",note_text:val("sourceTitle")+": "+note});if(n.error){setStatus("Source saved, but internal limitation note failed: "+n.error.message);return;}}
+["sourceTitle","sourcePublisher","sourceDate","sourceUrl","sourceSupports","sourceLimits"].forEach(id=>document.getElementById(id).value="");setStatus("Source saved.");await loadChildren();
+}
+async function addTimeline(){
+if(!currentId){setStatus("Save the case before adding chronology.");return;}
+if(!val("eventText")){setStatus("Enter a chronology event first.");return;}
+const r=await client.from("uk_case_appeal_timeline").insert({case_id:currentId,event_date:val("eventDate")||null,date_precision:val("datePrecision"),event_text:val("eventText"),attribution_type:val("attribution"),is_public:true});
+if(r.error){setStatus("Chronology entry could not be saved: "+r.error.message);return;}
+["eventDate","eventText"].forEach(id=>document.getElementById(id).value="");setStatus("Chronology entry saved.");await loadChildren();
+}
+async function start(){
+const {data,error}=await client.auth.getSession();
+if(error||!data.session){show(authGate);hide(denied);hide(area);setStatus("Please sign in to continue.");return;}
+const check=await client.rpc("is_mystery_room_admin");
+if(check.error||check.data!==true){hide(authGate);show(denied);hide(area);setStatus("This account is not on the authorised administrator list.");return;}
+adminReady=true;hide(authGate);hide(denied);show(area);setStatus("Administrator access confirmed.");await listCases();
+}
+document.getElementById("caseForm").addEventListener("submit",saveCase);
+document.getElementById("newCase").addEventListener("click",resetForm);
+document.getElementById("addSource").addEventListener("click",addSource);
+document.getElementById("addTimeline").addEventListener("click",addTimeline);
+client.auth.onAuthStateChange(()=>start());
+start();
+})();
+</script>
+</body>
+</html>
