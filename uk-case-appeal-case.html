@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Case file | UK Case &amp; Appeal Index | Dark Case Audio</title>
+<style>
+:root{--bg:#080b10;--panel:#131c27;--text:#f1f3f6;--muted:#b7c0cc;--line:#354252;--gold:#c6aa76;--gold2:#e5d1a7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28313c 0,#101720 36%,#080b10 80%);color:var(--text);font:16px/1.7 Arial,Helvetica,sans-serif}.wrap{width:min(1050px,92%);margin:auto;padding:22px 0 60px}a{color:var(--gold2)}.back{display:inline-block;color:#dce1e7;text-decoration:none;font-weight:700;margin-bottom:18px}
+.hero{border:1px solid #424c58;border-radius:16px;padding:clamp(24px,5vw,48px);background:linear-gradient(120deg,#0c121a,#1a2532 65%,#101720);box-shadow:0 20px 55px #0007}.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:2.6px;text-transform:uppercase}.hero h1{font:clamp(2.25rem,5vw,3.9rem)/1.05 Georgia,serif;margin:12px 0}.hero p{color:#c3ccd6;margin:0;max-width:850px}.meta{display:flex;flex-wrap:wrap;gap:9px 18px;color:#9fabb9;font-size:.82rem;margin-top:20px}.status{display:inline-block;border:1px solid #7d8b9a;border-radius:30px;padding:4px 10px;color:#e2d0a8;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+#accessGate,.notice,.block{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#151e29,#101720);padding:21px;margin:20px 0}#accessGate h2,.block h2{font:1.55rem Georgia,serif;margin:0 0 10px}#accessGate p,.notice,.block p{color:var(--muted)}#memberContent[hidden],#accessGate[hidden]{display:none!important}.block{padding:24px}.block h2{border-bottom:1px solid #354252;padding-bottom:11px;margin-bottom:15px}.block p:last-child{margin-bottom:0}.appeal{border-left:3px solid var(--gold);padding:3px 0 3px 16px;margin:14px 0}.appeal strong{color:#e8d7b3}.timeline{list-style:none;padding:0;margin:0}.timeline li{padding:0 0 18px 20px;margin-left:7px;border-left:1px solid #617083;position:relative}.timeline li:before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--gold)}.timeline time{display:block;color:var(--gold2);font-size:.82rem;font-weight:800}.sources{padding-left:20px}.sources li{margin:0 0 12px;color:var(--muted)}.sources a{font-weight:700}.empty{padding:17px;background:#0d141d;border:1px dashed #465365;border-radius:9px;color:var(--muted)}.backrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;padding:10px 15px;border:1px solid #a18a60;border-radius:7px;color:#111;background:linear-gradient(135deg,#d3bc8d,#aa8e5c);text-decoration:none;font-weight:800}
+footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;color:#8f9baa;text-align:center;font-size:.85rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="backrow"><a class="back" href="uk-case-appeal-index.html">← Back to the Index</a><a class="back" href="index.html">Dark Case Audio</a></div>
+<header class="hero">
+<div class="eyebrow">UK Case &amp; Appeal Index · Case file</div>
+<h1 id="caseTitle">Loading case file…</h1>
+<p id="caseSummary"></p>
+<div class="meta"><span id="caseLocation"></span><span id="caseStatus" class="status"></span><span id="checkedDate"></span><span id="updatedDate"></span></div>
+</header>
+<section id="accessGate" aria-live="polite">
+<h2>Free member access</h2>
+<p>Case files are available to Dark Case Audio members. A free account is sufficient; Dark Case Plus is not required.</p>
+<a class="btn" href="membership.html?return=uk-case-appeal-case.html">Log in or create a free account</a>
+</section>
+<div id="memberContent" hidden>
+<div class="notice">This is an independent research resource, not a police record or reporting channel. Do not contact suspects, witnesses or family members about this case. Pass information only through the official channel shown below. In an emergency, call 999.</div>
+<div id="appealSection" class="block" hidden><h2>Police appeal</h2><div id="appealBody"></div></div>
+<div id="backgroundSection" class="block" hidden><h2>Case background</h2><div id="backgroundBody"></div></div>
+<div id="investigationSection" class="block" hidden><h2>Police investigation</h2><div id="investigationBody"></div></div>
+<div id="timelineSection" class="block" hidden><h2>Chronology</h2><ol id="timelineBody" class="timeline"></ol></div>
+<div id="evidenceSection" class="block" hidden><h2>Evidence and records</h2><div id="evidenceBody"></div></div>
+<div id="courtSection" class="block" hidden><h2>Court proceedings</h2><div id="courtBody"></div></div>
+<div id="unresolvedSection" class="block" hidden><h2>What remains unanswered</h2><div id="unresolvedBody"></div></div>
+<div id="audioSection" class="block" hidden><h2>Audio investigations</h2><div id="audioBody"></div></div>
+<div id="updatesSection" class="block" hidden><h2>Case updates</h2><div id="updatesBody"></div></div>
+<div id="sourcesSection" class="block" hidden><h2>Sources and references</h2><ol id="sourcesBody" class="sources"></ol></div>
+</div>
+<footer><a href="uk-case-appeal-index.html">UK Case &amp; Appeal Index</a> · <a href="membership.html">Membership</a> · <a href="index.html">Dark Case Audio</a><br>© Dark Case Audio / Dark Case Productions</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const SUPABASE_URL="https://inhiiamepxwjtfyqlqir.supabase.co";
+const SUPABASE_KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const slug=new URLSearchParams(location.search).get("case");
+const gate=document.getElementById("accessGate"),content=document.getElementById("memberContent");
+const labels={active_police_appeal:"Active police appeal",ongoing_investigation:"Ongoing investigation",unsolved_historic:"Unsolved / historic",solved_conviction:"Solved / conviction",conviction_quashed_review:"Conviction quashed / review",archived_closed:"Archived / closed"};
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(v){if(!v)return "Not recorded";const d=new Date(v);return isNaN(d)?"Not recorded":d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
+function textSection(sec,body,value){if(!value)return;document.getElementById(sec).hidden=false;document.getElementById(body).innerHTML='<p>'+esc(value).replace(/\n/g,"</p><p>")+'</p>';}
+function link(url,label){try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))return esc(label);return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}catch(e){return esc(label);}}
+function showGate(){gate.hidden=false;content.hidden=true;}
+function showContent(){gate.hidden=true;content.hidden=false;}
+async function load(){
+if(!slug){document.getElementById("caseTitle").textContent="Case not found";document.getElementById("caseSummary").textContent="No case reference was supplied.";return;}
+const {data:c,error}=await client.from("uk_case_appeal_cases").select("*").eq("slug",slug).in("publish_state",["published","archived"]).maybeSingle();
+if(error||!c){document.getElementById("caseTitle").textContent="Case file unavailable";document.getElementById("caseSummary").textContent="This case may not have been published, or the record could not be loaded.";return;}
+document.title=c.title+" | UK Case & Appeal Index";
+document.getElementById("caseTitle").textContent=c.title;
+document.getElementById("caseSummary").textContent=c.summary||"";
+document.getElementById("caseLocation").textContent=[c.general_location,c.region,c.nation].filter(Boolean).join(" · ");
+document.getElementById("caseStatus").textContent=labels[c.case_status]||"Status under review";
+document.getElementById("checkedDate").textContent="Last checked: "+fmt(c.last_checked_at);
+document.getElementById("updatedDate").textContent="Last updated: "+fmt(c.last_updated_at);
+const [contentRes,appealRes,timeRes,sourceRes,updateRes,audioRes]=await Promise.all([
+client.from("uk_case_appeal_content").select("*").eq("case_id",c.id).maybeSingle(),
+client.from("uk_case_appeal_appeals").select("*").eq("case_id",c.id).eq("is_public",true).order("appeal_published_at",{ascending:false}),
+client.from("uk_case_appeal_timeline").select("*").eq("case_id",c.id).eq("is_public",true).order("event_date",{ascending:true}),
+client.from("uk_case_appeal_sources").select("*").eq("case_id",c.id).eq("is_public",true).order("publication_date",{ascending:false}),
+client.from("uk_case_appeal_updates").select("*").eq("case_id",c.id).eq("is_public",true).order("created_at",{ascending:false}),
+client.from("uk_case_appeal_audio").select("*").eq("case_id",c.id).eq("is_published",true).order("display_order",{ascending:true})
+]);
+const d=contentRes.data||{};
+textSection("backgroundSection","backgroundBody",d.background);
+textSection("investigationSection","investigationBody",d.investigation_summary);
+textSection("evidenceSection","evidenceBody",d.evidence_and_records);
+textSection("courtSection","courtBody",d.court_history);
+textSection("unresolvedSection","unresolvedBody",d.unresolved_questions);
+const appeals=appealRes.data||[];
+if(appeals.length){
+document.getElementById("appealSection").hidden=false;
+document.getElementById("appealBody").innerHTML=appeals.map(a=>'<div class="appeal"><p><strong>'+esc(a.appeal_title||"Police appeal")+'</strong></p><p>'+esc(a.public_request||"")+'</p><p>Force: '+esc(a.police_force||c.police_force||"Not recorded")+' · Appeal date: '+esc(fmt(a.appeal_published_at))+' · Status: '+esc(a.appeal_status||"Not recorded")+'</p>'+(a.force_reference?'<p>Reference: '+esc(a.force_reference)+'</p>':'')+(a.reward_text?'<p>Reward: '+esc(a.reward_text)+'</p>':'')+(a.official_url?'<p>Official information: '+link(a.official_url,"View the police appeal")+'</p>':'')+(a.contact_url?'<p>Reporting route: '+link(a.contact_url,"Contact the investigating force")+'</p>':'')+'</div>').join("");
+}
+const timeline=timeRes.data||[];
+if(timeline.length){document.getElementById("timelineSection").hidden=false;document.getElementById("timelineBody").innerHTML=timeline.map(x=>'<li><time>'+esc(fmt(x.event_date))+(x.date_precision==="approximate"?" (approximate)":"")+'</time><div>'+esc(x.event_text)+'</div><small>'+esc(x.attribution_type||"Source attribution not recorded")+'</small></li>').join("");}
+const sources=sourceRes.data||[];
+if(sources.length){document.getElementById("sourcesSection").hidden=false;document.getElementById("sourcesBody").innerHTML=sources.map(x=>'<li><strong>'+esc(x.title)+'</strong> — '+esc(x.publisher||"Publisher not recorded")+' ('+esc(fmt(x.publication_date))+')<br>'+link(x.url,"Open source")+(x.supports_claim?'<br>'+esc(x.supports_claim):"")+'</li>').join("");}
+const updates=updateRes.data||[];
+if(updates.length){document.getElementById("updatesSection").hidden=false;document.getElementById("updatesBody").innerHTML=updates.map(x=>'<p><strong>'+esc(fmt(x.created_at))+'</strong><br>'+esc(x.change_summary)+'</p>').join("");}
+const audios=audioRes.data||[];
+if(audios.length){document.getElementById("audioSection").hidden=false;document.getElementById("audioBody").innerHTML=audios.map(a=>'<article><h3>'+esc(a.episode_title)+'</h3><p>'+esc(a.description||"")+'</p>'+(a.audio_url?'<audio controls preload="none" src="'+esc(a.audio_url)+'"></audio>':'')+'</article>').join("");}
+}
+async function check(){
+const {data,error}=await client.auth.getSession();
+if(error||!data.session){showGate();return;}
+showContent();await load();
+}
+client.auth.onAuthStateChange(function(event,session){if(session){showContent();load();}else{showGate();}});
+check();
+})();
+</script>
+</body>
+</html>
