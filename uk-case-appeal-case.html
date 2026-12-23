@@ -55,6 +55,7 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;",
 function fmt(v){if(!v)return "Not recorded";const d=new Date(v);return isNaN(d)?"Not recorded":d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
 function textSection(sec,body,value){if(!value)return;document.getElementById(sec).hidden=false;document.getElementById(body).innerHTML='<p>'+esc(value).replace(/\n/g,"</p><p>")+'</p>';}
 function link(url,label){try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))return esc(label);return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}catch(e){return esc(label);}}
+function safeMediaUrl(url){try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?esc(u.href):"";}catch(e){return "";}}
 function showGate(){gate.hidden=false;content.hidden=true;}
 function showContent(){gate.hidden=true;content.hidden=false;}
 async function load(){
@@ -94,7 +95,7 @@ if(sources.length){document.getElementById("sourcesSection").hidden=false;docume
 const updates=updateRes.data||[];
 if(updates.length){document.getElementById("updatesSection").hidden=false;document.getElementById("updatesBody").innerHTML=updates.map(x=>'<p><strong>'+esc(fmt(x.created_at))+'</strong><br>'+esc(x.change_summary)+'</p>').join("");}
 const audios=audioRes.data||[];
-if(audios.length){document.getElementById("audioSection").hidden=false;document.getElementById("audioBody").innerHTML=audios.map(a=>'<article><h3>'+esc(a.episode_title)+'</h3><p>'+esc(a.description||"")+'</p>'+(a.audio_url?'<audio controls preload="none" src="'+esc(a.audio_url)+'"></audio>':'')+'</article>').join("");}
+if(audios.length){document.getElementById("audioSection").hidden=false;document.getElementById("audioBody").innerHTML=audios.map(a=>'<article><h3>'+esc(a.episode_title)+'</h3><p>'+esc(a.description||"")+'</p>'+(safeMediaUrl(a.audio_url)?'<audio controls preload="none" src="'+safeMediaUrl(a.audio_url)+'"></audio>':'')+'</article>').join("");}
 }
 async function check(){
 const loginLink=document.getElementById("memberLoginLink");
