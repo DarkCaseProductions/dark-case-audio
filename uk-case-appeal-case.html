@@ -60,15 +60,8 @@ function showGate(){gate.hidden=false;content.hidden=true;}
 function showContent(){gate.hidden=true;content.hidden=false;}
 async function load(){
 if(!slug){document.getElementById("caseTitle").textContent="Case not found";document.getElementById("caseSummary").textContent="No case reference was supplied.";return;}
-const adminCheck=await client.rpc("is_mystery_room_admin");
-const isAdmin=!adminCheck.error&&adminCheck.data===true;
-let caseQuery=client.from("uk_case_appeal_cases").select("*").eq("slug",slug);
-if(!isAdmin)caseQuery=caseQuery.in("publish_state",["published","archived"]);
-const {data:c,error}=await caseQuery.maybeSingle();
+const {data:c,error}=await client.from("uk_case_appeal_cases").select("*").eq("slug",slug).in("publish_state",["published","archived"]).maybeSingle();
 if(error||!c){document.getElementById("caseTitle").textContent="Case file unavailable";document.getElementById("caseSummary").textContent="This case may not have been published, or the record could not be loaded.";return;}
-if(isAdmin&&c.publish_state!=="published"&&c.publish_state!=="archived"){
-const preview=document.createElement("div");preview.className="notice";preview.textContent="ADMIN PREVIEW — this case is not published to members.";document.querySelector(".hero").after(preview);
-}
 document.title=c.title+" | UK Case & Appeal Index";
 document.getElementById("caseTitle").textContent=c.title;
 document.getElementById("caseSummary").textContent=c.summary||"";
