@@ -1,0 +1,306 @@
+-- UK Case & Appeal Index: isolated schema foundation
+-- Preview feature: feature/uk-case-appeal-index-foundation
+-- REVIEW ONLY. This file has not been applied to the production Supabase database.
+-- Access model: a signed-in Dark Case Audio account (free membership) is required to read published case material.
+-- No Dark Case Plus subscription is required. Anonymous/anon access is explicitly revoked.
+-- Admin writes use the existing private.is_mystery_room_admin() allowlist function already used by Mystery Room.
+-- Before applying, review this SQL against the current project schema and confirm the shared admin allowlist is appropriate.
+
+begin;
+
+create table if not exists public.uk_case_appeal_cases (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  title text not null,
+  summary text not null,
+  case_type text not null,
+  case_status text not null check (case_status in (
+    'active_police_appeal','ongoing_investigation','unsolved_historic',
+    'solved_conviction','conviction_quashed_review','archived_closed'
+  )),
+  nation text not null check (nation in ('England','Wales','Scotland','Northern Ireland')),
+  region text,
+  general_location text,
+  police_force text,
+  incident_start date,
+  incident_end date,
+  latest_appeal_date date,
+  primary_appeal_url text,
+  last_checked_at date,
+  last_updated_at timestamptz not null default now(),
+  keywords text[] not null default '{}',
+  hero_image_url text,
+  image_credit text,
+  publish_state text not null default 'draft' check (publish_state in (
+    'draft','researching','fact_checked','legal_review','approved',
+    'published','needs_recheck','archived'
+  )),
+  editorial_approved boolean not null default false,
+  legal_reviewed boolean not null default false,
+  media_rights_checked boolean not null default false,
+  featured boolean not null default false,
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (incident_end is null or incident_start is null or incident_end >= incident_start)
+);
+
+create table if not exists public.uk_case_appeal_content (
+  case_id uuid primary key references public.uk_case_appeal_cases(id) on delete cascade,
+  background text,
+  investigation_summary text,
+  evidence_and_records text,
+  court_history text,
+  unresolved_questions text,
+  victim_context text,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_appeals (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  police_force text,
+  appeal_title text not null,
+  public_request text,
+  appeal_published_at date,
+  force_reference text,
+  reward_text text,
+  official_url text,
+  contact_url text,
+  appeal_status text not null default 'needs_recheck' check (appeal_status in ('active','superseded','closed','withdrawn','needs_recheck')),
+  is_public boolean not null default false,
+  last_checked_at date,
+  superseded_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_sources (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  publisher text,
+  title text not null,
+  source_type text not null default 'other' check (source_type in ('police','court','oversight','news','other')),
+  publication_date date,
+  event_date_if_known date,
+  url text not null,
+  accessed_at timestamptz not null default now(),
+  supports_claim text,
+  is_public boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_timeline (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  source_id uuid references public.uk_case_appeal_sources(id) on delete set null,
+  event_date date,
+  date_precision text not null default 'exact' check (date_precision in ('exact','approximate','date_range','unknown')),
+  event_text text not null,
+  attribution_type text not null default 'Not established',
+  display_order integer not null default 0,
+  is_public boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_media (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  media_type text not null check (media_type in ('image','video','document','other')),
+  url text not null,
+  caption text,
+  credit text,
+  permission_status text not null default 'not_checked',
+  licence text,
+  is_public boolean not null default false,
+  display_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_audio (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  series_title text,
+  episode_title text not null,
+  episode_number integer,
+  description text,
+  narrator text,
+  duration_seconds integer,
+  audio_url text,
+  release_date date,
+  is_published boolean not null default false,
+  display_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_updates (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  change_summary text not null,
+  is_public boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+-- Internal-only editorial material. Never exposed to ordinary members.
+create table if not exists public.uk_case_appeal_editorial_notes (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid not null references public.uk_case_appeal_cases(id) on delete cascade,
+  note_type text not null default 'editorial',
+  note_text text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.uk_case_appeal_audit_log (
+  id uuid primary key default gen_random_uuid(),
+  case_id uuid references public.uk_case_appeal_cases(id) on delete set null,
+  action text not null,
+  detail jsonb not null default '{}'::jsonb,
+  actor_id uuid,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists uk_case_appeal_cases_feed_idx
+  on public.uk_case_appeal_cases (publish_state, latest_appeal_date desc, last_updated_at desc);
+create index if not exists uk_case_appeal_cases_filters_idx
+  on public.uk_case_appeal_cases (nation, case_status, case_type);
+create index if not exists uk_case_appeal_appeals_case_date_idx
+  on public.uk_case_appeal_appeals (case_id, appeal_published_at desc);
+create index if not exists uk_case_appeal_sources_case_idx
+  on public.uk_case_appeal_sources (case_id, publication_date desc);
+create index if not exists uk_case_appeal_timeline_case_idx
+  on public.uk_case_appeal_timeline (case_id, event_date, display_order);
+create index if not exists uk_case_appeal_updates_case_idx
+  on public.uk_case_appeal_updates (case_id, created_at desc);
+
+-- Require an authenticated/free member account for all reads. No anonymous access.
+alter table public.uk_case_appeal_cases enable row level security;
+alter table public.uk_case_appeal_content enable row level security;
+alter table public.uk_case_appeal_appeals enable row level security;
+alter table public.uk_case_appeal_sources enable row level security;
+alter table public.uk_case_appeal_timeline enable row level security;
+alter table public.uk_case_appeal_media enable row level security;
+alter table public.uk_case_appeal_audio enable row level security;
+alter table public.uk_case_appeal_updates enable row level security;
+alter table public.uk_case_appeal_editorial_notes enable row level security;
+alter table public.uk_case_appeal_audit_log enable row level security;
+
+revoke all on table public.uk_case_appeal_cases, public.uk_case_appeal_content,
+  public.uk_case_appeal_appeals, public.uk_case_appeal_sources,
+  public.uk_case_appeal_timeline, public.uk_case_appeal_media,
+  public.uk_case_appeal_audio, public.uk_case_appeal_updates,
+  public.uk_case_appeal_editorial_notes, public.uk_case_appeal_audit_log from anon;
+
+grant select, insert, update, delete on table public.uk_case_appeal_cases,
+  public.uk_case_appeal_content, public.uk_case_appeal_appeals,
+  public.uk_case_appeal_sources, public.uk_case_appeal_timeline,
+  public.uk_case_appeal_media, public.uk_case_appeal_audio,
+  public.uk_case_appeal_updates, public.uk_case_appeal_editorial_notes,
+  public.uk_case_appeal_audit_log to authenticated;
+
+create policy "Members can read published case records"
+on public.uk_case_appeal_cases for select to authenticated
+using (auth.uid() is not null and publish_state in ('published','archived'));
+
+create policy "Members can read published case content"
+on public.uk_case_appeal_content for select to authenticated
+using (exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+create policy "Members can read public appeals"
+on public.uk_case_appeal_appeals for select to authenticated
+using (is_public and exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+create policy "Members can read public sources"
+on public.uk_case_appeal_sources for select to authenticated
+using (is_public and exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+create policy "Members can read public chronology"
+on public.uk_case_appeal_timeline for select to authenticated
+using (is_public and exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+create policy "Members can read public media"
+on public.uk_case_appeal_media for select to authenticated
+using (is_public and exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+create policy "Members can read published audio"
+on public.uk_case_appeal_audio for select to authenticated
+using (is_published and exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+create policy "Members can read public updates"
+on public.uk_case_appeal_updates for select to authenticated
+using (is_public and exists (
+  select 1 from public.uk_case_appeal_cases c
+  where c.id = case_id and c.publish_state in ('published','archived')
+));
+
+-- The existing private allowlist is the verified Dark Case Audio administrator gate.
+-- Admin writes are restricted to authenticated users in that allowlist.
+create policy "Index administrators manage case records"
+on public.uk_case_appeal_cases for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage case content"
+on public.uk_case_appeal_content for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage appeals"
+on public.uk_case_appeal_appeals for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage sources"
+on public.uk_case_appeal_sources for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage chronology"
+on public.uk_case_appeal_timeline for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage media"
+on public.uk_case_appeal_media for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage audio"
+on public.uk_case_appeal_audio for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage updates"
+on public.uk_case_appeal_updates for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage editorial notes"
+on public.uk_case_appeal_editorial_notes for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+create policy "Index administrators manage audit log"
+on public.uk_case_appeal_audit_log for all to authenticated
+using ((select private.is_mystery_room_admin()))
+with check ((select private.is_mystery_room_admin()));
+
+commit;
