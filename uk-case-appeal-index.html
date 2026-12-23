@@ -96,11 +96,11 @@ if(!cases.length){grid.innerHTML='<div class="empty"><strong>The index is ready 
 }
 async function checkSession(){
 const {data,error}=await client.auth.getSession();
-if(error||!data.session){showGate();return;}
+if(error||!data.session||data.session.user.is_anonymous){showGate();return;}
 showMember();loadCases();
 }
 ["search","nation","caseType","status"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-client.auth.onAuthStateChange(function(event,session){if(session){showMember();loadCases();}else{cases=[];showGate();}});
+client.auth.onAuthStateChange(function(event,session){if(session&&!session.user.is_anonymous){showMember();loadCases();}else{cases=[];showGate();}});
 checkSession();
 })();
 </script>
