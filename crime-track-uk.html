@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CrimeTrack UK by Dark Case Audio: a member-access library of UK police appeals, criminal investigations and source-led case histories.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://darkcaseaudio.com/crime-track-uk.html">
+<title>CrimeTrack UK | Dark Case Audio</title>
+<style>
+:root{--bg:#090d12;--panel:#111923;--panel2:#151f2b;--line:#303e4b;--text:#edf1f4;--muted:#aeb9c5;--gold:#c5a875;--gold2:#e1cfaa;--steel:#8091a4;--green:#8ca99a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -12%,#25313d 0,#0b1017 38%,#070a0e 78%);color:var(--text);font:16px/1.65 Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:var(--gold2)}.wrap{width:min(1180px,92%);margin:auto;padding:22px 0 58px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.back{color:#d5dce3;text-decoration:none;font-weight:700}.back:hover{color:var(--gold2)}.parent{color:#9ba8b5;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:24px 0 22px;padding:clamp(28px,5vw,62px);border:1px solid #40505f;border-radius:18px;background:linear-gradient(110deg,rgba(9,14,20,.98) 0%,rgba(17,28,40,.96) 57%,rgba(21,33,45,.86) 100%);box-shadow:0 24px 65px #0008}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(197,168,117,.08) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(197,168,117,.08) 50%,transparent 50.2%);background-size:72px 72px;mask-image:linear-gradient(110deg,black,transparent 80%);opacity:.8}
+.hero:after{content:"";position:absolute;right:-90px;top:-150px;width:430px;height:430px;border:1px solid rgba(197,168,117,.22);border-radius:50%;box-shadow:0 0 0 28px rgba(197,168,117,.025),0 0 0 58px rgba(197,168,117,.02);pointer-events:none}
+.eyebrow{color:var(--gold2);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:800}.hero h1{font:clamp(2.8rem,7vw,5.7rem)/.94 Georgia,serif;letter-spacing:-2px;margin:17px 0 19px;max-width:780px}.hero p{color:#c4ced8;max-width:690px;font-size:1.05rem;margin:0}.presented{display:inline-flex;align-items:center;gap:10px;margin-top:28px;color:#aeb9c5;font-size:.76rem;letter-spacing:1.7px;text-transform:uppercase}.presented:before{content:"";width:27px;height:1px;background:var(--gold)}
+.gateway,.panel{background:linear-gradient(160deg,#151f2a,#0e151e);border:1px solid var(--line);border-radius:15px;padding:clamp(22px,4vw,34px);box-shadow:0 14px 38px #0005}.gateway{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:25px;align-items:center}.gateway h2,.panel h2{font:1.8rem Georgia,serif;margin:0 0 10px}.gateway p{color:var(--muted);margin:0}.gate-note{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:13px 15px;border-left:2px solid var(--gold);background:rgba(197,168,117,.07);color:#d9dfe5;font-size:.91rem}.gate-side{padding:19px;border:1px solid #455464;border-radius:11px;background:rgba(5,9,14,.34)}.gate-side strong{display:block;font:1.1rem Georgia,serif;margin-bottom:6px}.gate-side span{color:var(--muted);font-size:.87rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:45px;padding:11px 17px;border-radius:7px;text-decoration:none;font-weight:800;font-size:.9rem;border:1px solid #b99b68;background:linear-gradient(135deg,#d3bd91,#a98a59);color:#111;cursor:pointer}.btn.secondary{background:transparent;border-color:#586878;color:#e8edf1}.btn:hover{filter:brightness(1.08)}
+#memberApp{display:none}.member-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:30px 0 17px}.member-top h2{font:2rem Georgia,serif;margin:0}.member-top p{color:var(--muted);margin:0}.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(130px,1fr));gap:10px;margin:17px 0 21px}.filters input,.filters select{width:100%;min-width:0;padding:12px 13px;border:1px solid #3d4a58;border-radius:8px;background:#0b1118;color:#eef2f5;font:inherit}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}.case-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:linear-gradient(180deg,#172330,#101822);border:1px solid #354453;border-radius:13px}.case-card:hover{border-color:#8c7958;transform:translateY(-2px);transition:.18s}.case-image{height:145px;background:linear-gradient(135deg,#253341,#121a23);background-position:center;background-size:cover;display:flex;align-items:flex-end;padding:12px}.status{display:inline-block;background:#0a1119e8;border:1px solid #68798a;border-radius:3px;padding:4px 8px;color:#e2d4b5;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;font-weight:800}.case-content{padding:17px;display:flex;flex-direction:column;flex:1}.case-content h3{font:1.35rem/1.2 Georgia,serif;margin:0 0 7px}.location{color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin:0 0 9px}.summary{color:#b8c3ce;font-size:.91rem;margin:0 0 17px}.case-foot{border-top:1px solid #303d49;padding-top:11px;margin-top:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#91a0ae;font-size:.75rem}.open-case{color:var(--gold2);font-weight:800;text-decoration:none}.open-case:hover{text-decoration:underline}.empty,.message{padding:20px;border:1px solid #394957;border-radius:10px;color:var(--muted);background:#101923}.message{margin-top:12px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:27px 0}.info-grid article{padding:18px;border:1px solid #2d3b48;border-radius:11px;background:rgba(16,25,35,.75)}.info-grid h3{font:1.12rem Georgia,serif;margin:0 0 7px}.info-grid p{font-size:.87rem;color:var(--muted);margin:0}.smallprint{font-size:.8rem;color:#82909e;margin:24px 0 0}
+footer{margin-top:45px;padding-top:18px;border-top:1px solid #293743;color:#8795a3;font-size:.82rem}footer a{color:#c6b38f;text-decoration:none}
+@media(max-width:780px){.gateway{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.info-grid{grid-template-columns:1fr}.hero:after{right:-240px;opacity:.5}}
+@media(max-width:460px){.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.wrap{width:94%;padding-top:15px}.hero{border-radius:13px}.hero h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="topline"><a class="back" href="index.html">← Dark Case Audio</a><span class="parent">A Dark Case Audio project</span></div>
+ <section class="hero">
+  <div class="eyebrow">UK cases · Police appeals · Investigations</div>
+  <h1>CrimeTrack UK</h1>
+  <p>A carefully sourced record of criminal investigations across England, Wales, Scotland and Northern Ireland. Follow current police appeals, explore case histories and see where the official record leaves questions unanswered.</p>
+  <div class="presented">Presented by Dark Case Audio</div>
+ </section>
+ <section id="memberGate" class="gateway" aria-labelledby="gateTitle">
+  <div>
+   <div class="eyebrow">Free member access</div>
+   <h2 id="gateTitle">CrimeTrack UK is for Dark Case Audio members</h2>
+   <p>Create a free Dark Case Audio account to enter the CrimeTrack UK case library. There is no charge and you do not need Dark Case Plus. Existing members can sign in with their current account.</p>
+   <div class="gate-note"><span aria-hidden="true">◆</span><span>Membership is required to read CrimeTrack UK case pages and appeal records. CrimeTrack UK does not receive tips or evidence; members are directed to the official reporting channel for each appeal.</span></div>
+   <div class="actions"><a class="btn" href="membership.html?return=crime-track-uk.html">Create free membership</a><a class="btn secondary" href="membership.html?return=crime-track-uk.html">Member sign in</a></div>
+  </div>
+  <aside class="gate-side"><strong>One free account</strong><span>Your existing Dark Case Audio membership gives you access. No separate CrimeTrack account, Plus subscription or payment is required.</span></aside>
+ </section>
+ <section id="memberApp">
+  <div class="member-top"><div><div class="eyebrow">Member case library</div><h2>Browse UK cases and appeals</h2><p>Search cases and filter by nation, category and current status.</p></div><a class="back" href="membership.html">Account & membership ↗</a></div>
+  <div class="filters">
+   <input id="search" type="search" placeholder="Search case, place, year, force or keyword" aria-label="Search CrimeTrack UK">
+   <select id="nation" aria-label="Filter by UK nation"><option value="">All UK nations</option><option>England</option><option>Wales</option><option>Scotland</option><option>Northern Ireland</option></select>
+   <select id="caseType" aria-label="Filter by case type"><option value="">All case types</option><option value="murder">Murder</option><option value="missing_person">Missing person</option><option value="serious_assault">Serious assault</option><option value="robbery">Robbery</option><option value="sexual_offence">Sexual offence</option><option value="fraud">Fraud</option><option value="organised_crime">Organised crime</option><option value="other">Other</option></select>
+   <select id="status" aria-label="Filter by case status"><option value="">All statuses</option><option value="active_police_appeal">Active police appeal</option><option value="ongoing_investigation">Ongoing investigation</option><option value="unsolved_historic">Unsolved / historic</option><option value="solved_conviction">Solved / conviction</option><option value="conviction_quashed_review">Conviction quashed / review</option><option value="archived_closed">Archived / closed</option></select>
+  </div>
+  <div id="caseGrid" class="case-grid"></div>
+  <p class="smallprint">Case details are for information. Always use the linked police or recognised reporting channel to pass on information. In an emergency, call 999.</p>
+ </section>
+ <div class="info-grid">
+  <article><h3>UK-wide coverage</h3><p>Cases from England, Wales, Scotland and Northern Ireland, with the responsible jurisdiction identified.</p></article>
+  <article><h3>Source-led records</h3><p>Dates, police appeals, court outcomes and updates are attributed to the records that support them.</p></article>
+  <article><h3>Official reporting routes</h3><p>CrimeTrack UK is not a tip line. Any information should go directly to the force or official channel named on the case page.</p></article>
+ </div>
+ <footer><a href="index.html">Dark Case Audio</a> · CrimeTrack UK is an independent information project and is not a police service or an official police website.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const URL="https://inhiiamepxwjtfyqlqir.supabase.co";
+ const KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
+ const client=window.supabase.createClient(URL,KEY);
+ const gate=document.getElementById("memberGate"),app=document.getElementById("memberApp"),grid=document.getElementById("caseGrid");
+ const search=document.getElementById("search"),nation=document.getElementById("nation"),type=document.getElementById("caseType"),status=document.getElementById("status");
+ let cases=[];
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const human=v=>String(v||"").replaceAll("_"," ").replace(/\b\w/g,x=>x.toUpperCase());
+ function draw(){
+  const q=search.value.trim().toLocaleLowerCase("en-GB");
+  const rows=cases.filter(c=>{
+   const hay=[c.title,c.subtitle,c.summary,c.general_location,c.region,c.police_force,c.nation,c.incident_start].join(" ").toLocaleLowerCase("en-GB");
+   return (!q||hay.includes(q))&&(!nation.value||c.nation===nation.value)&&(!type.value||c.case_type===type.value)&&(!status.value||c.status===status.value);
+  });
+  if(!rows.length){grid.innerHTML='<div class="empty">No cases match those filters. Try a wider search.</div>';return;}
+  grid.innerHTML=rows.map(c=>{
+   const art=c.hero_image_url?'style="background-image:linear-gradient(0deg,#07101bd9,transparent 78%),url(&quot;'+esc(c.hero_image_url)+'&quot;)"':'';
+   const when=c.last_updated_at?new Date(c.last_updated_at).toLocaleDateString("en-GB"):"";
+   const place=[c.general_location,c.nation].filter(Boolean).join(" · ");
+   return '<article class="case-card"><div class="case-image" '+art+'><span class="status">'+esc(human(c.status))+'</span></div><div class="case-content"><h3>'+esc(c.title)+'</h3><p class="location">'+esc(place)+'</p><p class="summary">'+esc(c.summary)+'</p><div class="case-foot"><span>'+(when?'Updated '+esc(when):'')+'</span><a class="open-case" href="crime-track-case.html?case='+encodeURIComponent(c.slug)+'">Open case →</a></div></div></article>';
+  }).join("");
+ }
+ async function enter(){
+  const sr=await client.auth.getSession();
+  const user=sr.data&&sr.data.session&&sr.data.session.user;
+  if(!user){gate.style.display="grid";app.style.display="none";return;}
+  gate.style.display="none";app.style.display="block";
+  grid.innerHTML='<div class="empty">Loading the case library…</div>';
+  const r=await client.from("crime_track_cases").select("slug,title,subtitle,summary,case_type,status,nation,region,general_location,incident_start,police_force,last_updated_at,hero_image_url").eq("publish_status","published").order("latest_appeal_date",{ascending:false,nullsFirst:false}).order("last_updated_at",{ascending:false});
+  if(r.error){grid.innerHTML='<div class="empty">The member case library is not available yet. Please try again later.</div>';return;}
+  cases=r.data||[];draw();
+ }
+ [search,nation,type,status].forEach(el=>el.addEventListener("input",draw));
+ client.auth.onAuthStateChange((_event,session)=>{if(session)enter();else{gate.style.display="grid";app.style.display="none";}});
+ enter();
+})();
+</script>
+</body>
+</html>
