@@ -640,6 +640,8 @@ Your browser does not support the audio player.
 <div class="sectionhead"><h2>🕵️ Crime Audiobooks</h2><p>True crime, real cases and criminal investigations.</p></div>
 <div class="grid">
 
+<article id="audio-bagby-a-case-across-two-borders" class="card product"><img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Dark%20Case%20Audio_%20Bagby%20Across%20Borders.jpg" alt="Bagby: A Case Across Two Borders audiobook cover"><span class="badge">Audiobook</span><h3>Bagby: A Case Across Two Borders</h3><p class="meta"><b>Narrated by Richard Victory</b></p><p class="desc">A devastating true-crime documentary following the murder of Andrew Bagby and the events that unfolded across the United States and Canada. The series traces the investigation, the custody battle involving his young son Zachary, and the legal proceedings that drew international attention. It also examines the findings of a major public review and the failures that prompted lasting changes to Canadian law.</p><p class="price">£1.99</p><a class="button" href="https://buy.stripe.com/cNi14ngjufSj4Dl00Q8Vi0E">Buy audiobook · £1.99</a></article>
+
 <article id="audio-bought-groomed-and-exploited" class="card product"><img src="https://raw.githubusercontent.com/DarkCaseProductions/dark-case-audio/main/Bought%2C%20Groomed%20and%20Exploited.png" alt="Bought, Groomed and Exploited"><span class="badge">Audiobook</span><h3>Bought, Groomed and Exploited</h3><p class="meta"><b>Narrated by Brenda C. Eppley</b></p><p class="desc">From Cardiff and North Wales to towns across England and Scotland, this true-crime series exposes how criminal gangs exploit children and vulnerable adults across the UK. Through real police investigations and court cases, it follows the recruitment of young drug runners, the use of threats and manufactured debts, the takeover of vulnerable people’s homes, and the exploitation of workers through forced labour and modern slavery. Above all, it looks beyond those caught on the streets to examine the people organising the operations, controlling the money and profiting from the abuse.</p>
 <div class="audiobook-sample"><p class="sample-heading">Listen to a sample</p><audio controls preload="metadata" aria-label="Listen to a sample of Bought, Groomed and Exploited"><source src="https://inhiiamepxwjtfyqlqir.supabase.co/storage/v1/object/public/audiobook-samples/Bought%2C%20Groomed%20and%20Exploited%20Sample.mp3" type="audio/mpeg">Your browser does not support the audio player.</audio><p class="sample-note">Hear a preview before you buy.</p></div><p class="price">£2.99</p><a class="button" href="https://buy.stripe.com/bJeaEXd7i0Xp7Px9Bq8Vi0D">Buy audiobook · £2.99</a></article>
 
@@ -840,6 +842,7 @@ Your browser does not support the audio player.
 
     // Dark Case Plus downloads directly from the main audiobook catalogue.
     var plusTitles = {
+      "bagby: a case across two borders":"Bagby: A Case Across Two Borders",
       "consumed by fire — the human combustion mystery":"Consumed by Fire — The Human Combustion Mystery",
       "the haunted places":"The Haunted Places",
       "the paranormal evidence room":"The Paranormal Evidence Room",
@@ -1234,7 +1237,7 @@ audio.addEventListener("timeupdate",function(){if(isFinite(audio.duration)&&audi
       var box=document.createElement("div");box.className="dca-share-box";
       var label=document.createElement("label");label.textContent="Direct link to this item";
       var field=document.createElement("input");field.className="dca-share-url";field.type="text";field.readOnly=true;
-      field.value=card.id==="audio-the-haunted-places"?"https://darkcaseaudio.com/audio-the-haunted-places.html":"https://darkcaseaudio.com/#"+encodeURIComponent(card.id);
+      field.value=card.id==="audio-the-haunted-places"?"https://darkcaseaudio.com/audio-the-haunted-places.html":card.id==="audio-bagby-a-case-across-two-borders"?"https://darkcaseaudio.com/share/audio-bagby-a-case-across-two-borders.html":"https://darkcaseaudio.com/#"+encodeURIComponent(card.id);
       field.setAttribute("aria-label","Direct link to "+heading.textContent.trim());
       field.addEventListener("click",function(){field.select();});
       var button=document.createElement("button");button.type="button";button.className="dca-share-copy";button.textContent="Copy link";
