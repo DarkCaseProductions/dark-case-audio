@@ -51,6 +51,7 @@ const CATALOG: Record<string,string> = {
   "A Story of Lies: The Eleanor Williams Case": "A Story of Lies_ The Eleanor Williams Case.zip",
   "The Haunted Places": "Dark Case_ Haunted Places.zip",
   "Dark Case Cryptozoology — Case Files": "DARK CASE CRYPTOZOOLOGY.zip",
+  "Bagby: A Case Across Two Borders": "Bagby.zip",
   "Bought, Groomed and Exploited": "Bought, Groomed and Exploited.zip"
 };
 
