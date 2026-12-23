@@ -1,10 +1,11 @@
 -- UK Case & Appeal Index: isolated schema foundation
 -- Preview feature: feature/uk-case-appeal-index-foundation
 -- REVIEW ONLY. This file has not been applied to the production Supabase database.
--- Access model: a signed-in Dark Case Audio account (free membership) is required to read published case material.
--- No Dark Case Plus subscription is required. Anonymous/anon access is explicitly revoked.
--- Admin writes use the existing private.is_mystery_room_admin() allowlist function already used by Mystery Room.
--- Before applying, review this SQL against the current project schema and confirm the shared admin allowlist is appropriate.
+-- Access model: any signed-in Dark Case Audio free member can read published case material.
+-- No Dark Case Plus subscription is required. Anonymous/anon access is revoked.
+-- There is no web admin/editor page and no member write permission.
+-- The owner alone authorises edits through ChatGPT connected maintenance actions.
+-- Those actions use privileged project access; never expose service-role credentials in browser code.
 
 begin;
 
@@ -185,18 +186,20 @@ alter table public.uk_case_appeal_updates enable row level security;
 alter table public.uk_case_appeal_editorial_notes enable row level security;
 alter table public.uk_case_appeal_audit_log enable row level security;
 
+-- Website members receive read-only access to published material.
+-- There is no browser-based editor or admin account for this feature.
 revoke all on table public.uk_case_appeal_cases, public.uk_case_appeal_content,
   public.uk_case_appeal_appeals, public.uk_case_appeal_sources,
   public.uk_case_appeal_timeline, public.uk_case_appeal_media,
   public.uk_case_appeal_audio, public.uk_case_appeal_updates,
-  public.uk_case_appeal_editorial_notes, public.uk_case_appeal_audit_log from anon;
+  public.uk_case_appeal_editorial_notes, public.uk_case_appeal_audit_log
+  from anon, authenticated;
 
-grant select, insert, update, delete on table public.uk_case_appeal_cases,
+grant select on table public.uk_case_appeal_cases,
   public.uk_case_appeal_content, public.uk_case_appeal_appeals,
   public.uk_case_appeal_sources, public.uk_case_appeal_timeline,
   public.uk_case_appeal_media, public.uk_case_appeal_audio,
-  public.uk_case_appeal_updates, public.uk_case_appeal_editorial_notes,
-  public.uk_case_appeal_audit_log to authenticated;
+  public.uk_case_appeal_updates to authenticated;
 
 create policy "Members can read published case records"
 on public.uk_case_appeal_cases for select to authenticated
@@ -251,56 +254,9 @@ using (is_public and exists (
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
 
--- The existing private allowlist is the verified Dark Case Audio administrator gate.
--- Admin writes are restricted to authenticated users in that allowlist.
-create policy "Index administrators manage case records"
-on public.uk_case_appeal_cases for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage case content"
-on public.uk_case_appeal_content for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage appeals"
-on public.uk_case_appeal_appeals for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage sources"
-on public.uk_case_appeal_sources for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage chronology"
-on public.uk_case_appeal_timeline for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage media"
-on public.uk_case_appeal_media for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage audio"
-on public.uk_case_appeal_audio for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage updates"
-on public.uk_case_appeal_updates for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage editorial notes"
-on public.uk_case_appeal_editorial_notes for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
-
-create policy "Index administrators manage audit log"
-on public.uk_case_appeal_audit_log for all to authenticated
-using ((select private.is_mystery_room_admin()))
-with check ((select private.is_mystery_room_admin()));
+-- No authenticated member has INSERT, UPDATE or DELETE access.
+-- Editorial notes and audit records have no Data API grants or member policies.
+-- Content changes are made only by the owner through explicitly authorised ChatGPT
+-- connected maintenance actions using privileged project access, never from the browser.
 
 commit;
