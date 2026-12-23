@@ -90,7 +90,7 @@ footer{margin-top:45px;padding-top:18px;border-top:1px solid #293743;color:#8795
  async function enter(){
   const sr=await client.auth.getSession();
   const user=sr.data&&sr.data.session&&sr.data.session.user;
-  if(!user){gate.style.display="grid";app.style.display="none";return;}
+  if(!user||user.is_anonymous===true){gate.style.display="grid";app.style.display="none";return;}
   gate.style.display="none";app.style.display="block";
   grid.innerHTML='<div class="empty">Loading the case library…</div>';
   const r=await client.from("crime_track_cases").select("slug,title,subtitle,summary,case_type,status,nation,region,general_location,incident_start,police_force,last_updated_at,hero_image_url").eq("publish_status","published").order("latest_appeal_date",{ascending:false,nullsFirst:false}).order("last_updated_at",{ascending:false});
