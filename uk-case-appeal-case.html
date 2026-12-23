@@ -25,7 +25,7 @@ footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;color:#
 <section id="accessGate" aria-live="polite">
 <h2>Free member access</h2>
 <p>Case files are available to Dark Case Audio members. A free account is sufficient; Dark Case Plus is not required.</p>
-<a class="btn" href="membership.html?return=uk-case-appeal-case.html">Log in or create a free account</a>
+<a class="btn" id="memberLoginLink" href="membership.html?return=uk-case-appeal-case.html">Log in or create a free account</a>
 </section>
 <div id="memberContent" hidden>
 <div class="notice">This is an independent research resource, not a police record or reporting channel. Do not contact suspects, witnesses or family members about this case. Pass information only through the official channel shown below. In an emergency, call 999.</div>
@@ -97,6 +97,8 @@ const audios=audioRes.data||[];
 if(audios.length){document.getElementById("audioSection").hidden=false;document.getElementById("audioBody").innerHTML=audios.map(a=>'<article><h3>'+esc(a.episode_title)+'</h3><p>'+esc(a.description||"")+'</p>'+(a.audio_url?'<audio controls preload="none" src="'+esc(a.audio_url)+'"></audio>':'')+'</article>').join("");}
 }
 async function check(){
+const loginLink=document.getElementById("memberLoginLink");
+if(loginLink&&slug)loginLink.href="membership.html?return="+encodeURIComponent("uk-case-appeal-case.html?case="+slug);
 const {data,error}=await client.auth.getSession();
 if(error||!data.session){showGate();return;}
 showContent();await load();
