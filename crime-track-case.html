@@ -43,7 +43,7 @@
  $("join").href="membership.html?return="+encodeURIComponent(target);
  $("login").href="membership.html?return="+encodeURIComponent(target);
  const sr=await client.auth.getSession(),user=sr.data&&sr.data.session&&sr.data.session.user;
- if(!user)return;
+ if(!user||user.is_anonymous===true)return;
  $("gate").hidden=true;
  $("caseContent").hidden=false;
  const r=await client.from("crime_track_cases").select("*").eq("slug",slug).eq("publish_status","published").maybeSingle();
