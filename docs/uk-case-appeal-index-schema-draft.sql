@@ -174,6 +174,18 @@ create index if not exists uk_case_appeal_timeline_case_idx
 create index if not exists uk_case_appeal_updates_case_idx
   on public.uk_case_appeal_updates (case_id, created_at desc);
 
+-- Cover remaining foreign-key access paths and common admin/history lookups.
+create index if not exists uk_case_appeal_timeline_source_idx
+  on public.uk_case_appeal_timeline (source_id);
+create index if not exists uk_case_appeal_media_case_order_idx
+  on public.uk_case_appeal_media (case_id, display_order);
+create index if not exists uk_case_appeal_audio_case_order_idx
+  on public.uk_case_appeal_audio (case_id, display_order);
+create index if not exists uk_case_appeal_editorial_notes_case_date_idx
+  on public.uk_case_appeal_editorial_notes (case_id, created_at desc);
+create index if not exists uk_case_appeal_audit_log_case_date_idx
+  on public.uk_case_appeal_audit_log (case_id, created_at desc);
+
 -- Require an authenticated/free member account for all reads. No anonymous access.
 alter table public.uk_case_appeal_cases enable row level security;
 alter table public.uk_case_appeal_content enable row level security;
@@ -309,7 +321,16 @@ using (is_public and exists (
 ));
 
 -- No authenticated member has INSERT, UPDATE or DELETE access.
--- Editorial notes and audit records have no Data API grants or member policies.
+-- Explicit deny-all policies are defence in depth for private editor/audit tables.
+create policy "No client access to editorial notes"
+on public.uk_case_appeal_editorial_notes as restrictive for all to anon, authenticated
+using (false) with check (false);
+
+create policy "No client access to audit log"
+on public.uk_case_appeal_audit_log as restrictive for all to anon, authenticated
+using (false) with check (false);
+
+-- These tables still have no table grants for anon/authenticated.
 -- Content changes are made only by the owner through explicitly authorised ChatGPT
 -- connected maintenance actions using privileged project access, never from the browser.
 
