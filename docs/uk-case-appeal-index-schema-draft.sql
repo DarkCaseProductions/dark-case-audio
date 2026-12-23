@@ -193,7 +193,7 @@ revoke all on table public.uk_case_appeal_cases, public.uk_case_appeal_content,
   public.uk_case_appeal_timeline, public.uk_case_appeal_media,
   public.uk_case_appeal_audio, public.uk_case_appeal_updates,
   public.uk_case_appeal_editorial_notes, public.uk_case_appeal_audit_log
-  from anon, authenticated;
+  from PUBLIC, anon, authenticated;
 
 grant select on table public.uk_case_appeal_cases,
   public.uk_case_appeal_content, public.uk_case_appeal_appeals,
@@ -201,9 +201,39 @@ grant select on table public.uk_case_appeal_cases,
   public.uk_case_appeal_media, public.uk_case_appeal_audio,
   public.uk_case_appeal_updates to authenticated;
 
+-- Verify a real, persistent Supabase Auth account, not a temporary anonymous sign-in.
+-- The function lives in the non-exposed private schema and returns only a boolean.
+create or replace function private.is_permanent_member()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from auth.users
+    where id = (select auth.uid())
+      and is_anonymous is false
+  );
+$$;
+
+revoke all on function private.is_permanent_member() from PUBLIC, anon, authenticated;
+grant usage on schema private to authenticated;
+grant execute on function private.is_permanent_member() to authenticated;
+
+-- Restrictive membership checks cannot be bypassed by another permissive SELECT policy.
+create policy "Permanent members only - cases"
+on public.uk_case_appeal_cases as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
+
 create policy "Members can read published case records"
 on public.uk_case_appeal_cases for select to authenticated
-using (auth.uid() is not null and publish_state in ('published','archived'));
+using (publish_state in ('published','archived'));
+
+create policy "Permanent members only - case content"
+on public.uk_case_appeal_content as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
 
 create policy "Members can read published case content"
 on public.uk_case_appeal_content for select to authenticated
@@ -212,12 +242,20 @@ using (exists (
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
 
+create policy "Permanent members only - appeals"
+on public.uk_case_appeal_appeals as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
+
 create policy "Members can read public appeals"
 on public.uk_case_appeal_appeals for select to authenticated
 using (is_public and exists (
   select 1 from public.uk_case_appeal_cases c
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
+
+create policy "Permanent members only - sources"
+on public.uk_case_appeal_sources as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
 
 create policy "Members can read public sources"
 on public.uk_case_appeal_sources for select to authenticated
@@ -226,12 +264,20 @@ using (is_public and exists (
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
 
+create policy "Permanent members only - chronology"
+on public.uk_case_appeal_timeline as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
+
 create policy "Members can read public chronology"
 on public.uk_case_appeal_timeline for select to authenticated
 using (is_public and exists (
   select 1 from public.uk_case_appeal_cases c
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
+
+create policy "Permanent members only - media"
+on public.uk_case_appeal_media as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
 
 create policy "Members can read public media"
 on public.uk_case_appeal_media for select to authenticated
@@ -240,12 +286,20 @@ using (is_public and exists (
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
 
+create policy "Permanent members only - audio"
+on public.uk_case_appeal_audio as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
+
 create policy "Members can read published audio"
 on public.uk_case_appeal_audio for select to authenticated
 using (is_published and exists (
   select 1 from public.uk_case_appeal_cases c
   where c.id = case_id and c.publish_state in ('published','archived')
 ));
+
+create policy "Permanent members only - updates"
+on public.uk_case_appeal_updates as restrictive for select to authenticated
+using ((select private.is_permanent_member()));
 
 create policy "Members can read public updates"
 on public.uk_case_appeal_updates for select to authenticated
