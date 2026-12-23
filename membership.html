@@ -163,7 +163,7 @@ button:hover{filter:brightness(1.12)}
   var allowedReturnPages=["dark-case-investigates.html","mahony-investigation.html","false-accusation-register.html","fair-trial-law-reform.html","crime-track-uk.html"];
   if(allowedReturnPages.includes(requestedReturn)){returnTarget=requestedReturn;}
   else{
-    var caseReturn=requestedReturn.match(/^crime-track-case\\.html\\?case=([a-z0-9-]{1,120})$/i);
+    var caseReturn=requestedReturn.match(/^crime-track-case\.html\?case=([a-z0-9-]{1,120})$/i);
     if(caseReturn){returnTarget="crime-track-case.html?case="+encodeURIComponent(caseReturn[1]);}
   }
 
