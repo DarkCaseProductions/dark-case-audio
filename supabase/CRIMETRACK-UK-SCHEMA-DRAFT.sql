@@ -356,4 +356,18 @@ on private.crime_track_editorial_notes for all to authenticated
 using (private.is_crime_track_admin())
 with check (private.is_crime_track_admin());
 
+
+-- Safe browser-callable status check: returns only a boolean and does not
+-- expose the private admin allowlist or any user identifiers.
+create or replace function public.is_crime_track_admin()
+returns boolean
+language sql
+stable
+set search_path = ''
+as $function$
+  select private.is_crime_track_admin();
+$function$;
+revoke all on function public.is_crime_track_admin() from public, anon;
+grant execute on function public.is_crime_track_admin() to authenticated;
+
 comment on schema private is 'Non-public application data and restricted helper functions.';
