@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>CrimeTrack UK Case | Dark Case Audio</title>
+<style>
+:root{--bg:#090d12;--panel:#121c27;--line:#354452;--text:#edf1f4;--muted:#b5c0ca;--gold:#c5a875;--gold2:#e1cfaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#25313d,#0b1017 48%,#070a0e 85%);color:var(--text);font:16px/1.7 Arial,sans-serif}.wrap{width:min(1050px,92%);margin:auto;padding:22px 0 60px}a{color:var(--gold2)}.back{color:#d9e0e6;text-decoration:none;font-weight:700}.eyebrow{color:var(--gold2);font-size:.72rem;text-transform:uppercase;letter-spacing:2px;font-weight:800}.head{margin:26px 0 20px;padding:clamp(25px,5vw,48px);border:1px solid #435364;border-radius:15px;background:linear-gradient(115deg,#0c121a,#1a2937)}h1{font:clamp(2.2rem,6vw,4rem)/1.05 Georgia,serif;margin:10px 0}.sub{color:var(--muted);margin:0}.status{display:inline-block;border:1px solid #837354;padding:5px 9px;color:var(--gold2);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin-top:15px}.meta{color:#a9b6c2;font-size:.84rem;margin-top:14px}.member-gate,.panel,.notice{padding:22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#151f2a,#0e151e);margin:16px 0}.member-gate h2,.panel h2{font:1.55rem Georgia,serif;margin:0 0 12px}.member-gate p,.panel p{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{padding:11px 16px;border:1px solid #b99b68;border-radius:7px;background:linear-gradient(135deg,#d3bd91,#a98a59);color:#111;text-decoration:none;font-weight:800}.btn.secondary{background:transparent;border-color:#5b6c7c;color:#e8edf1}.panel[hidden]{display:none}.panel ul{padding-left:22px;color:var(--muted)}.event{border-left:2px solid #8f7c59;margin:16px 0;padding:2px 0 4px 17px}.event time{display:block;color:var(--gold2);font-size:.8rem;font-weight:800}.event p{margin:3px 0}.source{margin:8px 0;color:var(--muted);font-size:.9rem}.source a{overflow-wrap:anywhere}.updated{color:#9eabb8;font-size:.82rem;margin-top:18px}footer{border-top:1px solid #2e3b48;margin-top:35px;padding-top:17px;color:#8997a5;font-size:.82rem}
+</style></head>
+<body><main class="wrap">
+<a class="back" href="crime-track-uk.html">← Back to CrimeTrack UK</a>
+<section id="gate" class="member-gate" style="margin-top:28px">
+ <div class="eyebrow">Free member access</div><h2>Sign in to view this case</h2>
+ <p>A free Dark Case Audio membership is required to read CrimeTrack UK case files and police appeal details. Dark Case Plus is not required.</p>
+ <div class="actions"><a id="join" class="btn" href="membership.html">Create free membership</a><a id="login" class="btn secondary" href="membership.html">Member sign in</a></div>
+</section>
+<div id="caseContent" hidden>
+ <header class="head"><div class="eyebrow">CrimeTrack UK case file</div><h1 id="title">Loading case…</h1><p id="summary" class="sub"></p><span id="status" class="status"></span><div id="meta" class="meta"></div></header>
+ <section id="appealPanel" class="panel" hidden><h2>Current police appeal</h2><p id="appealText"></p><ul id="appealDetails"></ul><p id="appealLink"></p><p class="source" id="reporting"></p></section>
+ <section id="backgroundPanel" class="panel" hidden><h2>Case background</h2><div id="background"></div></section>
+ <section id="timelinePanel" class="panel" hidden><h2>Chronology</h2><div id="timeline"></div></section>
+ <section id="investigationPanel" class="panel" hidden><h2>Police investigation</h2><div id="investigation"></div></section>
+ <section id="courtPanel" class="panel" hidden><h2>Court proceedings</h2><div id="court"></div></section>
+ <section id="unansweredPanel" class="panel" hidden><h2>What remains unanswered</h2><div id="unanswered"></div></section>
+ <section id="audioPanel" class="panel" hidden><h2>Audio investigation</h2><div id="audio"></div></section>
+ <section id="sourcesPanel" class="panel" hidden><h2>Sources and records</h2><div id="sources"></div></section>
+ <p id="lastChecked" class="updated"></p>
+</div>
+<div id="error" class="notice" hidden></div>
+<footer>CrimeTrack UK is an independent information project, not a police service. Do not send tips or evidence to Dark Case Audio. Use the official reporting channel shown on this page. In an emergency, call 999.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function(){
+ const URL="https://inhiiamepxwjtfyqlqir.supabase.co",KEY="sb_publishable_b7MSgk0__De2h0ZPtjK1QQ_3D6RBUt5";
+ const client=window.supabase.createClient(URL,KEY),params=new URLSearchParams(location.search),slug=params.get("case");
+ const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=v=>v?new Date(v).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+ function rich(s){return esc(s).replace(/\n/g,"<br>");}
+ function showError(msg){$("error").hidden=false;$("error").textContent=msg;}
+ if(!slug||! /^[a-z0-9-]{1,120}$/i.test(slug)){showError("No valid case was selected. Return to the CrimeTrack UK case library.");return;}
+ const target="crime-track-case.html?case="+slug;
+ $("join").href="membership.html?return="+encodeURIComponent(target);
+ $("login").href="membership.html?return="+encodeURIComponent(target);
+ const sr=await client.auth.getSession(),user=sr.data&&sr.data.session&&sr.data.session.user;
+ if(!user)return;
+ $("gate").hidden=true;
+ $("caseContent").hidden=false;
+ const r=await client.from("crime_track_cases").select("*").eq("slug",slug).eq("publish_status","published").maybeSingle();
+ if(r.error||!r.data){$("caseContent").hidden=true;showError("This case could not be loaded. It may not have been published yet. Please return to the CrimeTrack UK library.");return;}
+ const c=r.data;
+ $("title").textContent=c.title||"Case file";
+ $("summary").textContent=c.summary||"";
+ $("status").textContent=String(c.status||"").replaceAll("_"," ");
+ $("meta").textContent=[c.general_location,c.nation,c.incident_start?date(c.incident_start):null].filter(Boolean).join(" · ");
+ $("lastChecked").textContent="Last checked: "+(date(c.last_checked_at)||"Not recorded")+" · Last updated: "+(date(c.last_updated_at)||"Not recorded");
+ const cr=await client.from("crime_track_case_content").select("*").eq("case_id",c.id).maybeSingle();
+ if(cr.data){
+  const x=cr.data;
+  if(x.background){$("background").innerHTML=rich(x.background);$("backgroundPanel").hidden=false;}
+  if(x.investigation_summary){$("investigation").innerHTML=rich(x.investigation_summary);$("investigationPanel").hidden=false;}
+  if(x.court_history){$("court").innerHTML=rich(x.court_history);$("courtPanel").hidden=false;}
+  if(x.unresolved_questions){$("unanswered").innerHTML=rich(x.unresolved_questions);$("unansweredPanel").hidden=false;}
+ }
+ const ap=await client.from("crime_track_appeals").select("*").eq("case_id",c.id).eq("appeal_status","current").order("appeal_published_at",{ascending:false}).limit(1).maybeSingle();
+ if(ap.data){
+  const a=ap.data;$("appealText").textContent=a.appeal_text||a.requested_information||"";
+  const bits=[a.police_force,a.force_reference,a.reward_text].filter(Boolean);
+  $("appealDetails").innerHTML=bits.map(v=>"<li>"+esc(v)+"</li>").join("");
+  $("appealLink").innerHTML=a.source_url?'<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener noreferrer">Read the official police appeal ↗</a>':"";
+  $("reporting").textContent=a.contact_route||"Use the official reporting route provided by the investigating force.";
+  $("appealPanel").hidden=false;
+ }
+ const tr=await client.from("crime_track_timeline").select("*").eq("case_id",c.id).eq("public_visibility",true).order("event_date",{ascending:true}).order("display_order",{ascending:true});
+ if(tr.data&&tr.data.length){
+  $("timeline").innerHTML=tr.data.map(t=>'<div class="event"><time>'+esc(date(t.event_date)+(t.approximate_time?" · "+t.approximate_time:""))+'</time><p>'+rich(t.event_text)+'</p></div>').join("");
+  $("timelinePanel").hidden=false;
+ }
+ const au=await client.from("crime_track_audio").select("*").eq("case_id",c.id).eq("is_published",true).order("episode_number");
+ if(au.data&&au.data.length){
+  $("audio").innerHTML=au.data.map(a=>'<div class="source"><strong>'+esc(a.series_title||"CrimeTrack UK")+' — '+esc(a.episode_title||"Audio episode")+'</strong><p>'+esc(a.description||"")+'</p>'+(a.audio_url?'<audio controls preload="none" src="'+esc(a.audio_url)+'"></audio>':"")+'</div>').join("");
+  $("audioPanel").hidden=false;
+ }
+ const so=await client.from("crime_track_sources").select("*").eq("case_id",c.id).order("publication_date",{ascending:false});
+ if(so.data&&so.data.length){
+  $("sources").innerHTML=so.data.map(s=>'<div class="source"><strong>'+esc(s.publisher||"Source")+'</strong> — '+esc(s.title||"")+' '+(s.publication_date?"("+esc(date(s.publication_date))+")":"")+'<br><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.url)+'</a>'+(s.supports_claim?"<p>"+rich(s.supports_claim)+"</p>":"")+'</div>').join("");
+  $("sourcesPanel").hidden=false;
+ }
+})();
+</script></body></html>
