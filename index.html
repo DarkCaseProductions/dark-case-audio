@@ -268,11 +268,10 @@ footer a{color:#c9cdd3}
 @media(max-width:650px){.investigates-home-banner{width:92%!important;margin:18px auto 25px!important;border-radius:11px}.investigates-home-cta{display:block;padding:13px 12px 15px}.investigates-home-copy>span{font-size:.8rem}.investigates-home-enter{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.investigates-home-banner,.investigates-home-banner img{transition:none}}
 
-/* Keep both homepage feature banners on precisely the same outer width. */
-.investigates-home-banner.container{width:min(1180px,92%)!important;max-width:1180px!important;margin:24px auto 30px!important;padding:0!important;box-sizing:border-box!important}
-.investigates-home-banner img{display:block;width:100%!important;height:auto!important;max-width:100%!important}
+/* Dark Case Investigates uses the exact same outer sizing rule as The Mystery Room. */
+.investigates-home-banner.mystery-home-banner{width:min(1180px,92%)!important;margin:24px auto 30px!important;padding:0!important;box-sizing:border-box!important}
 @media(max-width:650px){
-  .investigates-home-banner.container{width:92%!important;margin:18px auto 25px!important;padding:0!important}
+  .investigates-home-banner.mystery-home-banner{width:92%!important;margin:18px auto 25px!important;padding:0!important}
 }
 </style>
 <meta name="description" content="Dark Case Audio brings together true crime, real crime cases, investigative case files, audiobooks, ebooks and paranormal investigations from the UK and around the world.">
@@ -375,7 +374,7 @@ Your browser does not support the audio player.
   </a>
 </section>
 
-<a class="investigates-home-banner container" href="dark-case-investigates.html" aria-label="Enter Dark Case Investigates">
+<a class="investigates-home-banner mystery-home-banner" href="dark-case-investigates.html" aria-label="Enter Dark Case Investigates">
   <img class="mystery-home-art" src="Dark%20Case%20Investigates_%20Evidence%20in%20the%20Rain.png" alt="Dark Case Investigates — Evidence in the Rain">
   <span class="investigates-home-cta">
     <span class="investigates-home-copy">
