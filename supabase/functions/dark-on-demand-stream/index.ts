@@ -38,6 +38,9 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => ({}));
   const allowedTitles: Record<string, string | { bucket: string; file: string }> = {
     "Russell Brand: The Fall From Fame": "Russell Brand - The Fall From Fame.mp3",
+    "Sir David Jason and the Online Accusations": "Sir David Jason and the Online Accusations.mp3",
+    "FOUR LIVES: The Stephen Port Murders": "FOUR LIVES - THE STEPHEN PORT MURDERS.mp3",
+    "Zara Aleena: The Failures Before the Crime": "Zara Aleena.mp3",
     "Consumed by Fire — The Human Combustion Mystery": "Consumed by Fire .mp3",
     "The Forensic Files - BTK - Elizabeth Short -  Jack Unterweger - John Wayne Gacy - Jeffrey Dahmer": "The Forensic Files - BTK - Elizabeth Short -  Jack Unterweger - John Wayne Gacy - Jeffrey Dahmer.mp3",
     "Cold Case - DB Cooper - Jill Dando": "Cold Case - DB Cooper - Jill Dando.mp3",
@@ -46,7 +49,8 @@ Deno.serve(async (req: Request) => {
     "The Paranormal Investigators Toolkit": "The Paranormal Investigators Toolkit.mp3",
     "The Dragon Family — Pilot Episode": { bucket: "audiobook-samples", file: "Dragon Family Pilot Episode (FULL).mp3" },
     "Dark Case Cryptozoology": "Dark Case Cryptozoology.mp3",
-    "UFO Files": "UFO Files 001.mp3"
+    "UFO Files": "UFO Files 001.mp3",
+    "Not So Merry Christmas 2026": "Not so Merry Christmas 2026.mp3"
   };
   const selected = typeof body?.title === "string" ? allowedTitles[body.title] : undefined;
   const bucketName = typeof selected === "string" ? "dark-on-demand" : selected?.bucket;
